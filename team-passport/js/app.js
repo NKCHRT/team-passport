@@ -1272,18 +1272,6 @@
     setImportBusy(true);
     var incomingLogo = options.logo || '';
     if (!incomingLogo) state.team.logo = '';
-    if (!incomingLogo && parsed.logoUrl && window.SiteImport) {
-      setImportStatus('Загружаю логотип команды…');
-      try {
-        var logoBlob = await window.SiteImport.fetchPhotoBlob(parsed.logoUrl, '', true);
-        var logoFile = new File([logoBlob], 'team-logo.png', { type: logoBlob.type || 'image/png' });
-        incomingLogo = await logoFileToDataURL(logoFile);
-        state.team.logo = incomingLogo;
-      } catch (err) {
-        incomingLogo = '';
-      }
-    }
-    if (incomingLogo) state.team.logo = incomingLogo;
 
     var failed = 0;
     var withPhotos = options.photos !== undefined ? options.photos : el.importPhotos.checked;
@@ -1295,11 +1283,31 @@
         return copy;
       });
     }
-    // Publish the roster before photos: a slow or blocked photo fetch must not
-    // leave the previous team on screen while the new one is already parsed.
+    // Publish the roster before the logo and photos: a slow or blocked image
+    // fetch must not leave the previous team on screen while the new roster is
+    // already parsed.
     state.players = cleanImportedPlayers(players);
     renderAll();
     saveNow();
+
+    if (!incomingLogo && parsed.logoUrl && window.SiteImport) {
+      setImportStatus('Загружаю логотип команды…');
+      try {
+        var logoBlob = await Promise.race([
+          window.SiteImport.fetchPhotoBlob(parsed.logoUrl, '', true),
+          new Promise(function (resolve, reject) {
+            setTimeout(function () { reject(new Error('logo-timeout')); }, 8000);
+          })
+        ]);
+        var logoFile = new File([logoBlob], 'team-logo.png', { type: logoBlob.type || 'image/png' });
+        incomingLogo = await logoFileToDataURL(logoFile);
+        state.team.logo = incomingLogo;
+        renderAll();
+        saveNow();
+      } catch (err) {
+        incomingLogo = '';
+      }
+    }
 
     if (withPhotos) {
       var pending = players.filter(function (p) { return p.photoUrl && !p.photo; }).length;
