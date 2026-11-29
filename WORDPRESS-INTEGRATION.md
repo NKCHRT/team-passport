@@ -598,7 +598,8 @@ JavaScript:
     coach: 'Сергей Ковалёв',          // необязательно, тренер
     representative: 'Андрей Смирнов', // необязательно, представитель команды
     accent: '#D9251C',                // необязательно
-    logo: 'data:image/png;base64,…'   // необязательно, только data URL
+    logo: 'data:image/png;base64,…',  // необязательно, только data URL
+    logoUrl: 'https://…/logo.png'     // необязательно, ссылка (для кнопки на сайте)
   },
   players: [
     {
