@@ -24,8 +24,8 @@
 
   var ROW_H = [18, 25, 11, 15, 5];  // 74 pt
   var GAP_H = 6;
-  var HEADER_ROWS = [6, 18, 38, 4, 20];
-  var START_ROW = 6;
+  var HEADER_ROWS = [6, 18, 38, 4, 20, 12];
+  var START_ROW = 7;
 
   var COLORS = {
     ink: 'FF0A1B33',
@@ -64,6 +64,18 @@
 
   function safeText(value, limit) {
     return String(value == null ? '' : value).trim().slice(0, limit || 100);
+  }
+
+  function peopleText(team) {
+    var coach = safeText(team && team.coach, 60);
+    var representative = safeText(team && team.representative, 60);
+    if (coach && representative && coach.toLocaleLowerCase('ru-RU') === representative.toLocaleLowerCase('ru-RU')) {
+      return 'Тренер / представитель: ' + coach;
+    }
+    var parts = [];
+    if (coach) parts.push('Тренер: ' + coach);
+    if (representative) parts.push('Представитель: ' + representative);
+    return parts.join(' · ');
   }
 
   function displayNumber(value) {
@@ -247,6 +259,14 @@
       font: font(6.2, { bold: true, color: 'FF555555' }),
       alignment: { horizontal: 'right', vertical: 'center', indent: 1 }
     });
+
+    var people = peopleText(team);
+    ws.mergeCells('B6:O6');
+    setCell(ws, 6, 2, people, {
+      font: font(6.8, { bold: true, color: 'FF555555' }),
+      alignment: { horizontal: 'left', vertical: 'center', indent: 1 }
+    });
+    ws.getRow(6).height = people ? 12 : 0;
 
     /* --- карточки --- */
     for (var b = 0; b < bands; b++) {

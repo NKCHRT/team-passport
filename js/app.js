@@ -22,6 +22,8 @@
     uiWarning: $('uiWarning'),
     teamName: $('teamName'),
     teamSeason: $('teamSeason'),
+    teamCoach: $('teamCoach'),
+    teamRepresentative: $('teamRepresentative'),
     swatches: $('swatches'),
     accentCustom: $('accentCustom'),
     teamLogoThumb: $('teamLogoThumb'),
@@ -281,6 +283,8 @@
       team: {
         name: String(team.name || '').trim().slice(0, 30),
         season: String(team.season || '').trim().slice(0, 18),
+        coach: String(team.coach || '').trim().slice(0, 60),
+        representative: String(team.representative || '').trim().slice(0, 60),
         accent: normalizeHex(team.accent),
         logo: logo
       },
@@ -300,7 +304,14 @@
 
   function emptyState() {
     return {
-      team: { name: 'НОВАЯ КОМАНДА', season: 'СЕЗОН 25/26', accent: '#D9251C', logo: '' },
+      team: {
+        name: 'НОВАЯ КОМАНДА',
+        season: 'СЕЗОН 25/26',
+        coach: '',
+        representative: '',
+        accent: '#D9251C',
+        logo: ''
+      },
       players: []
     };
   }
@@ -363,6 +374,18 @@
     return value < 10 ? '0' + value : String(value);
   }
 
+  function peopleText(team) {
+    var coach = String(team.coach || '').trim();
+    var representative = String(team.representative || '').trim();
+    if (coach && representative && coach.toLocaleLowerCase('ru-RU') === representative.toLocaleLowerCase('ru-RU')) {
+      return 'Тренер / представитель: ' + coach;
+    }
+    var parts = [];
+    if (coach) parts.push('Тренер: ' + coach);
+    if (representative) parts.push('Представитель: ' + representative);
+    return parts.join(' · ');
+  }
+
   function totalPages() {
     return Math.max(1, Math.ceil(state.players.length / PER_PAGE));
   }
@@ -384,8 +407,16 @@
       var overline = sheet.querySelector('.sheet-head__top span');
       var meta = sheet.querySelector('.sheet-head__sub span:last-child');
       var monogram = sheet.querySelector('.team-logo__monogram');
+      var people = sheet.querySelector('.sheet-head__people');
       if (name) name.textContent = t.name || 'НАЗВАНИЕ КОМАНДЫ';
       if (overline) overline.textContent = overlineText;
+      if (people) {
+        var line = peopleText(t);
+        people.textContent = line;
+        people.hidden = !line;
+        if (line) people.setAttribute('title', line);
+        else people.removeAttribute('title');
+      }
       if (meta) {
         meta.textContent = [t.season, playerWord(n).toUpperCase(), pad2(page) + '/' + pad2(pages)]
           .filter(Boolean).join(' · ');
@@ -521,6 +552,7 @@
     var n = state.players.length;
     var pages = totalPages();
     var overline = 'Паспорт команды';
+    var people = peopleText(t);
     var logoInner = t.logo
       ? '<img src="' + t.logo + '" alt="Логотип команды">'
       : '<span class="team-logo__monogram">' + esc(initials(t.name) || 'ТГ') + '</span>';
@@ -549,6 +581,7 @@
               '<div class="sheet-head__text">' +
                 '<div class="sheet-head__top"><span>' + esc(overline) + '</span></div>' +
                 '<div class="sheet-head__main"><h1>' + esc(t.name || 'НАЗВАНИЕ КОМАНДЫ') + '</h1></div>' +
+                '<div class="sheet-head__people"' + (people ? '' : ' hidden') + (people ? ' title="' + esc(people) + '"' : '') + '>' + esc(people) + '</div>' +
               '</div>' +
               '<div class="sheet-head__right">' +
                 '<div class="sheet-head__meta">' +
@@ -653,6 +686,8 @@
   function renderTeamFields() {
     el.teamName.value = state.team.name;
     el.teamSeason.value = state.team.season;
+    if (el.teamCoach) el.teamCoach.value = state.team.coach || '';
+    if (el.teamRepresentative) el.teamRepresentative.value = state.team.representative || '';
     el.accentCustom.value = state.team.accent;
     markSwatch(state.team.accent);
     renderLogoUI();
@@ -1345,6 +1380,12 @@
     var name = payload.teamName || team.name;
     if (name) state.team.name = String(name).toLocaleUpperCase('ru-RU').slice(0, 30);
     if (team.season) state.team.season = String(team.season).toLocaleUpperCase('ru-RU').slice(0, 18);
+    if (Object.prototype.hasOwnProperty.call(team, 'coach')) {
+      state.team.coach = String(team.coach || '').trim().slice(0, 60);
+    }
+    if (Object.prototype.hasOwnProperty.call(team, 'representative')) {
+      state.team.representative = String(team.representative || '').trim().slice(0, 60);
+    }
     if (team.accent) state.team.accent = normalizeHex(team.accent);
     if (team.logo && /^data:image\/(jpeg|jpg|png);base64,/i.test(team.logo)) state.team.logo = team.logo;
 
@@ -1512,6 +1553,8 @@
           team: {
             name: state.team.name,
             season: state.team.season,
+            coach: state.team.coach || '',
+            representative: state.team.representative || '',
             accent: state.team.accent,
             logo: state.team.logo
           },
@@ -1681,6 +1724,16 @@
         }
         if (input === el.teamName) state.team.name = upper.slice(0, 30);
         if (input === el.teamSeason) state.team.season = upper.slice(0, 18);
+        updateHeader();
+        scheduleSave();
+      });
+    });
+
+    [el.teamCoach, el.teamRepresentative].forEach(function (input) {
+      if (!input) return;
+      input.addEventListener('input', function () {
+        if (input === el.teamCoach) state.team.coach = input.value.slice(0, 60);
+        if (input === el.teamRepresentative) state.team.representative = input.value.slice(0, 60);
         updateHeader();
         scheduleSave();
       });

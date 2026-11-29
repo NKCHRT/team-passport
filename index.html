@@ -55,6 +55,16 @@
           <input id="teamSeason" type="text" maxlength="18" autocomplete="off" spellcheck="false" placeholder="СЕЗОН 25/26">
         </label>
 
+        <label class="field">
+          <span class="field__label">Тренер <span class="field__optional">необязательно</span></span>
+          <input id="teamCoach" type="text" maxlength="60" autocomplete="off" spellcheck="false" placeholder="Фамилия и имя">
+        </label>
+
+        <label class="field">
+          <span class="field__label">Представитель команды <span class="field__optional">необязательно</span></span>
+          <input id="teamRepresentative" type="text" maxlength="60" autocomplete="off" spellcheck="false" placeholder="Фамилия и имя">
+        </label>
+
         <div class="field">
           <span class="field__label">Акцентный цвет</span>
           <div class="swatches" id="swatches">
@@ -196,7 +206,7 @@
 
     <div class="ui-warning" id="uiWarning" role="status" hidden>
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4 3.5 19h17L12 4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9v5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="16.7" r="1" fill="currentColor"/></svg>
-      <span>Номер и амплуа можно указать в карточках игроков — незаполненные поля скрыты</span>
+      <span>Не у всех игроков заполнены номер и амплуа</span>
     </div>
 
     <div class="canvas" id="canvas">
