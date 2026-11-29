@@ -92,7 +92,6 @@
     importPhotos: $('importPhotos'),
     importHtmlText: $('importHtmlText'),
     btnImportPaste: $('btnImportPaste'),
-    btnSiteImport: $('btnSiteImport'),
     importTransportNote: $('importTransportNote'),
     toast: $('toast')
   };
@@ -1427,8 +1426,6 @@
   }
 
   function bindImport() {
-    el.btnSiteImport.addEventListener('click', function () { openImportModal(); });
-
     el.importModal.addEventListener('click', function (event) {
       if (event.target.closest('[data-close-import]')) closeImportModal();
     });
@@ -2095,7 +2092,6 @@
 
   function commandItems() {
     return [
-      { id: 'import', label: 'Импорт с сайта ПГФВ', group: 'Данные', run: function () { openImportModal(); } },
       { id: 'add', label: 'Добавить игрока', group: 'Состав', run: function () { openEditor(null); } },
       { id: 'xlsx', label: 'Скачать Excel', group: 'Экспорт', run: exportXlsx },
       { id: 'pdf', label: 'Распечатать', group: 'Экспорт', run: printPdf },
@@ -2238,7 +2234,6 @@
       el.projectMenu.classList.remove('is-open');
       el.btnProject.setAttribute('aria-expanded', 'false');
       var action = item.getAttribute('data-action');
-      if (action === 'site') openImportModal();
       if (action === 'save-json') downloadJson();
       if (action === 'load-json') el.jsonInput.click();
       if (action === 'demo') loadDemo();
@@ -2373,8 +2368,7 @@
     render: renderAll,
     toast: toast,
     importTeamData: importTeamData,
-    importTeam: importTeamData,
-    openSiteImport: openImportModal
+    importTeam: importTeamData
   };
 })();
 
