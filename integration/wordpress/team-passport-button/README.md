@@ -19,21 +19,21 @@ No build step, no Composer, no database tables.
 
 ## Point it at another app address
 
-By default the button opens:
+By default the button opens the federation copy:
 
 ```text
-https://nkchrt.github.io/team-passport/
+https://perm-volley.ru/team-passport/
 ```
 
-If the app is installed on the federation domain, add this to a child theme or a small site plugin:
+If the app is installed somewhere else, add this to a child theme or a small site plugin:
 
 ```php
 add_filter('team_passport_app_url', function () {
-    return 'https://perm-volley.ru/team-passport/';
+    return 'https://example.ru/team-passport/';
 });
 ```
 
-Then the app and the site share an origin, and photo import works without CORS limits.
+Then the app and the site share an origin, and photos and the team logo work without CORS limits.
 
 ## How it works
 

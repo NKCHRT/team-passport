@@ -14,18 +14,18 @@ if (!defined('ABSPATH')) {
 /**
  * Address of the Team Passport app.
  *
- * Change this filter in a child theme or a small site plugin if the app moves
- * to the federation domain:
+ * The default is the federation-hosted copy at /team-passport/. Override it in
+ * a child theme or a small site plugin if the app moves:
  *
  * add_filter('team_passport_app_url', function () {
- *     return 'https://perm-volley.ru/team-passport/';
+ *     return 'https://example.ru/team-passport/';
  * });
  */
 function team_passport_app_url(): string
 {
     return (string) apply_filters(
         'team_passport_app_url',
-        'https://nkchrt.github.io/team-passport/'
+        'https://perm-volley.ru/team-passport/'
     );
 }
 
