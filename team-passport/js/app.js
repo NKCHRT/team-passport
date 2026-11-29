@@ -1287,6 +1287,20 @@
 
     var failed = 0;
     var withPhotos = options.photos !== undefined ? options.photos : el.importPhotos.checked;
+    function cleanImportedPlayers(list) {
+      return list.map(function (player) {
+        var copy = Object.assign({}, player);
+        delete copy.photoUrl;
+        delete copy.photoFallback;
+        return copy;
+      });
+    }
+    // Publish the roster before photos: a slow or blocked photo fetch must not
+    // leave the previous team on screen while the new one is already parsed.
+    state.players = cleanImportedPlayers(players);
+    renderAll();
+    saveNow();
+
     if (withPhotos) {
       var pending = players.filter(function (p) { return p.photoUrl && !p.photo; }).length;
       if (pending) setImportStatus('Загружаю фотографии 0/' + pending + '…');
@@ -1294,16 +1308,11 @@
         setImportStatus('Загружаю фотографии ' + done + '/' + total + '…');
       });
       failed = result.failed;
+      state.players = cleanImportedPlayers(players);
+      renderAll();
+      saveNow();
     }
 
-    state.players = players.map(function (player) {
-      delete player.photoUrl;
-      delete player.photoFallback;
-      return player;
-    });
-
-    renderAll();
-    saveNow();
     closeImportModal(true);
     var message = 'Импортировано: ' + playerWord(players.length);
     if (failed) message += ' · ' + failed + ' фото не загрузились';
@@ -1378,6 +1387,12 @@
 
     var team = payload.team && typeof payload.team === 'object' ? payload.team : {};
     var name = payload.teamName || team.name;
+    if (options.resetTeam) {
+      state.team.coach = '';
+      state.team.representative = '';
+      state.team.accent = '#D9251C';
+      state.team.logo = '';
+    }
     if (name) state.team.name = String(name).toLocaleUpperCase('ru-RU').slice(0, 30);
     if (team.season) state.team.season = String(team.season).toLocaleUpperCase('ru-RU').slice(0, 18);
     if (Object.prototype.hasOwnProperty.call(team, 'coach')) {
@@ -1447,7 +1462,7 @@
         if (/(^|\.)perm-volley\.ru$/i.test(host)) originOk = true;
       } catch (err) { /* file:// */ }
       if (!originOk) return;
-      importTeamData(data.payload, { photos: true }).catch(function () {
+      importTeamData(data.payload, { photos: true, resetTeam: true }).catch(function () {
         toast('Не удалось импортировать данные команды.', true);
       });
     });
@@ -2325,7 +2340,7 @@
     if (teamData) {
       try {
         var payload = teamData.trim().indexOf('{') === 0 ? JSON.parse(teamData) : JSON.parse(decodeBase64Utf8(teamData));
-        importTeamData(payload, { photos: true }).catch(function () {
+        importTeamData(payload, { photos: true, resetTeam: true }).catch(function () {
           toast('Не удалось импортировать данные команды.', true);
         });
       } catch (err) {
