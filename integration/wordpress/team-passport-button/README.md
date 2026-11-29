@@ -58,7 +58,7 @@ This is the same public import API documented in `SITE-INTEGRATION.md`. A static
 
 - **Numbers and positions are not on the federation page.** The script will pass them if the markup later adds `.playerCard__number`, `.playerCard__position`, `.playerCard__amp`, or `data-number`/`data-position`.
 - **Coach and representative are not on the federation page.** They are not passed; fill them in the app.
-- **Photos on GitHub Pages:** the page is on `perm-volley.ru`, the app on `github.io`; photo fetches may be blocked by CORS. Hosting the app on `perm-volley.ru` avoids this. Without photos the app still opens and uses initials.
+- **Photos and logo on GitHub Pages:** the page is on `perm-volley.ru`, the app on `github.io`; image fetches may be blocked by CORS. Hosting the app on `perm-volley.ru` avoids this. Without images the app still opens and uses initials/monogram.
 - **URL length:** 17 players with photo URLs fit in a normal URL. For 60 players with data-URL photos, use a server-side endpoint or host the app on the same origin.
 - The button data is generated in the browser from the visible page; it is not a signed server payload. Do not add private phone numbers or emails to it.
 
