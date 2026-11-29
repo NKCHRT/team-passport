@@ -65,6 +65,7 @@
       representative: text('.team-representative, .team__representative, [data-representative]', document),
       accent: '#D9251C'
     };
+    if (config.logoUrl) team.logoUrl = config.logoUrl;
     var season = seasonFrom(title);
     if (season) team.season = season;
 

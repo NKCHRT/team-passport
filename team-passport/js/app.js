@@ -1387,6 +1387,7 @@
 
     var team = payload.team && typeof payload.team === 'object' ? payload.team : {};
     var name = payload.teamName || team.name;
+    var logoUrl = typeof team.logoUrl === 'string' ? team.logoUrl.trim() : '';
     if (options.resetTeam) {
       state.team.coach = '';
       state.team.representative = '';
@@ -1406,7 +1407,8 @@
 
     var result = await applyImportedTeam({
       teamName: name || state.team.name,
-      players: payload.players
+      players: payload.players,
+      logoUrl: logoUrl
     }, {
       force: true,
       photos: options.photos !== false,

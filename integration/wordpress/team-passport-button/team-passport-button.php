@@ -51,6 +51,7 @@ add_action('wp_enqueue_scripts', function (): void {
         'team-passport-button',
         'window.TeamPassportButtonConfig = ' . wp_json_encode([
             'appUrl' => team_passport_app_url(),
+            'logoUrl' => (string) (get_the_post_thumbnail_url(get_queried_object_id(), 'medium') ?: ''),
         ]) . ';',
         'before'
     );

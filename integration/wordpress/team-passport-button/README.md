@@ -4,7 +4,8 @@ Replaces the print button on a team page with **Открыть паспорт к
 
 - team name (the trailing year is removed);
 - season (`2027` → `26/27`);
-- player names, birth dates, and photo URLs.
+- player names, birth dates, and photo URLs;
+- team logo from the team post's featured image, when one is set.
 
 The app still needs numbers, positions, captain/libero marks, coach, and representative, because the federation team page does not publish them. They can be filled in the app before exporting the PDF.
 
@@ -42,7 +43,8 @@ The script runs only on `teams` post pages. It reads the already rendered team p
 - `.playerCard__item` — roster cards;
 - `.playerCard__name` — player name;
 - `.playerCard__bday` — birth date;
-- `.playerCard__img img` — photo URL.
+- `.playerCard__img img` — photo URL;
+- the team post's featured image — logo URL (`medium` size).
 
 It builds a JSON payload, base64url-encodes it, and replaces `.printfriendly` with a normal link to:
 
