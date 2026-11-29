@@ -6,3 +6,5 @@ __pycache__/
 *.zip
 .DS_Store
 Thumbs.db
+
+!integration/wordpress/team-passport-button.zip

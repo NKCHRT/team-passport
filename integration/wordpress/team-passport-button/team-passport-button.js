@@ -61,8 +61,8 @@
 
     var team = {
       name: nameWithoutYear(title) || title,
-      coach: '',
-      representative: '',
+      coach: text('.team-coach, .team__coach, [data-coach]', document),
+      representative: text('.team-representative, .team__representative, [data-representative]', document),
       accent: '#D9251C'
     };
     var season = seasonFrom(title);
