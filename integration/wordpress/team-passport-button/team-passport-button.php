@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Team Passport Button
  * Description: Replaces the print button on a team page with a link to the Team Passport app, passing the team roster in the URL.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Author: NKCHRT
  * License: MIT
  */
@@ -22,7 +22,7 @@ if (!defined('ABSPATH')) {
  *     return 'https://perm-volley.ru/team-passport/';
  * });
  */
-function team_passport_app_url(): string
+function team_passport_app_url()
 {
     return (string) apply_filters(
         'team_passport_app_url',
@@ -38,7 +38,7 @@ function team_passport_app_url(): string
  * Access-Control-Allow-Origin: *. It accepts only images under this site's
  * /wp-content/uploads/ and refuses everything else.
  */
-function team_passport_image_proxy(): void
+function team_passport_image_proxy()
 {
     header('Access-Control-Allow-Origin: *');
     header('X-Content-Type-Options: nosniff');
@@ -70,11 +70,11 @@ function team_passport_image_proxy(): void
         wp_die();
     }
 
-    $response = wp_remote_get($url, [
+    $response = wp_remote_get($url, array(
         'timeout' => 15,
         'redirection' => 2,
         'limit_response_size' => 5 * 1024 * 1024,
-    ]);
+    ));
     if (is_wp_error($response)) {
         status_header(502);
         echo 'fetch failed';
@@ -82,8 +82,10 @@ function team_passport_image_proxy(): void
     }
 
     $code = (int) wp_remote_retrieve_response_code($response);
-    $type = strtolower(trim(explode(';', (string) wp_remote_retrieve_header($response, 'content-type'))[0]));
-    $allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+    $content_type = (string) wp_remote_retrieve_header($response, 'content-type');
+    $type_parts = explode(';', $content_type);
+    $type = strtolower(trim($type_parts[0]));
+    $allowed = array('image/jpeg', 'image/png', 'image/webp', 'image/gif');
     if ($code !== 200 || !in_array($type, $allowed, true)) {
         status_header(502);
         echo 'not an image';
@@ -103,7 +105,7 @@ add_action('wp_ajax_nopriv_team_passport_image', 'team_passport_image_proxy');
  * (body class `single-teams`); the script also no-ops on a page without a
  * roster, so a different template cannot break it.
  */
-add_action('wp_enqueue_scripts', function (): void {
+add_action('wp_enqueue_scripts', function () {
     if (!is_singular('teams')) {
         return;
     }
@@ -111,18 +113,18 @@ add_action('wp_enqueue_scripts', function (): void {
     wp_enqueue_script(
         'team-passport-button',
         plugins_url('team-passport-button.js', __FILE__),
-        [],
-        '1.1.0',
+        array(),
+        '1.1.1',
         true
     );
 
     wp_add_inline_script(
         'team-passport-button',
-        'window.TeamPassportButtonConfig = ' . wp_json_encode([
+        'window.TeamPassportButtonConfig = ' . wp_json_encode(array(
             'appUrl' => team_passport_app_url(),
             'logoUrl' => (string) (get_the_post_thumbnail_url(get_queried_object_id(), 'medium') ?: ''),
             'proxyUrl' => admin_url('admin-ajax.php') . '?action=team_passport_image&url=',
-        ]) . ';',
+        )) . ';',
         'before'
     );
 });

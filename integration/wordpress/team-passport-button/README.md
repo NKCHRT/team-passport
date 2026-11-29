@@ -11,7 +11,7 @@ The app still needs numbers, positions, captain/libero marks, coach, and represe
 
 ## Install
 
-1. Copy the `team-passport-button` folder into `wp-content/plugins/`.
+1. Copy the plugin folder into `wp-content/plugins/`.
 2. Activate **Team Passport Button** in **Plugins**.
 3. Open a team page. The old print link is replaced by **Открыть паспорт команды**.
 
