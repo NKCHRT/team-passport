@@ -979,3 +979,187 @@ html[data-theme="dark"] .card-toolbar button.is-danger:hover {
   border-color: var(--ui-blue);
   color: var(--ui-blue);
 }
+
+/* ------------------------------------------------------------
+   unslop: полировка — 4px-сетка, тихий акцент, единые контролы
+   ------------------------------------------------------------ */
+
+.app { transition: none; }
+
+.brand {
+  gap: 8px;
+  padding: 16px;
+}
+
+.club-summary {
+  gap: 8px;
+  padding: 8px 16px;
+}
+
+.club-summary__copy strong { font-weight: 600; }
+
+.toolbar { padding: 0 20px; }
+.toolbar__title { gap: 8px; }
+.toolbar__actions { gap: 8px; }
+
+.canvas { padding: 24px 24px 32px; }
+
+.field__label { margin-bottom: 8px; }
+.swatches { gap: 8px; }
+
+.btn {
+  height: 36px;
+  padding: 0 12px;
+  gap: 8px;
+  border-radius: 4px;
+}
+
+.btn--small {
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 4px;
+}
+
+.btn--wide { margin-top: 12px; }
+
+.icon-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+}
+
+.pill--count {
+  color: var(--ui-muted);
+  font-weight: 600;
+}
+
+html[data-theme="dark"] .pill--count { color: var(--ui-muted); }
+
+.ui-warning {
+  min-height: 36px;
+  padding: 8px 16px;
+  background: var(--ui-panel-2);
+  color: var(--ui-text);
+  border-bottom: 1px solid var(--ui-line);
+}
+
+.ui-warning svg { color: var(--ui-red); }
+.ui-warning span { color: var(--ui-muted); }
+
+/* «Игрок» — вторичное действие, не второй primary */
+.btn--small.btn--accent {
+  border-color: var(--ui-line);
+  background: var(--ui-panel);
+  color: var(--ui-text);
+}
+
+.btn--small.btn--accent:hover {
+  border-color: var(--ui-line-strong);
+  background: var(--ui-panel-2);
+}
+
+html[data-theme="dark"] .btn--small.btn--accent {
+  border-color: var(--ui-line);
+  background: var(--ui-panel);
+  color: var(--ui-text);
+}
+
+html[data-theme="dark"] .btn--small.btn--accent:hover {
+  border-color: var(--ui-line-strong);
+  background: var(--ui-panel-2);
+}
+
+.roster__search {
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 0 8px;
+  border-radius: 4px;
+}
+
+.roster__search input { font-size: 12px; }
+
+.menu { border-radius: 4px; }
+.menu__label { padding: 8px 8px 4px; }
+
+.split__main { border-radius: 4px 0 0 4px; }
+.split__toggle {
+  width: 32px;
+  border-radius: 0 4px 4px 0;
+}
+
+.card-toolbar {
+  gap: 4px;
+  padding: 4px;
+  border-radius: 4px;
+}
+
+.page-strip {
+  gap: 4px;
+  padding: 4px 12px;
+}
+
+/* один размер и один штрих у интерфейсных иконок */
+.icon-btn svg,
+.btn svg,
+.menu__item svg,
+.roster__search svg,
+.card-toolbar button svg,
+.split__toggle svg,
+.statusbar__btn svg,
+.page-strip svg {
+  width: 16px;
+  height: 16px;
+}
+
+.icon-btn svg path,
+.btn svg path,
+.menu__item svg path,
+.roster__search svg path,
+.card-toolbar button svg path,
+.split__toggle svg path,
+.statusbar__btn svg path,
+.page-strip svg path,
+.icon-btn svg circle,
+.btn svg circle,
+.menu__item svg circle,
+.roster__search svg circle,
+.card-toolbar button svg circle,
+.split__toggle svg circle,
+.statusbar__btn svg circle,
+.page-strip svg circle,
+.icon-btn svg rect,
+.btn svg rect,
+.menu__item svg rect,
+.roster__search svg rect,
+.card-toolbar button svg rect,
+.split__toggle svg rect,
+.statusbar__btn svg rect,
+.page-strip svg rect {
+  stroke-width: 1.5;
+}
+
+/* одна кривая и одна длительность для отзывчивых состояний */
+.btn,
+.icon-btn,
+.field input,
+.swatch,
+.menu__item,
+.roster__search,
+.card {
+  transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+  transition-duration: .16s;
+}
+
+/* --- ещё три правки из аудита --- */
+.brand__name { font-weight: 600; }
+
+.player-badge {
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.menu,
+.modal__panel {
+  transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+  transition-duration: .16s;
+}

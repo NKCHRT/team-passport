@@ -214,6 +214,15 @@ svg { display: block; }
   color: #7E899E;
 }
 
+.field__optional {
+  margin-left: 6px;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: .65;
+}
+
 .field input {
   display: block;
   width: 100%;
@@ -1886,6 +1895,18 @@ svg { display: block; }
   line-height: .98;
 }
 
+.sheet-head__people {
+  overflow: hidden;
+  padding-right: 1mm;
+  color: rgba(255, 255, 255, .88);
+  font-size: 7pt;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
 .sheet-head__meta {
   flex: none;
   display: flex;
@@ -1981,6 +2002,10 @@ svg { display: block; }
 .sheet-head.is-light .sheet-head__meta strong,
 .sheet-head.is-light .team-logo__monogram {
   color: #111;
+}
+
+.sheet-head.is-light .sheet-head__people {
+  color: rgba(17, 17, 17, .7);
 }
 
 .sheet-head.is-light .sheet-head__brand .team-logo {
@@ -2173,7 +2198,8 @@ svg { display: block; }
   }
 
   html:not([data-print-color="1"]) .sheet-head__top,
-  html:not([data-print-color="1"]) .sheet-head__meta span {
+  html:not([data-print-color="1"]) .sheet-head__meta span,
+  html:not([data-print-color="1"]) .sheet-head__people {
     color: #555 !important;
   }
 
