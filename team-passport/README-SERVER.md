@@ -41,13 +41,21 @@ team-passport/
 
 Установите `team-passport-wordpress-plugin.zip` через **Плагины → Добавить новый → Загрузить плагин** и активируйте.
 
-Плагин уже настроен на адрес:
+Плагин по умолчанию ведёт на GitHub Pages:
 
 ```text
-https://perm-volley.ru/team-passport/
+https://nkchrt.github.io/team-passport/
 ```
 
-На странице команды он заменит кнопку «Распечатать паспорт команды» на «Открыть паспорт команды».
+Если приложение открывается с этого сервера, добавьте в дочернюю тему:
+
+```php
+add_filter('team_passport_app_url', function () {
+    return 'https://perm-volley.ru/team-passport/';
+});
+```
+
+Фото и логотип всё равно идут через прокси плагина на `perm-volley.ru`.
 
 ## 5. Если адрес другой
 

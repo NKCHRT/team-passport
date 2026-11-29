@@ -33,6 +33,11 @@
     return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
   }
 
+  function proxied(url) {
+    if (!url) return '';
+    return config.proxyUrl ? config.proxyUrl + encodeURIComponent(url) : url;
+  }
+
   function collectPlayer(card) {
     var name = text('.playerCard__name', card);
     if (!name) return null;
@@ -46,7 +51,7 @@
     if (birth) player.birth = birth;
     if (number) player.number = number;
     if (position) player.position = position;
-    if (photo && (photo.currentSrc || photo.src)) player.photo = photo.currentSrc || photo.src;
+    if (photo && (photo.currentSrc || photo.src)) player.photo = proxied(photo.currentSrc || photo.src);
 
     return player;
   }
@@ -65,7 +70,7 @@
       representative: text('.team-representative, .team__representative, [data-representative]', document),
       accent: '#D9251C'
     };
-    if (config.logoUrl) team.logoUrl = config.logoUrl;
+    if (config.logoUrl) team.logoUrl = proxied(config.logoUrl);
     var season = seasonFrom(title);
     if (season) team.season = season;
 

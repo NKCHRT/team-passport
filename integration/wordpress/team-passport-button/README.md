@@ -19,21 +19,33 @@ No build step, no Composer, no database tables.
 
 ## Point it at another app address
 
-By default the button opens the federation copy:
+By default the button opens the GitHub Pages copy:
 
 ```text
-https://perm-volley.ru/team-passport/
+https://nkchrt.github.io/team-passport/
 ```
 
 If the app is installed somewhere else, add this to a child theme or a small site plugin:
 
 ```php
 add_filter('team_passport_app_url', function () {
-    return 'https://example.ru/team-passport/';
+    return 'https://perm-volley.ru/team-passport/';
 });
 ```
 
-Then the app and the site share an origin, and photos and the team logo work without CORS limits.
+The image proxy still runs on this WordPress host, so moving the app does not change how photos are loaded.
+
+## Image proxy
+
+WordPress uploads on `perm-volley.ru` do not send CORS headers. The plugin therefore registers a public read-only proxy:
+
+```text
+/wp-admin/admin-ajax.php?action=team_passport_image&url=<upload URL>
+```
+
+It returns the image with `Access-Control-Allow-Origin: *`, so the app on `github.io` can load every player photo and the team logo. Only images under this site's `/wp-content/uploads/` are accepted; other URLs are refused. The proxy is for public team-page images only.
+
+If a security plugin blocks unauthenticated `admin-ajax.php` requests, allow the `team_passport_image` action.
 
 ## How it works
 
@@ -58,8 +70,8 @@ This is the same public import API documented in `SITE-INTEGRATION.md`. A static
 
 - **Numbers and positions are not on the federation page.** The script will pass them if the markup later adds `.playerCard__number`, `.playerCard__position`, `.playerCard__amp`, or `data-number`/`data-position`.
 - **Coach and representative are not on the federation page.** They are not passed; fill them in the app.
-- **Photos and logo on GitHub Pages:** the page is on `perm-volley.ru`, the app on `github.io`; image fetches may be blocked by CORS. Hosting the app on `perm-volley.ru` avoids this. Without images the app still opens and uses initials/monogram.
-- **URL length:** 17 players with photo URLs fit in a normal URL. For 60 players with data-URL photos, use a server-side endpoint or host the app on the same origin.
+- **Image proxy:** photos and the logo are routed through `admin-ajax.php` on `perm-volley.ru`. The app on `github.io` can then read them without CORS errors. If the proxy is blocked, the app falls back to initials/monogram.
+- **URL length:** 17 players with proxied photo URLs fit in a normal URL. A 60-player roster may exceed practical URL lengths; for that size use a server-side storage step or host the app on the same origin.
 - The button data is generated in the browser from the visible page; it is not a signed server payload. Do not add private phone numbers or emails to it.
 
 ## Uninstall
