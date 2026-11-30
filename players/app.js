@@ -212,7 +212,7 @@
         ["date", player.birth || "—"],
         ["age", player.age == null ? "—" : String(player.age)],
         ["team", player.team],
-        ["group", player.groupLabel],
+        ["group", player.groupShort],
         ["gender", player.genderLabel],
       ];
       cells.forEach(([className, value], cellIndex) => {
@@ -312,7 +312,7 @@
         map.set(player.teamId, {
           team: player.team,
           gender: player.genderLabel,
-          group: player.group,
+          group: player.groupShort,
           competition: player.competition,
           count: 0,
           ages: [],
@@ -388,7 +388,7 @@
           age: player.age ?? "",
           team: player.team,
           gender: player.genderLabel,
-          group: player.group,
+          group: player.groupShort,
           competition: player.competition,
           season: player.season,
           role: player.role || "",
@@ -470,18 +470,18 @@
       });
 
       const groupStart = 17;
-      summary.getCell(`A${groupStart}`).value = "По группам";
+      summary.getCell(`A${groupStart}`).value = "По соревнованиям";
       summary.getCell(`A${groupStart}`).font = { name: "Calibri", size: 12, bold: true, color: { argb: "FF1B1916" } };
       const groupHeader = summary.getRow(groupStart + 1);
       groupHeader.getCell(1).value = "Пол";
-      groupHeader.getCell(2).value = "Группа";
+      groupHeader.getCell(2).value = "Категория";
       groupHeader.getCell(3).value = "Команд";
       groupHeader.getCell(4).value = "Игроков";
       styleHeader(groupHeader);
       const groups = new Map();
       for (const row of rows) {
         const key = `${row.gender}-${row.group}`;
-        if (!groups.has(key)) groups.set(key, { gender: row.genderLabel, group: row.group, teams: new Set(), players: 0 });
+        if (!groups.has(key)) groups.set(key, { gender: row.genderLabel, group: row.groupShort, teams: new Set(), players: 0 });
         const entry = groups.get(key);
         entry.teams.add(row.teamId);
         entry.players += 1;
@@ -533,7 +533,7 @@
         player.age ?? "",
         player.team,
         player.genderLabel,
-        player.group,
+        player.groupShort,
         player.competition,
         player.season,
         player.role || "",
