@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Игроки сезона 2026/27 — ПГФВ</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-rule" aria-hidden="true"></div>
+    <div class="wrap topbar">
+      <div class="brand">
+        <img src="assets/fed-mark.png" alt="" width="38" height="38">
+        <div>
+          <div class="brand-name">Пермская городская федерация волейбола</div>
+          <div class="brand-sub">Реестр игроков</div>
+        </div>
+      </div>
+      <div class="top-meta">
+        <span>Сезон <b>2026/27</b></span>
+        <span>Данные на <b id="updated">—</b></span>
+        <a href="https://perm-volley.ru/teams/" target="_blank" rel="noopener">Источник: perm-volley.ru</a>
+      </div>
+    </div>
+
+    <div class="wrap hero">
+      <div>
+        <p class="eyebrow">Все команды · один реестр</p>
+        <h1>Игроки сезона</h1>
+        <p class="lead">Полный список игроков текущего сезона: команды, группы, даты рождения и возраст. Выгрузите всё в Excel или CSV либо отфильтруйте нужный срез.</p>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="exportExcel" type="button">Скачать Excel</button>
+        <button class="btn btn-secondary" id="exportCsv" type="button">CSV</button>
+      </div>
+    </div>
+
+    <div class="wrap stats" id="stats" aria-label="Сводка">
+      <div class="stat"><span class="stat-value" id="statTeams">—</span><span class="stat-label">Команд</span></div>
+      <div class="stat"><span class="stat-value" id="statPlayers">—</span><span class="stat-label">Игроков</span></div>
+      <div class="stat"><span class="stat-value" id="statGender">—</span><span class="stat-label">Мужчины / женщины</span></div>
+      <div class="stat"><span class="stat-value" id="statGroups">—</span><span class="stat-label">Групп</span></div>
+    </div>
+  </header>
+
+  <main class="wrap page">
+    <section class="toolbar" aria-label="Фильтры">
+      <div class="filters">
+        <label class="field field-search">
+          <span class="field-label">Поиск</span>
+          <input id="search" type="search" placeholder="Имя или команда" autocomplete="off">
+        </label>
+        <label class="field">
+          <span class="field-label">Пол</span>
+          <select id="gender">
+            <option value="">Все</option>
+            <option value="men">Мужчины</option>
+            <option value="women">Женщины</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field-label">Группа</span>
+          <select id="group">
+            <option value="">Все</option>
+          </select>
+        </label>
+        <label class="field field-team">
+          <span class="field-label">Команда</span>
+          <select id="team">
+            <option value="">Все</option>
+          </select>
+        </label>
+        <button class="btn btn-quiet" id="reset" type="button">Сбросить</button>
+      </div>
+      <div class="toolbar-bottom">
+        <p class="count" id="count" aria-live="polite">—</p>
+        <p class="hint">Excel содержит листы «Игроки», «Команды» и «Сводка»</p>
+      </div>
+    </section>
+
+    <section class="table-panel" aria-label="Список игроков">
+      <div class="table-wrap">
+        <table id="playersTable">
+          <caption class="sr-only">Игроки сезона 2026/27</caption>
+          <colgroup>
+            <col style="width:52px">
+            <col>
+            <col style="width:132px">
+            <col style="width:82px">
+            <col style="width:250px">
+            <col style="width:112px">
+            <col style="width:92px">
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col" class="num">№</th>
+              <th scope="col" data-sort="name" aria-sort="none">Игрок <span class="sort"></span></th>
+              <th scope="col" data-sort="birth" aria-sort="none">Дата рождения <span class="sort"></span></th>
+              <th scope="col" data-sort="age" aria-sort="none">Возраст <span class="sort"></span></th>
+              <th scope="col" data-sort="team" aria-sort="ascending">Команда <span class="sort"></span></th>
+              <th scope="col" data-sort="group" aria-sort="none">Группа <span class="sort"></span></th>
+              <th scope="col" data-sort="gender" aria-sort="none">Пол <span class="sort"></span></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div class="empty" id="empty" hidden>
+          <p>Ничего не найдено.</p>
+          <button class="btn btn-secondary" id="emptyReset" type="button">Сбросить фильтры</button>
+        </div>
+      </div>
+      <div class="pager">
+        <span class="range" id="range">—</span>
+        <div class="pager-buttons">
+          <button class="page-btn" id="firstPage" type="button" aria-label="Первая страница">«</button>
+          <button class="page-btn" id="prevPage" type="button" aria-label="Предыдущая страница">‹</button>
+          <span class="page-label" id="pageLabel">—</span>
+          <button class="page-btn" id="nextPage" type="button" aria-label="Следующая страница">›</button>
+          <button class="page-btn" id="lastPage" type="button" aria-label="Последняя страница">»</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="export-note">Экспорт учитывает текущий фильтр. В Excel даты рождения — настоящие даты, поэтому их можно сортировать и фильтровать по периоду.</p>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>ПГФВ · 2026</span>
+      <span>Данные: страницы команд perm-volley.ru · <span id="footerUpdated">—</span></span>
+    </div>
+  </footer>
+
+  <script src="vendor/exceljs.min.js"></script>
+  <script src="players.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
