@@ -268,6 +268,13 @@
     return age > 0 && age < 100 ? age : 0;
   }
 
+  function normalizeSeason(value) {
+    var source = String(value || '').replace(/\s+/g, ' ').trim();
+    if (!source) return '';
+    if (!/^(СЕЗОН|SEASON)\b/i.test(source)) source = 'СЕЗОН ' + source;
+    return source.toLocaleUpperCase('ru-RU').slice(0, 18);
+  }
+
   function sanitizeProject(raw) {
     if (!raw || typeof raw !== 'object' || !Array.isArray(raw.players)) return null;
     var team = raw.team && typeof raw.team === 'object' ? raw.team : {};
@@ -279,7 +286,7 @@
     return {
       team: {
         name: String(team.name || '').trim().slice(0, 30),
-        season: String(team.season || '').trim().slice(0, 18),
+        season: normalizeSeason(team.season),
         coach: String(team.coach || '').trim().slice(0, 60),
         representative: String(team.representative || '').trim().slice(0, 60),
         accent: normalizeHex(team.accent),
@@ -1377,7 +1384,7 @@
       state.team.logo = '';
     }
     if (name) state.team.name = String(name).toLocaleUpperCase('ru-RU').slice(0, 30);
-    if (team.season) state.team.season = String(team.season).toLocaleUpperCase('ru-RU').slice(0, 18);
+    if (team.season) state.team.season = normalizeSeason(team.season);
     if (Object.prototype.hasOwnProperty.call(team, 'coach')) {
       state.team.coach = String(team.coach || '').trim().slice(0, 60);
     }
@@ -1724,6 +1731,16 @@
         updateHeader();
         scheduleSave();
       });
+      if (input === el.teamSeason) {
+        input.addEventListener('change', function () {
+          var normalized = normalizeSeason(input.value);
+          input.value = normalized;
+          state.team.season = normalized;
+          updateHeader();
+          renderSheet();
+          scheduleSave();
+        });
+      }
     });
 
     [el.teamCoach, el.teamRepresentative].forEach(function (input) {
