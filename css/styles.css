@@ -1244,16 +1244,16 @@ svg { display: block; }
   gap: 2.4mm;
   border: 1px dashed #C8D1E1;
   background: rgba(255, 255, 255, .55);
-  cursor: pointer;
+  cursor: default;
   color: #8C98AB;
 }
 
 .card--empty::before { display: none; }
 
 .card--empty:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: #fff;
+  border-color: #C8D1E1;
+  color: #8C98AB;
+  background: rgba(255, 255, 255, .55);
   box-shadow: none;
 }
 

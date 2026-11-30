@@ -100,10 +100,6 @@
             <button class="icon-btn" id="btnSort" type="button" title="Сортировать по номеру" aria-label="Сортировать по номеру">
               <svg viewBox="0 0 24 24" fill="none"><path d="M7 4v16m0 0-3-3m3 3 3-3M17 20V4m0 0-3 3m3-3 3 3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
-            <button class="btn btn--small btn--accent" id="btnAdd" type="button">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              Игрок
-            </button>
           </div>
         </div>
         <label class="roster__search">
@@ -111,11 +107,7 @@
           <input id="rosterSearch" type="search" autocomplete="off" placeholder="Поиск по имени или номеру">
         </label>
         <div class="roster__list" id="rosterList"></div>
-        <button class="btn btn--ghost roster__add" id="btnAddBottom" type="button">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          Добавить игрока
-        </button>
-        <p class="roster__limit" id="rosterLimit">До 60 игроков · по 18 на лист</p>
+        <p class="roster__limit" id="rosterLimit">По 18 игроков на лист</p>
       </section>
     </div>
 
@@ -210,9 +202,6 @@
     <div class="card-toolbar" id="cardToolbar" hidden role="toolbar" aria-label="Действия с игроком">
       <button type="button" data-card-act="edit" title="Редактировать">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 20 4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m13.5 7.5 3 3" stroke="currentColor" stroke-width="1.6"/></svg>
-      </button>
-      <button type="button" data-card-act="duplicate" title="Дублировать">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1.5" stroke="currentColor" stroke-width="1.6"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8" stroke="currentColor" stroke-width="1.6"/></svg>
       </button>
       <button type="button" data-card-act="delete" title="Удалить" class="is-danger">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2m-8 0 1 13h8l1-13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>

@@ -37,8 +37,6 @@
     rosterSearch: $('rosterSearch'),
     toolbarCount: $('toolbarCount'),
     toolbarTeamName: $('toolbarTeamName'),
-    btnAdd: $('btnAdd'),
-    btnAddBottom: $('btnAddBottom'),
     btnSort: $('btnSort'),
     btnProject: $('btnProject'),
     projectMenu: $('projectMenu'),
@@ -465,9 +463,8 @@
 
   function emptyCardHtml() {
     return '' +
-      '<article class="card card--empty" data-empty="1" role="button" tabindex="0" aria-label="Добавить игрока">' +
-        '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>' +
-        '<span>Добавить игрока<span class="card--empty__hint">Свободное место</span></span>' +
+      '<article class="card card--empty" data-empty="1" aria-hidden="true">' +
+        '<span>Свободное место</span>' +
       '</article>';
   }
 
@@ -515,24 +512,6 @@
       row.classList.remove('is-selected');
     });
     if (el.cardToolbar) el.cardToolbar.hidden = true;
-  }
-
-  function duplicatePlayer(id) {
-    var source = state.players.filter(function (p) { return p.id === id; })[0];
-    if (!source) return;
-    if (state.players.length >= MAX_PLAYERS) {
-      toast('Достигнут лимит: ' + MAX_PLAYERS + ' игроков.', true);
-      return;
-    }
-    var copy = clone(source);
-    copy.id = uid();
-    var index = state.players.indexOf(source);
-    state.players.splice(index + 1, 0, copy);
-    ensureSingleCaptain(state.players);
-    ui.selectedId = copy.id;
-    renderAll();
-    saveNow();
-    toast('Игрок продублирован');
   }
 
   function deletePlayerById(id) {
@@ -614,15 +593,11 @@
   function renderRoster() {
     var n = state.players.length;
     el.rosterCount.textContent = n;
-    el.rosterLimit.textContent = n >= MAX_PLAYERS
-      ? 'Лимит: ' + MAX_PLAYERS + ' игроков'
-      : 'Можно добавить ещё ' + (MAX_PLAYERS - n) + ' · по 18 на лист';
+    el.rosterLimit.textContent = 'По 18 игроков на лист';
     el.rosterLimit.classList.toggle('is-warning', n >= MAX_PLAYERS);
-    el.btnAdd.disabled = n >= MAX_PLAYERS;
-    if (el.btnAddBottom) el.btnAddBottom.disabled = n >= MAX_PLAYERS;
 
     if (!n) {
-      el.rosterList.innerHTML = '<div class="roster__empty"><strong>Пока пусто.</strong><br>Добавьте первого игрока — карточка сразу появится на листе.</div>';
+      el.rosterList.innerHTML = '<div class="roster__empty"><strong>Пока пусто.</strong><br>Состав загрузится при открытии паспорта со страницы команды.</div>';
       return;
     }
 
@@ -1830,8 +1805,6 @@
       openEditor(row.getAttribute('data-id'));
     });
 
-    el.btnAdd.addEventListener('click', function () { openEditor(null); });
-    if (el.btnAddBottom) el.btnAddBottom.addEventListener('click', function () { openEditor(null); });
     if (el.rosterSearch) {
       el.rosterSearch.addEventListener('input', function () {
         ui.searchQuery = el.rosterSearch.value;
@@ -1918,11 +1891,7 @@
       }
       var card = event.target.closest('.card');
       if (!card) return;
-      if (card.hasAttribute('data-empty')) {
-        clearSelection();
-        openEditor(null);
-        return;
-      }
+      if (card.hasAttribute('data-empty')) return;
       clearSelection();
       openEditor(card.getAttribute('data-id'));
     });
@@ -1930,12 +1899,8 @@
     el.sheets.addEventListener('keydown', function (event) {
       if (event.key !== 'Enter' && event.key !== ' ') return;
       var card = event.target.closest('.card');
-      if (!card) return;
+      if (!card || card.hasAttribute('data-empty')) return;
       event.preventDefault();
-      if (card.hasAttribute('data-empty')) {
-        openEditor(null);
-        return;
-      }
       if (event.key === ' ') {
         selectCard(card.getAttribute('data-id'));
       } else {
@@ -2076,7 +2041,6 @@
       if (!button || !ui.selectedId) return;
       var action = button.getAttribute('data-card-act');
       if (action === 'edit') openEditor(ui.selectedId);
-      if (action === 'duplicate') duplicatePlayer(ui.selectedId);
       if (action === 'delete') deletePlayerById(ui.selectedId);
     });
 
@@ -2092,7 +2056,6 @@
 
   function commandItems() {
     return [
-      { id: 'add', label: 'Добавить игрока', group: 'Состав', run: function () { openEditor(null); } },
       { id: 'xlsx', label: 'Скачать Excel', group: 'Экспорт', run: exportXlsx },
       { id: 'pdf', label: 'Распечатать', group: 'Экспорт', run: printPdf },
       { id: 'theme-dark', label: 'Тёмная тема', group: 'Тема', run: function () { applyTheme('dark', true); } },
