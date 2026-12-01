@@ -127,7 +127,7 @@
       }
       if (state.team && player.teamId !== state.team) return false;
       if (query) {
-        const haystack = `${player.name} ${player.team} ${player.last}`.toLowerCase();
+        const haystack = `${player.name} ${player.team} ${player.last} ${player.role}`.toLowerCase();
         if (!haystack.includes(query)) return false;
       }
       return true;
@@ -222,8 +222,8 @@
           highlight(td, value, state.query.trim());
           if (player.role) {
             const role = document.createElement("span");
-            role.className = "role";
-            role.textContent = player.role.toLowerCase();
+            role.className = "role" + (player.role === "Капитан" ? " role--captain" : "");
+            role.textContent = " " + player.role;
             td.appendChild(role);
           }
         } else {
@@ -333,7 +333,7 @@
 
   function fileBase() {
     const suffix = state.gender || state.group || state.team || state.query.trim() ? "_выборка" : "_все";
-    return `Игроки_2026-27_${DATA.updated.replace(/\./g, "-")}${suffix}`;
+    return `Реестр_2026-27_${DATA.updated.replace(/\./g, "-")}${suffix}`;
   }
 
   function download(blob, filename) {
@@ -364,7 +364,7 @@
       wb.created = new Date();
       wb.modified = new Date();
 
-      const ws = wb.addWorksheet("Игроки", { views: [{ state: "frozen", ySplit: 1 }] });
+      const ws = wb.addWorksheet("Реестр", { views: [{ state: "frozen", ySplit: 1 }] });
       ws.columns = [
         { header: "№", key: "n", width: 6 },
         { header: "Фамилия", key: "last", width: 18 },
@@ -404,7 +404,7 @@
       ws.autoFilter = { from: "A1", to: `L${rows.length + 1}` };
       ws.views = [{ state: "frozen", ySplit: 1 }];
       ws.pageSetup = { orientation: "landscape", fitToPage: true, fitToWidth: 1, fitToHeight: 0, paperSize: 9 };
-      ws.headerFooter.oddFooter = "&LПГФВ · 2026/27&CИгроки сезона&RСтр. &P из &N";
+      ws.headerFooter.oddFooter = "&LПГФВ · 2026/27&CРеестр сезона&RСтр. &P из &N";
 
       const teams = teamAggregate(rows);
       const ts = wb.addWorksheet("Команды", { views: [{ state: "frozen", ySplit: 1 }] });
@@ -413,7 +413,7 @@
         { header: "Пол", key: "gender", width: 12 },
         { header: "Группа", key: "group", width: 9 },
         { header: "Соревнование", key: "competition", width: 30 },
-        { header: "Игроков", key: "count", width: 10 },
+        { header: "Карточек", key: "count", width: 10 },
         { header: "Средний возраст", key: "average", width: 16 },
         { header: "Ссылка", key: "source", width: 72 },
       ];
@@ -430,9 +430,9 @@
       summary.getColumn(2).width = 42;
       summary.getColumn(3).width = 16;
       summary.getColumn(4).width = 16;
-      summary.getCell("A1").value = "Игроки сезона 2026/27";
+      summary.getCell("A1").value = "Реестр сезона 2026/27";
       summary.getCell("A1").font = { name: "Calibri", size: 18, bold: true, color: { argb: "FF1B1916" } };
-      summary.getCell("A2").value = "Реестр игроков по данным сайта федерации";
+      summary.getCell("A2").value = "Все карточки по данным сайта федерации";
       summary.getCell("A2").font = { name: "Calibri", size: 11, color: { argb: "FF6B645B" } };
       summary.getCell("A4").value = "Источник";
       summary.getCell("B4").value = DATA.source;
@@ -454,7 +454,7 @@
       const avg = ages.length ? Math.round((ages.reduce((a, b) => a + b, 0) / ages.length) * 10) / 10 : "";
       const statsRows = [
         ["Команд", new Set(rows.map((row) => row.teamId)).size],
-        ["Игроков", rows.length],
+        ["Карточек", rows.length],
         ["Мужчин", rows.filter((row) => row.gender === "men").length],
         ["Женщин", rows.filter((row) => row.gender === "women").length],
         ["Капитанов", rows.filter((row) => row.role === "Капитан").length],
@@ -476,7 +476,7 @@
       groupHeader.getCell(1).value = "Пол";
       groupHeader.getCell(2).value = "Категория";
       groupHeader.getCell(3).value = "Команд";
-      groupHeader.getCell(4).value = "Игроков";
+      groupHeader.getCell(4).value = "Карточек";
       styleHeader(groupHeader);
       const groups = new Map();
       for (const row of rows) {

@@ -13,7 +13,7 @@
       "groupLabel": "Группа 1",
       "groupShort": "Группа 1",
       "competition": "Чемпионат города Перми",
-      "players": 22,
+      "players": 23,
       "ageAvg": 18.8,
       "source": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/sk-univer/"
     },
@@ -39,8 +39,8 @@
       "groupLabel": "Группа 1",
       "groupShort": "Группа 1",
       "competition": "Чемпионат города Перми",
-      "players": 22,
-      "ageAvg": 33.2,
+      "players": 23,
+      "ageAvg": 34.0,
       "source": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/gazpromgazoraspredelenie-perm/"
     },
     {
@@ -130,7 +130,7 @@
       "groupLabel": "Группа 1",
       "groupShort": "Группа 1",
       "competition": "Чемпионат города Перми",
-      "players": 22,
+      "players": 23,
       "ageAvg": 30.5,
       "source": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/uralhim/"
     },
@@ -507,7 +507,7 @@
       "groupLabel": "Группа 4",
       "groupShort": "Группа 4",
       "competition": "Первенство города Перми",
-      "players": 17,
+      "players": 18,
       "ageAvg": 17.5,
       "source": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-4-gruppa/kit/"
     },
@@ -585,7 +585,7 @@
       "groupLabel": "Группа 4",
       "groupShort": "Группа 4",
       "competition": "Первенство города Перми",
-      "players": 16,
+      "players": 17,
       "ageAvg": 18.5,
       "source": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-4-gruppa/pnk/"
     },
@@ -650,7 +650,7 @@
       "groupLabel": "Группа 4",
       "groupShort": "Группа 4",
       "competition": "Первенство города Перми",
-      "players": 11,
+      "players": 13,
       "ageAvg": 20.3,
       "source": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-4-gruppa/sk-provizor/"
     },
@@ -715,7 +715,7 @@
       "groupLabel": "Группа 4",
       "groupShort": "Группа 4",
       "competition": "Первенство города Перми",
-      "players": 13,
+      "players": 14,
       "ageAvg": 32.7,
       "source": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-4-gruppa/fotonika/"
     },
@@ -819,8 +819,8 @@
       "groupLabel": "Группа 1",
       "groupShort": "Группа 1",
       "competition": "Чемпионат города Перми",
-      "players": 14,
-      "ageAvg": 27.8,
+      "players": 17,
+      "ageAvg": 28.3,
       "source": "https://perm-volley.ru/teams/zhenskie-komandy/chempionat/pozharkom-2/"
     },
     {
@@ -858,7 +858,7 @@
       "groupLabel": "Группа 2",
       "groupShort": "Группа 2",
       "competition": "Первенство города Перми",
-      "players": 13,
+      "players": 14,
       "ageAvg": 30.3,
       "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-2-gruppa/motoviliha/"
     },
@@ -871,7 +871,7 @@
       "groupLabel": "Группа 2",
       "groupShort": "Группа 2",
       "competition": "Первенство города Перми",
-      "players": 12,
+      "players": 13,
       "ageAvg": 27.0,
       "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-2-gruppa/nika/"
     },
@@ -884,8 +884,8 @@
       "groupLabel": "Группа 2",
       "groupShort": "Группа 2",
       "competition": "Первенство города Перми",
-      "players": 19,
-      "ageAvg": 21.6,
+      "players": 20,
+      "ageAvg": 23.9,
       "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-2-gruppa/pgatu/"
     },
     {
@@ -897,7 +897,7 @@
       "groupLabel": "Группа 2",
       "groupShort": "Группа 2",
       "competition": "Первенство города Перми",
-      "players": 14,
+      "players": 15,
       "ageAvg": 28.8,
       "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-2-gruppa/puls-2026/"
     },
@@ -910,7 +910,7 @@
       "groupLabel": "Группа 2",
       "groupShort": "Группа 2",
       "competition": "Первенство города Перми",
-      "players": 10,
+      "players": 12,
       "ageAvg": 29.7,
       "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-2-gruppa/parma/"
     },
@@ -975,8 +975,8 @@
       "groupLabel": "Группа 2",
       "groupShort": "Группа 2",
       "competition": "Первенство города Перми",
-      "players": 9,
-      "ageAvg": 31.9,
+      "players": 10,
+      "ageAvg": 32.0,
       "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-2-gruppa/soyuzkonditer/"
     },
     {
@@ -1014,7 +1014,7 @@
       "groupLabel": "Группа 3",
       "groupShort": "Группа 3",
       "competition": "Первенство города Перми",
-      "players": 10,
+      "players": 11,
       "ageAvg": 29.9,
       "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-3-gruppa/nika-2-2021-2022-klub/"
     },
@@ -1066,7 +1066,7 @@
       "groupLabel": "Группа 3",
       "groupShort": "Группа 3",
       "competition": "Первенство города Перми",
-      "players": 12,
+      "players": 13,
       "ageAvg": 25.3,
       "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-3-gruppa/kamteks/"
     },
@@ -1131,7 +1131,7 @@
       "groupLabel": "Группа 3",
       "groupShort": "Группа 3",
       "competition": "Первенство города Перми",
-      "players": 12,
+      "players": 14,
       "ageAvg": 39.3,
       "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-3-gruppa/parma/"
     },
@@ -1157,7 +1157,7 @@
       "groupLabel": "Группа 3",
       "groupShort": "Группа 3",
       "competition": "Первенство города Перми",
-      "players": 10,
+      "players": 13,
       "ageAvg": 35.7,
       "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-3-gruppa/perpektiva/"
     },
@@ -1183,7 +1183,7 @@
       "groupLabel": "Группа 3",
       "groupShort": "Группа 3",
       "competition": "Первенство города Перми",
-      "players": 11,
+      "players": 13,
       "ageAvg": 19.6,
       "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-3-gruppa/pgfa-provizor/"
     },
@@ -1222,7 +1222,7 @@
       "groupLabel": "Группа 3",
       "groupShort": "Группа 3",
       "competition": "Первенство города Перми",
-      "players": 18,
+      "players": 19,
       "ageAvg": 31.7,
       "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-3-gruppa/sorbent/"
     },
@@ -1287,8 +1287,8 @@
       "groupLabel": "Группа 3",
       "groupShort": "Группа 3",
       "competition": "Первенство города Перми",
-      "players": 12,
-      "ageAvg": 30.8,
+      "players": 13,
+      "ageAvg": 32.9,
       "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-3-gruppa/froly/"
     },
     {
@@ -1313,7 +1313,7 @@
       "groupLabel": "Девушки 16 лет и младше",
       "groupShort": "Девушки",
       "competition": "Девушки 16 лет и младше",
-      "players": 16,
+      "players": 17,
       "ageAvg": 14.4,
       "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-sredi-komand-devushek/iskra-proton-isaev/"
     },
@@ -1352,7 +1352,7 @@
       "groupLabel": "Девушки 16 лет и младше",
       "groupShort": "Девушки",
       "competition": "Девушки 16 лет и младше",
-      "players": 23,
+      "players": 24,
       "ageAvg": 14.2,
       "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-sredi-komand-devushek/pozharkom-plejmejker/"
     },
@@ -2919,6 +2919,25 @@
       "season": "2026/27"
     },
     {
+      "id": "women-g3-nika-2-2021-2022-klub-11",
+      "teamId": "women-g3-nika-2-2021-2022-klub",
+      "team": "Алькор 2027",
+      "gender": "women",
+      "genderLabel": "Женщины",
+      "group": 3,
+      "groupLabel": "Группа 3",
+      "groupShort": "Группа 3",
+      "competition": "Первенство города Перми",
+      "name": "Полиэктова Алена",
+      "last": "Полиэктова",
+      "first": "Алена",
+      "birth": "",
+      "age": null,
+      "role": "Тренер",
+      "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-3-gruppa/nika-2-2021-2022-klub/",
+      "season": "2026/27"
+    },
+    {
       "id": "women-g3-nika-2-2021-2022-klub-03",
       "teamId": "women-g3-nika-2-2021-2022-klub",
       "team": "Алькор 2027",
@@ -3352,6 +3371,25 @@
       "birth": "05.05.2005",
       "age": 21,
       "role": "",
+      "source": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/sk-univer/",
+      "season": "2026/27"
+    },
+    {
+      "id": "men-g1-sk-univer-23",
+      "teamId": "men-g1-sk-univer",
+      "team": "ВК Универ 2027",
+      "gender": "men",
+      "genderLabel": "Мужчины",
+      "group": 1,
+      "groupLabel": "Группа 1",
+      "groupShort": "Группа 1",
+      "competition": "Чемпионат города Перми",
+      "name": "Дудин Павел Иванович",
+      "last": "Дудин",
+      "first": "Павел Иванович",
+      "birth": "",
+      "age": null,
+      "role": "Представитель",
       "source": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/sk-univer/",
       "season": "2026/27"
     },
@@ -4534,7 +4572,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-gazpromgazoraspredelenie-perm-22",
+      "id": "men-g1-gazpromgazoraspredelenie-perm-23",
       "teamId": "men-g1-gazpromgazoraspredelenie-perm",
       "team": "Газпром Газораспределение 2027",
       "gender": "men",
@@ -4591,7 +4629,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-gazpromgazoraspredelenie-perm-16",
+      "id": "men-g1-gazpromgazoraspredelenie-perm-17",
       "teamId": "men-g1-gazpromgazoraspredelenie-perm",
       "team": "Газпром Газораспределение 2027",
       "gender": "men",
@@ -4610,7 +4648,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-gazpromgazoraspredelenie-perm-12",
+      "id": "men-g1-gazpromgazoraspredelenie-perm-13",
       "teamId": "men-g1-gazpromgazoraspredelenie-perm",
       "team": "Газпром Газораспределение 2027",
       "gender": "men",
@@ -4629,7 +4667,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-gazpromgazoraspredelenie-perm-01",
+      "id": "men-g1-gazpromgazoraspredelenie-perm-02",
       "teamId": "men-g1-gazpromgazoraspredelenie-perm",
       "team": "Газпром Газораспределение 2027",
       "gender": "men",
@@ -4648,7 +4686,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-gazpromgazoraspredelenie-perm-13",
+      "id": "men-g1-gazpromgazoraspredelenie-perm-14",
       "teamId": "men-g1-gazpromgazoraspredelenie-perm",
       "team": "Газпром Газораспределение 2027",
       "gender": "men",
@@ -4667,7 +4705,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-gazpromgazoraspredelenie-perm-02",
+      "id": "men-g1-gazpromgazoraspredelenie-perm-03",
       "teamId": "men-g1-gazpromgazoraspredelenie-perm",
       "team": "Газпром Газораспределение 2027",
       "gender": "men",
@@ -4705,7 +4743,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-gazpromgazoraspredelenie-perm-19",
+      "id": "men-g1-gazpromgazoraspredelenie-perm-20",
       "teamId": "men-g1-gazpromgazoraspredelenie-perm",
       "team": "Газпром Газораспределение 2027",
       "gender": "men",
@@ -4724,7 +4762,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-gazpromgazoraspredelenie-perm-06",
+      "id": "men-g1-gazpromgazoraspredelenie-perm-07",
       "teamId": "men-g1-gazpromgazoraspredelenie-perm",
       "team": "Газпром Газораспределение 2027",
       "gender": "men",
@@ -4762,7 +4800,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-gazpromgazoraspredelenie-perm-20",
+      "id": "men-g1-gazpromgazoraspredelenie-perm-21",
       "teamId": "men-g1-gazpromgazoraspredelenie-perm",
       "team": "Газпром Газораспределение 2027",
       "gender": "men",
@@ -4800,7 +4838,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-gazpromgazoraspredelenie-perm-18",
+      "id": "men-g1-gazpromgazoraspredelenie-perm-19",
       "teamId": "men-g1-gazpromgazoraspredelenie-perm",
       "team": "Газпром Газораспределение 2027",
       "gender": "men",
@@ -4838,7 +4876,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-gazpromgazoraspredelenie-perm-21",
+      "id": "men-g1-gazpromgazoraspredelenie-perm-22",
       "teamId": "men-g1-gazpromgazoraspredelenie-perm",
       "team": "Газпром Газораспределение 2027",
       "gender": "men",
@@ -4857,7 +4895,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-gazpromgazoraspredelenie-perm-08",
+      "id": "men-g1-gazpromgazoraspredelenie-perm-09",
       "teamId": "men-g1-gazpromgazoraspredelenie-perm",
       "team": "Газпром Газораспределение 2027",
       "gender": "men",
@@ -4876,7 +4914,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-gazpromgazoraspredelenie-perm-14",
+      "id": "men-g1-gazpromgazoraspredelenie-perm-15",
       "teamId": "men-g1-gazpromgazoraspredelenie-perm",
       "team": "Газпром Газораспределение 2027",
       "gender": "men",
@@ -4914,7 +4952,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-gazpromgazoraspredelenie-perm-07",
+      "id": "men-g1-gazpromgazoraspredelenie-perm-08",
       "teamId": "men-g1-gazpromgazoraspredelenie-perm",
       "team": "Газпром Газораспределение 2027",
       "gender": "men",
@@ -4929,6 +4967,25 @@
       "birth": "30.06.1987",
       "age": 39,
       "role": "",
+      "source": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/gazpromgazoraspredelenie-perm/",
+      "season": "2026/27"
+    },
+    {
+      "id": "men-g1-gazpromgazoraspredelenie-perm-01",
+      "teamId": "men-g1-gazpromgazoraspredelenie-perm",
+      "team": "Газпром Газораспределение 2027",
+      "gender": "men",
+      "genderLabel": "Мужчины",
+      "group": 1,
+      "groupLabel": "Группа 1",
+      "groupShort": "Группа 1",
+      "competition": "Чемпионат города Перми",
+      "name": "Матковский Евгений Александрович",
+      "last": "Матковский",
+      "first": "Евгений Александрович",
+      "birth": "28.05.1976",
+      "age": 50,
+      "role": "Тренер",
       "source": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/gazpromgazoraspredelenie-perm/",
       "season": "2026/27"
     },
@@ -4952,7 +5009,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-gazpromgazoraspredelenie-perm-17",
+      "id": "men-g1-gazpromgazoraspredelenie-perm-18",
       "teamId": "men-g1-gazpromgazoraspredelenie-perm",
       "team": "Газпром Газораспределение 2027",
       "gender": "men",
@@ -4971,7 +5028,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-gazpromgazoraspredelenie-perm-04",
+      "id": "men-g1-gazpromgazoraspredelenie-perm-05",
       "teamId": "men-g1-gazpromgazoraspredelenie-perm",
       "team": "Газпром Газораспределение 2027",
       "gender": "men",
@@ -5009,7 +5066,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-gazpromgazoraspredelenie-perm-03",
+      "id": "men-g1-gazpromgazoraspredelenie-perm-04",
       "teamId": "men-g1-gazpromgazoraspredelenie-perm",
       "team": "Газпром Газораспределение 2027",
       "gender": "men",
@@ -5028,7 +5085,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-gazpromgazoraspredelenie-perm-09",
+      "id": "men-g1-gazpromgazoraspredelenie-perm-10",
       "teamId": "men-g1-gazpromgazoraspredelenie-perm",
       "team": "Газпром Газораспределение 2027",
       "gender": "men",
@@ -5047,7 +5104,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-gazpromgazoraspredelenie-perm-15",
+      "id": "men-g1-gazpromgazoraspredelenie-perm-16",
       "teamId": "men-g1-gazpromgazoraspredelenie-perm",
       "team": "Газпром Газораспределение 2027",
       "gender": "men",
@@ -5085,7 +5142,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-gazpromgazoraspredelenie-perm-05",
+      "id": "men-g1-gazpromgazoraspredelenie-perm-06",
       "teamId": "men-g1-gazpromgazoraspredelenie-perm",
       "team": "Газпром Газораспределение 2027",
       "gender": "men",
@@ -5104,7 +5161,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-gazpromgazoraspredelenie-perm-11",
+      "id": "men-g1-gazpromgazoraspredelenie-perm-12",
       "teamId": "men-g1-gazpromgazoraspredelenie-perm",
       "team": "Газпром Газораспределение 2027",
       "gender": "men",
@@ -5199,7 +5256,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-gazpromgazoraspredelenie-perm-10",
+      "id": "men-g1-gazpromgazoraspredelenie-perm-11",
       "teamId": "men-g1-gazpromgazoraspredelenie-perm",
       "team": "Газпром Газораспределение 2027",
       "gender": "men",
@@ -7688,6 +7745,25 @@
       "season": "2026/27"
     },
     {
+      "id": "women-g4-iskra-proton-isaev-17",
+      "teamId": "women-g4-iskra-proton-isaev",
+      "team": "Искра Новые Ляды (Исаев) 2027",
+      "gender": "women",
+      "genderLabel": "Женщины",
+      "group": 4,
+      "groupLabel": "Девушки 16 лет и младше",
+      "groupShort": "Девушки",
+      "competition": "Девушки 16 лет и младше",
+      "name": "Исаев Руслан Гасанович",
+      "last": "Исаев",
+      "first": "Руслан Гасанович",
+      "birth": "",
+      "age": null,
+      "role": "Тренер",
+      "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-sredi-komand-devushek/iskra-proton-isaev/",
+      "season": "2026/27"
+    },
+    {
       "id": "women-g4-iskra-proton-isaev-13",
       "teamId": "women-g4-iskra-proton-isaev",
       "team": "Искра Новые Ляды (Исаев) 2027",
@@ -8106,6 +8182,25 @@
       "season": "2026/27"
     },
     {
+      "id": "women-g3-kamteks-13",
+      "teamId": "women-g3-kamteks",
+      "team": "КАМТЭКС-ХИМПРОМ 2027",
+      "gender": "women",
+      "genderLabel": "Женщины",
+      "group": 3,
+      "groupLabel": "Группа 3",
+      "groupShort": "Группа 3",
+      "competition": "Первенство города Перми",
+      "name": "Дурновцев Дмитрий",
+      "last": "Дурновцев",
+      "first": "Дмитрий",
+      "birth": "",
+      "age": null,
+      "role": "Тренер",
+      "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-3-gruppa/kamteks/",
+      "season": "2026/27"
+    },
+    {
       "id": "women-g3-kamteks-03",
       "teamId": "women-g3-kamteks",
       "team": "КАМТЭКС-ХИМПРОМ 2027",
@@ -8296,7 +8391,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g4-kit-01",
+      "id": "men-g4-kit-02",
       "teamId": "men-g4-kit",
       "team": "КИТ 2027",
       "gender": "men",
@@ -8315,7 +8410,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g4-kit-09",
+      "id": "men-g4-kit-10",
       "teamId": "men-g4-kit",
       "team": "КИТ 2027",
       "gender": "men",
@@ -8334,7 +8429,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g4-kit-08",
+      "id": "men-g4-kit-09",
       "teamId": "men-g4-kit",
       "team": "КИТ 2027",
       "gender": "men",
@@ -8353,7 +8448,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g4-kit-06",
+      "id": "men-g4-kit-07",
       "teamId": "men-g4-kit",
       "team": "КИТ 2027",
       "gender": "men",
@@ -8372,7 +8467,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g4-kit-13",
+      "id": "men-g4-kit-14",
       "teamId": "men-g4-kit",
       "team": "КИТ 2027",
       "gender": "men",
@@ -8391,7 +8486,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g4-kit-15",
+      "id": "men-g4-kit-16",
       "teamId": "men-g4-kit",
       "team": "КИТ 2027",
       "gender": "men",
@@ -8410,7 +8505,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g4-kit-07",
+      "id": "men-g4-kit-08",
       "teamId": "men-g4-kit",
       "team": "КИТ 2027",
       "gender": "men",
@@ -8429,7 +8524,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g4-kit-02",
+      "id": "men-g4-kit-03",
       "teamId": "men-g4-kit",
       "team": "КИТ 2027",
       "gender": "men",
@@ -8448,7 +8543,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g4-kit-12",
+      "id": "men-g4-kit-13",
       "teamId": "men-g4-kit",
       "team": "КИТ 2027",
       "gender": "men",
@@ -8467,7 +8562,26 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g4-kit-10",
+      "id": "men-g4-kit-01",
+      "teamId": "men-g4-kit",
+      "team": "КИТ 2027",
+      "gender": "men",
+      "genderLabel": "Мужчины",
+      "group": 4,
+      "groupLabel": "Группа 4",
+      "groupShort": "Группа 4",
+      "competition": "Первенство города Перми",
+      "name": "Обирин Владимир Сергеевич- представитель команды",
+      "last": "Обирин",
+      "first": "Владимир Сергеевич- представитель команды",
+      "birth": "",
+      "age": null,
+      "role": "Представитель",
+      "source": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-4-gruppa/kit/",
+      "season": "2026/27"
+    },
+    {
+      "id": "men-g4-kit-11",
       "teamId": "men-g4-kit",
       "team": "КИТ 2027",
       "gender": "men",
@@ -8486,7 +8600,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g4-kit-11",
+      "id": "men-g4-kit-12",
       "teamId": "men-g4-kit",
       "team": "КИТ 2027",
       "gender": "men",
@@ -8505,7 +8619,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g4-kit-16",
+      "id": "men-g4-kit-17",
       "teamId": "men-g4-kit",
       "team": "КИТ 2027",
       "gender": "men",
@@ -8524,7 +8638,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g4-kit-03",
+      "id": "men-g4-kit-04",
       "teamId": "men-g4-kit",
       "team": "КИТ 2027",
       "gender": "men",
@@ -8543,7 +8657,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g4-kit-04",
+      "id": "men-g4-kit-05",
       "teamId": "men-g4-kit",
       "team": "КИТ 2027",
       "gender": "men",
@@ -8562,7 +8676,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g4-kit-17",
+      "id": "men-g4-kit-18",
       "teamId": "men-g4-kit",
       "team": "КИТ 2027",
       "gender": "men",
@@ -8581,7 +8695,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g4-kit-05",
+      "id": "men-g4-kit-06",
       "teamId": "men-g4-kit",
       "team": "КИТ 2027",
       "gender": "men",
@@ -8600,7 +8714,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g4-kit-14",
+      "id": "men-g4-kit-15",
       "teamId": "men-g4-kit",
       "team": "КИТ 2027",
       "gender": "men",
@@ -12039,6 +12153,25 @@
       "season": "2026/27"
     },
     {
+      "id": "women-g2-motoviliha-14",
+      "teamId": "women-g2-motoviliha",
+      "team": "Мотовилиха 2027",
+      "gender": "women",
+      "genderLabel": "Женщины",
+      "group": 2,
+      "groupLabel": "Группа 2",
+      "groupShort": "Группа 2",
+      "competition": "Первенство города Перми",
+      "name": "Рзаев Будаг Джаброглы",
+      "last": "Рзаев",
+      "first": "Будаг Джаброглы",
+      "birth": "",
+      "age": null,
+      "role": "Тренер",
+      "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-2-gruppa/motoviliha/",
+      "season": "2026/27"
+    },
+    {
       "id": "women-g2-motoviliha-07",
       "teamId": "women-g2-motoviliha",
       "team": "Мотовилиха 2027",
@@ -13160,6 +13293,25 @@
       "season": "2026/27"
     },
     {
+      "id": "women-g2-nika-13",
+      "teamId": "women-g2-nika",
+      "team": "Ника 2027",
+      "gender": "women",
+      "genderLabel": "Женщины",
+      "group": 2,
+      "groupLabel": "Группа 2",
+      "groupShort": "Группа 2",
+      "competition": "Первенство города Перми",
+      "name": "Вшивков Александр",
+      "last": "Вшивков",
+      "first": "Александр",
+      "birth": "",
+      "age": null,
+      "role": "Тренер",
+      "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-2-gruppa/nika/",
+      "season": "2026/27"
+    },
+    {
       "id": "women-g2-nika-11",
       "teamId": "women-g2-nika",
       "team": "Ника 2027",
@@ -14205,6 +14357,25 @@
       "season": "2026/27"
     },
     {
+      "id": "women-g2-pgatu-20",
+      "teamId": "women-g2-pgatu",
+      "team": "ПГАТУ 2027",
+      "gender": "women",
+      "genderLabel": "Женщины",
+      "group": 2,
+      "groupLabel": "Группа 2",
+      "groupShort": "Группа 2",
+      "competition": "Первенство города Перми",
+      "name": "Московченко Андрей Евгеньевич",
+      "last": "Московченко",
+      "first": "Андрей Евгеньевич",
+      "birth": "24.07.1960",
+      "age": 66,
+      "role": "Тренер",
+      "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-2-gruppa/pgatu/",
+      "season": "2026/27"
+    },
+    {
       "id": "women-g2-pgatu-11",
       "teamId": "women-g2-pgatu",
       "team": "ПГАТУ 2027",
@@ -14794,6 +14965,25 @@
       "season": "2026/27"
     },
     {
+      "id": "men-g4-pnk-17",
+      "teamId": "men-g4-pnk",
+      "team": "ПНК 2027",
+      "gender": "men",
+      "genderLabel": "Мужчины",
+      "group": 4,
+      "groupLabel": "Группа 4",
+      "groupShort": "Группа 4",
+      "competition": "Первенство города Перми",
+      "name": "ГОЛОВАНОВ Александр Владимирович",
+      "last": "ГОЛОВАНОВ",
+      "first": "Александр Владимирович",
+      "birth": "",
+      "age": null,
+      "role": "Представитель",
+      "source": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-4-gruppa/pnk/",
+      "season": "2026/27"
+    },
+    {
       "id": "men-g4-pnk-03",
       "teamId": "men-g4-pnk",
       "team": "ПНК 2027",
@@ -15155,6 +15345,25 @@
       "season": "2026/27"
     },
     {
+      "id": "women-g2-puls-2026-15",
+      "teamId": "women-g2-puls-2026",
+      "team": "ПУЛЬС 2027",
+      "gender": "women",
+      "genderLabel": "Женщины",
+      "group": 2,
+      "groupLabel": "Группа 2",
+      "groupShort": "Группа 2",
+      "competition": "Первенство города Перми",
+      "name": "Полиэктова Алена",
+      "last": "Полиэктова",
+      "first": "Алена",
+      "birth": "",
+      "age": null,
+      "role": "Тренер",
+      "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-2-gruppa/puls-2026/",
+      "season": "2026/27"
+    },
+    {
       "id": "women-g2-puls-2026-13",
       "teamId": "women-g2-puls-2026",
       "team": "ПУЛЬС 2027",
@@ -15421,6 +15630,25 @@
       "season": "2026/27"
     },
     {
+      "id": "women-g3-parma-13",
+      "teamId": "women-g3-parma",
+      "team": "Парма 2 2027",
+      "gender": "women",
+      "genderLabel": "Женщины",
+      "group": 3,
+      "groupLabel": "Группа 3",
+      "groupShort": "Группа 3",
+      "competition": "Первенство города Перми",
+      "name": "Паньков Сергей Владимирович",
+      "last": "Паньков",
+      "first": "Сергей Владимирович",
+      "birth": "",
+      "age": null,
+      "role": "Старший тренер",
+      "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-3-gruppa/parma/",
+      "season": "2026/27"
+    },
+    {
       "id": "women-g3-parma-05",
       "teamId": "women-g3-parma",
       "team": "Парма 2 2027",
@@ -15436,6 +15664,25 @@
       "birth": "14.01.1965",
       "age": 61,
       "role": "",
+      "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-3-gruppa/parma/",
+      "season": "2026/27"
+    },
+    {
+      "id": "women-g3-parma-14",
+      "teamId": "women-g3-parma",
+      "team": "Парма 2 2027",
+      "gender": "women",
+      "genderLabel": "Женщины",
+      "group": 3,
+      "groupLabel": "Группа 3",
+      "groupShort": "Группа 3",
+      "competition": "Первенство города Перми",
+      "name": "Панькова Ирина Юрьевна",
+      "last": "Панькова",
+      "first": "Ирина Юрьевна",
+      "birth": "",
+      "age": null,
+      "role": "Тренер",
       "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-3-gruppa/parma/",
       "season": "2026/27"
     },
@@ -15817,6 +16064,44 @@
       "age": 6,
       "role": "",
       "source": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-3-gruppa/parma-veteran/",
+      "season": "2026/27"
+    },
+    {
+      "id": "women-g2-parma-11",
+      "teamId": "women-g2-parma",
+      "team": "Парма 2027",
+      "gender": "women",
+      "genderLabel": "Женщины",
+      "group": 2,
+      "groupLabel": "Группа 2",
+      "groupShort": "Группа 2",
+      "competition": "Первенство города Перми",
+      "name": "Паньков Сергей Владимирович",
+      "last": "Паньков",
+      "first": "Сергей Владимирович",
+      "birth": "",
+      "age": null,
+      "role": "Старший тренер",
+      "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-2-gruppa/parma/",
+      "season": "2026/27"
+    },
+    {
+      "id": "women-g2-parma-12",
+      "teamId": "women-g2-parma",
+      "team": "Парма 2027",
+      "gender": "women",
+      "genderLabel": "Женщины",
+      "group": 2,
+      "groupLabel": "Группа 2",
+      "groupShort": "Группа 2",
+      "competition": "Первенство города Перми",
+      "name": "Панькова Ирина Юрьевна",
+      "last": "Панькова",
+      "first": "Ирина Юрьевна",
+      "birth": "",
+      "age": null,
+      "role": "Тренер",
+      "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-2-gruppa/parma/",
       "season": "2026/27"
     },
     {
@@ -17815,6 +18100,25 @@
       "season": "2026/27"
     },
     {
+      "id": "women-g1-pozharkom-2-16",
+      "teamId": "women-g1-pozharkom-2",
+      "team": "ПожарКом 2027",
+      "gender": "women",
+      "genderLabel": "Женщины",
+      "group": 1,
+      "groupLabel": "Группа 1",
+      "groupShort": "Группа 1",
+      "competition": "Чемпионат города Перми",
+      "name": "Волосняков Иван",
+      "last": "Волосняков",
+      "first": "Иван",
+      "birth": "",
+      "age": null,
+      "role": "Тренер",
+      "source": "https://perm-volley.ru/teams/zhenskie-komandy/chempionat/pozharkom-2/",
+      "season": "2026/27"
+    },
+    {
       "id": "women-g1-pozharkom-2-04",
       "teamId": "women-g1-pozharkom-2",
       "team": "ПожарКом 2027",
@@ -17910,6 +18214,25 @@
       "season": "2026/27"
     },
     {
+      "id": "women-g1-pozharkom-2-15",
+      "teamId": "women-g1-pozharkom-2",
+      "team": "ПожарКом 2027",
+      "gender": "women",
+      "genderLabel": "Женщины",
+      "group": 1,
+      "groupLabel": "Группа 1",
+      "groupShort": "Группа 1",
+      "competition": "Чемпионат города Перми",
+      "name": "Иванов Сергей",
+      "last": "Иванов",
+      "first": "Сергей",
+      "birth": "",
+      "age": null,
+      "role": "Старший тренер",
+      "source": "https://perm-volley.ru/teams/zhenskie-komandy/chempionat/pozharkom-2/",
+      "season": "2026/27"
+    },
+    {
       "id": "men-g1-pozharkom-1-05",
       "teamId": "men-g1-pozharkom-1",
       "team": "ПожарКом 2027",
@@ -17926,6 +18249,25 @@
       "age": 36,
       "role": "",
       "source": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/pozharkom-1/",
+      "season": "2026/27"
+    },
+    {
+      "id": "women-g1-pozharkom-2-17",
+      "teamId": "women-g1-pozharkom-2",
+      "team": "ПожарКом 2027",
+      "gender": "women",
+      "genderLabel": "Женщины",
+      "group": 1,
+      "groupLabel": "Группа 1",
+      "groupShort": "Группа 1",
+      "competition": "Чемпионат города Перми",
+      "name": "Котельников Евгений",
+      "last": "Котельников",
+      "first": "Евгений",
+      "birth": "18.02.1991",
+      "age": 35,
+      "role": "Помощник тренера",
+      "source": "https://perm-volley.ru/teams/zhenskie-komandy/chempionat/pozharkom-2/",
       "season": "2026/27"
     },
     {
@@ -18514,6 +18856,25 @@
       "birth": "01.09.2010",
       "age": 16,
       "role": "",
+      "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-sredi-komand-devushek/pozharkom-plejmejker/",
+      "season": "2026/27"
+    },
+    {
+      "id": "women-g4-pozharkom-plejmejker-24",
+      "teamId": "women-g4-pozharkom-plejmejker",
+      "team": "ПожарКом-Плэймейкер (Деменев) 2027",
+      "gender": "women",
+      "genderLabel": "Женщины",
+      "group": 4,
+      "groupLabel": "Девушки 16 лет и младше",
+      "groupShort": "Девушки",
+      "competition": "Девушки 16 лет и младше",
+      "name": "Деменев Даниил Андреевич",
+      "last": "Деменев",
+      "first": "Даниил Андреевич",
+      "birth": "",
+      "age": null,
+      "role": "Тренер",
       "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-sredi-komand-devushek/pozharkom-plejmejker/",
       "season": "2026/27"
     },
@@ -19563,6 +19924,25 @@
       "season": "2026/27"
     },
     {
+      "id": "women-g3-perpektiva-13",
+      "teamId": "women-g3-perpektiva",
+      "team": "Пожарком-Перспектива 2027",
+      "gender": "women",
+      "genderLabel": "Женщины",
+      "group": 3,
+      "groupLabel": "Группа 3",
+      "groupShort": "Группа 3",
+      "competition": "Первенство города Перми",
+      "name": "Волосняков Иван Дмитриевич",
+      "last": "Волосняков",
+      "first": "Иван Дмитриевич",
+      "birth": "",
+      "age": null,
+      "role": "Тренер",
+      "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-3-gruppa/perpektiva/",
+      "season": "2026/27"
+    },
+    {
       "id": "women-g3-perpektiva-02",
       "teamId": "women-g3-perpektiva",
       "team": "Пожарком-Перспектива 2027",
@@ -19597,6 +19977,44 @@
       "birth": "15.03.2000",
       "age": 26,
       "role": "",
+      "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-3-gruppa/perpektiva/",
+      "season": "2026/27"
+    },
+    {
+      "id": "women-g3-perpektiva-12",
+      "teamId": "women-g3-perpektiva",
+      "team": "Пожарком-Перспектива 2027",
+      "gender": "women",
+      "genderLabel": "Женщины",
+      "group": 3,
+      "groupLabel": "Группа 3",
+      "groupShort": "Группа 3",
+      "competition": "Первенство города Перми",
+      "name": "Зюздинцева Олеся",
+      "last": "Зюздинцева",
+      "first": "Олеся",
+      "birth": "",
+      "age": null,
+      "role": "Тренер",
+      "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-3-gruppa/perpektiva/",
+      "season": "2026/27"
+    },
+    {
+      "id": "women-g3-perpektiva-11",
+      "teamId": "women-g3-perpektiva",
+      "team": "Пожарком-Перспектива 2027",
+      "gender": "women",
+      "genderLabel": "Женщины",
+      "group": 3,
+      "groupLabel": "Группа 3",
+      "groupShort": "Группа 3",
+      "competition": "Первенство города Перми",
+      "name": "Иванов Сергей",
+      "last": "Иванов",
+      "first": "Сергей",
+      "birth": "",
+      "age": null,
+      "role": "Старший тренер",
       "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-3-gruppa/perpektiva/",
       "season": "2026/27"
     },
@@ -22147,6 +22565,25 @@
       "season": "2026/27"
     },
     {
+      "id": "women-g3-pgfa-provizor-12",
+      "teamId": "women-g3-pgfa-provizor",
+      "team": "СК ПРОВИЗОР 2027",
+      "gender": "women",
+      "genderLabel": "Женщины",
+      "group": 3,
+      "groupLabel": "Группа 3",
+      "groupShort": "Группа 3",
+      "competition": "Первенство города Перми",
+      "name": "Кудряшов Евгений Викторович",
+      "last": "Кудряшов",
+      "first": "Евгений Викторович",
+      "birth": "",
+      "age": null,
+      "role": "Представитель",
+      "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-3-gruppa/pgfa-provizor/",
+      "season": "2026/27"
+    },
+    {
       "id": "women-g3-pgfa-provizor-03",
       "teamId": "women-g3-pgfa-provizor",
       "team": "СК ПРОВИЗОР 2027",
@@ -22280,6 +22717,25 @@
       "season": "2026/27"
     },
     {
+      "id": "women-g3-pgfa-provizor-13",
+      "teamId": "women-g3-pgfa-provizor",
+      "team": "СК ПРОВИЗОР 2027",
+      "gender": "women",
+      "genderLabel": "Женщины",
+      "group": 3,
+      "groupLabel": "Группа 3",
+      "groupShort": "Группа 3",
+      "competition": "Первенство города Перми",
+      "name": "Паньков Сергей Владимирович",
+      "last": "Паньков",
+      "first": "Сергей Владимирович",
+      "birth": "",
+      "age": null,
+      "role": "Тренер",
+      "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-3-gruppa/pgfa-provizor/",
+      "season": "2026/27"
+    },
+    {
       "id": "women-g3-pgfa-provizor-08",
       "teamId": "women-g3-pgfa-provizor",
       "team": "СК ПРОВИЗОР 2027",
@@ -22375,6 +22831,25 @@
       "season": "2026/27"
     },
     {
+      "id": "men-g4-sk-provizor-12",
+      "teamId": "men-g4-sk-provizor",
+      "team": "СК Провизор 2027",
+      "gender": "men",
+      "genderLabel": "Мужчины",
+      "group": 4,
+      "groupLabel": "Группа 4",
+      "groupShort": "Группа 4",
+      "competition": "Первенство города Перми",
+      "name": "Кудряшов Евгений Викторович",
+      "last": "Кудряшов",
+      "first": "Евгений Викторович",
+      "birth": "",
+      "age": null,
+      "role": "Представитель",
+      "source": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-4-gruppa/sk-provizor/",
+      "season": "2026/27"
+    },
+    {
       "id": "men-g4-sk-provizor-02",
       "teamId": "men-g4-sk-provizor",
       "team": "СК Провизор 2027",
@@ -22447,6 +22922,25 @@
       "birth": "01.12.2007",
       "age": 18,
       "role": "",
+      "source": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-4-gruppa/sk-provizor/",
+      "season": "2026/27"
+    },
+    {
+      "id": "men-g4-sk-provizor-13",
+      "teamId": "men-g4-sk-provizor",
+      "team": "СК Провизор 2027",
+      "gender": "men",
+      "genderLabel": "Мужчины",
+      "group": 4,
+      "groupLabel": "Группа 4",
+      "groupShort": "Группа 4",
+      "competition": "Первенство города Перми",
+      "name": "Паньков Сергей Владимирович",
+      "last": "Паньков",
+      "first": "Сергей Владимирович",
+      "birth": "",
+      "age": null,
+      "role": "Тренер",
       "source": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-4-gruppa/sk-provizor/",
       "season": "2026/27"
     },
@@ -25605,6 +26099,25 @@
       "season": "2026/27"
     },
     {
+      "id": "women-g3-sorbent-19",
+      "teamId": "women-g3-sorbent",
+      "team": "Сорбент 2027",
+      "gender": "women",
+      "genderLabel": "Женщины",
+      "group": 3,
+      "groupLabel": "Группа 3",
+      "groupShort": "Группа 3",
+      "competition": "Первенство города Перми",
+      "name": "Логинов Григорий",
+      "last": "Логинов",
+      "first": "Григорий",
+      "birth": "",
+      "age": null,
+      "role": "Тренер",
+      "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-3-gruppa/sorbent/",
+      "season": "2026/27"
+    },
+    {
       "id": "women-g3-sorbent-17",
       "teamId": "women-g3-sorbent",
       "team": "Сорбент 2027",
@@ -26019,6 +26532,25 @@
       "birth": "26.01.1991",
       "age": 35,
       "role": "",
+      "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-2-gruppa/soyuzkonditer/",
+      "season": "2026/27"
+    },
+    {
+      "id": "women-g2-soyuzkonditer-10",
+      "teamId": "women-g2-soyuzkonditer",
+      "team": "СоюзКондитер 2027",
+      "gender": "women",
+      "genderLabel": "Женщины",
+      "group": 2,
+      "groupLabel": "Группа 2",
+      "groupShort": "Группа 2",
+      "competition": "Первенство города Перми",
+      "name": "Белоногов Александр",
+      "last": "Белоногов",
+      "first": "Александр",
+      "birth": "25.06.1993",
+      "age": 33,
+      "role": "Представитель",
       "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-2-gruppa/soyuzkonditer/",
       "season": "2026/27"
     },
@@ -28493,7 +29025,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-uralhim-08",
+      "id": "men-g1-uralhim-09",
       "teamId": "men-g1-uralhim",
       "team": "Уралхим 2027",
       "gender": "men",
@@ -28512,7 +29044,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-uralhim-21",
+      "id": "men-g1-uralhim-22",
       "teamId": "men-g1-uralhim",
       "team": "Уралхим 2027",
       "gender": "men",
@@ -28531,7 +29063,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-uralhim-02",
+      "id": "men-g1-uralhim-03",
       "teamId": "men-g1-uralhim",
       "team": "Уралхим 2027",
       "gender": "men",
@@ -28550,7 +29082,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-uralhim-13",
+      "id": "men-g1-uralhim-14",
       "teamId": "men-g1-uralhim",
       "team": "Уралхим 2027",
       "gender": "men",
@@ -28569,7 +29101,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-uralhim-12",
+      "id": "men-g1-uralhim-13",
       "teamId": "men-g1-uralhim",
       "team": "Уралхим 2027",
       "gender": "men",
@@ -28588,7 +29120,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-uralhim-17",
+      "id": "men-g1-uralhim-18",
       "teamId": "men-g1-uralhim",
       "team": "Уралхим 2027",
       "gender": "men",
@@ -28607,7 +29139,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-uralhim-19",
+      "id": "men-g1-uralhim-20",
       "teamId": "men-g1-uralhim",
       "team": "Уралхим 2027",
       "gender": "men",
@@ -28626,7 +29158,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-uralhim-07",
+      "id": "men-g1-uralhim-08",
       "teamId": "men-g1-uralhim",
       "team": "Уралхим 2027",
       "gender": "men",
@@ -28645,7 +29177,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-uralhim-22",
+      "id": "men-g1-uralhim-23",
       "teamId": "men-g1-uralhim",
       "team": "Уралхим 2027",
       "gender": "men",
@@ -28664,7 +29196,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-uralhim-03",
+      "id": "men-g1-uralhim-04",
       "teamId": "men-g1-uralhim",
       "team": "Уралхим 2027",
       "gender": "men",
@@ -28683,7 +29215,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-uralhim-09",
+      "id": "men-g1-uralhim-10",
       "teamId": "men-g1-uralhim",
       "team": "Уралхим 2027",
       "gender": "men",
@@ -28702,7 +29234,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-uralhim-20",
+      "id": "men-g1-uralhim-21",
       "teamId": "men-g1-uralhim",
       "team": "Уралхим 2027",
       "gender": "men",
@@ -28721,7 +29253,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-uralhim-06",
+      "id": "men-g1-uralhim-07",
       "teamId": "men-g1-uralhim",
       "team": "Уралхим 2027",
       "gender": "men",
@@ -28740,7 +29272,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-uralhim-14",
+      "id": "men-g1-uralhim-15",
       "teamId": "men-g1-uralhim",
       "team": "Уралхим 2027",
       "gender": "men",
@@ -28759,7 +29291,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-uralhim-05",
+      "id": "men-g1-uralhim-06",
       "teamId": "men-g1-uralhim",
       "team": "Уралхим 2027",
       "gender": "men",
@@ -28778,7 +29310,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-uralhim-16",
+      "id": "men-g1-uralhim-17",
       "teamId": "men-g1-uralhim",
       "team": "Уралхим 2027",
       "gender": "men",
@@ -28797,7 +29329,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-uralhim-15",
+      "id": "men-g1-uralhim-16",
       "teamId": "men-g1-uralhim",
       "team": "Уралхим 2027",
       "gender": "men",
@@ -28816,7 +29348,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-uralhim-11",
+      "id": "men-g1-uralhim-12",
       "teamId": "men-g1-uralhim",
       "team": "Уралхим 2027",
       "gender": "men",
@@ -28835,7 +29367,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-uralhim-18",
+      "id": "men-g1-uralhim-19",
       "teamId": "men-g1-uralhim",
       "team": "Уралхим 2027",
       "gender": "men",
@@ -28854,7 +29386,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-uralhim-10",
+      "id": "men-g1-uralhim-11",
       "teamId": "men-g1-uralhim",
       "team": "Уралхим 2027",
       "gender": "men",
@@ -28873,7 +29405,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-uralhim-01",
+      "id": "men-g1-uralhim-02",
       "teamId": "men-g1-uralhim",
       "team": "Уралхим 2027",
       "gender": "men",
@@ -28892,7 +29424,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g1-uralhim-04",
+      "id": "men-g1-uralhim-05",
       "teamId": "men-g1-uralhim",
       "team": "Уралхим 2027",
       "gender": "men",
@@ -28907,6 +29439,25 @@
       "birth": "24.01.1991",
       "age": 35,
       "role": "",
+      "source": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/uralhim/",
+      "season": "2026/27"
+    },
+    {
+      "id": "men-g1-uralhim-01",
+      "teamId": "men-g1-uralhim",
+      "team": "Уралхим 2027",
+      "gender": "men",
+      "genderLabel": "Мужчины",
+      "group": 1,
+      "groupLabel": "Группа 1",
+      "groupShort": "Группа 1",
+      "competition": "Чемпионат города Перми",
+      "name": "Шафранов Михаил Васильевич -представитель команды",
+      "last": "Шафранов",
+      "first": "Михаил Васильевич -представитель команды",
+      "birth": "",
+      "age": null,
+      "role": "Представитель",
       "source": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/uralhim/",
       "season": "2026/27"
     },
@@ -30013,6 +30564,25 @@
       "season": "2026/27"
     },
     {
+      "id": "men-g4-fotonika-14",
+      "teamId": "men-g4-fotonika",
+      "team": "ФОТОНИКА 2027",
+      "gender": "men",
+      "genderLabel": "Мужчины",
+      "group": 4,
+      "groupLabel": "Группа 4",
+      "groupShort": "Группа 4",
+      "competition": "Первенство города Перми",
+      "name": "Букатов Александр Андреевич",
+      "last": "Букатов",
+      "first": "Александр Андреевич",
+      "birth": "07.08.1993",
+      "age": 33,
+      "role": "Тренер",
+      "source": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-4-gruppa/fotonika/",
+      "season": "2026/27"
+    },
+    {
       "id": "women-g3-fotonika-11",
       "teamId": "women-g3-fotonika",
       "team": "ФОТОНИКА 2027",
@@ -30503,6 +31073,25 @@
       "birth": "13.03.1967",
       "age": 59,
       "role": "",
+      "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-3-gruppa/froly/",
+      "season": "2026/27"
+    },
+    {
+      "id": "women-g3-froly-13",
+      "teamId": "women-g3-froly",
+      "team": "ФРОЛЫ 2027",
+      "gender": "women",
+      "genderLabel": "Женщины",
+      "group": 3,
+      "groupLabel": "Группа 3",
+      "groupShort": "Группа 3",
+      "competition": "Первенство города Перми",
+      "name": "Григорцова Яна",
+      "last": "Григорцова",
+      "first": "Яна",
+      "birth": "13.03.1967",
+      "age": 59,
+      "role": "Тренер",
       "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-3-gruppa/froly/",
       "season": "2026/27"
     },
@@ -32048,10 +32637,10 @@
   ],
   "stats": {
     "teams": 110,
-    "players": 1611,
+    "players": 1642,
     "groups": 8,
     "competitions": 8,
-    "men": 907,
-    "women": 704
+    "men": 915,
+    "women": 727
   }
 }
