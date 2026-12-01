@@ -121,13 +121,10 @@
     const query = state.query.trim().toLowerCase();
     return DATA.players.filter((player) => {
       if (state.gender && player.gender !== state.gender) return false;
-      if (state.group) {
-        const [gender, group] = state.group.split("|");
-        if (player.gender !== gender || String(player.group) !== group) return false;
-      }
-      if (state.team && player.teamId !== state.team) return false;
+      if (state.group && !player.groupKeys.includes(state.group)) return false;
+      if (state.team && !player.teamIds.includes(state.team)) return false;
       if (query) {
-        const haystack = `${player.name} ${player.team} ${player.last} ${player.role}`.toLowerCase();
+        const haystack = `${player.name} ${player.teamNames.join(" ")} ${player.last} ${player.roleSummary}`.toLowerCase();
         if (!haystack.includes(query)) return false;
       }
       return true;
@@ -152,13 +149,15 @@
       } else if (key === "age") {
         result = (a.age ?? 999) - (b.age ?? 999);
       } else if (key === "group") {
-        if (a.gender !== b.gender) result = a.gender === "men" ? -1 : 1;
-        else if (a.group !== b.group) result = a.group - b.group;
-        else result = a.team.localeCompare(b.team, "ru") || a.name.localeCompare(b.name, "ru");
+        const aKey = (a.groupKeys[0] || "").split("|");
+        const bKey = (b.groupKeys[0] || "").split("|");
+        if (aKey[0] !== bKey[0]) result = aKey[0] === "men" ? -1 : 1;
+        else if (Number(aKey[1]) !== Number(bKey[1])) result = Number(aKey[1]) - Number(bKey[1]);
+        else result = a.teamNames[0].localeCompare(b.teamNames[0], "ru") || a.name.localeCompare(b.name, "ru");
       } else if (key === "gender") {
-        result = a.genderLabel.localeCompare(b.genderLabel, "ru") || a.team.localeCompare(b.team, "ru");
+        result = a.genderLabel.localeCompare(b.genderLabel, "ru") || a.teamNames[0].localeCompare(b.teamNames[0], "ru");
       } else {
-        result = a.team.localeCompare(b.team, "ru") || a.name.localeCompare(b.name, "ru");
+        result = a.teamNames[0].localeCompare(b.teamNames[0], "ru") || a.name.localeCompare(b.name, "ru");
       }
       if (result === 0) result = a.name.localeCompare(b.name, "ru");
       return result * direction;
@@ -211,8 +210,8 @@
         ["player", player.name],
         ["date", player.birth || "—"],
         ["age", player.age == null ? "—" : String(player.age)],
-        ["team", player.team],
-        ["group", player.groupShort],
+        ["team", player.teamNames.join("; ")],
+        ["group", player.groupShorts.join("; ")],
         ["gender", player.genderLabel],
       ];
       cells.forEach(([className, value], cellIndex) => {
@@ -220,10 +219,10 @@
         td.className = className;
         if (cellIndex === 1) {
           highlight(td, value, state.query.trim());
-          if (player.role) {
+          if (player.roleSummary && player.roleSummary !== "Игрок") {
             const role = document.createElement("span");
-            role.className = "role" + (player.role === "Капитан" ? " role--captain" : "");
-            role.textContent = " " + player.role;
+            role.className = "role" + (player.roles.includes("Капитан") ? " role--captain" : "");
+            role.textContent = " " + player.roleSummary;
             td.appendChild(role);
           }
         } else {
@@ -268,7 +267,7 @@
       if (team) parts.push(`Команда: ${team.name}`);
     }
     if (state.query.trim()) parts.push(`Поиск: «${state.query.trim()}»`);
-    return parts.length ? parts.join(" · ") : "Все команды и игроки";
+    return parts.length ? parts.join(" · ") : "Все люди и команды";
   }
 
   function dateForExcel(value) {
@@ -307,21 +306,25 @@
 
   function teamAggregate(rows) {
     const map = new Map();
-    for (const player of rows) {
-      if (!map.has(player.teamId)) {
-        map.set(player.teamId, {
-          team: player.team,
-          gender: player.genderLabel,
-          group: player.groupShort,
-          competition: player.competition,
-          count: 0,
-          ages: [],
-          source: player.source,
-        });
+    for (const person of rows) {
+      for (const team of person.teams) {
+        if (!map.has(team.id)) {
+          map.set(team.id, {
+            team: team.name,
+            gender: team.genderLabel,
+            group: team.groupShort,
+            competition: team.competition,
+            count: 0,
+            cards: 0,
+            ages: [],
+            source: team.source,
+          });
+        }
+        const entry = map.get(team.id);
+        entry.count += 1;
+        entry.cards += team.cards || 0;
+        if (person.age != null) entry.ages.push(person.age);
       }
-      const entry = map.get(player.teamId);
-      entry.count += 1;
-      if (player.age != null) entry.ages.push(player.age);
     }
     return [...map.values()]
       .map((entry) => ({
@@ -333,7 +336,7 @@
 
   function fileBase() {
     const suffix = state.gender || state.group || state.team || state.query.trim() ? "_выборка" : "_все";
-    return `Реестр_2026-27_${DATA.updated.replace(/\./g, "-")}${suffix}`;
+    return `Люди_2026-27_${DATA.updated.replace(/\./g, "-")}${suffix}`;
   }
 
   function download(blob, filename) {
@@ -364,35 +367,35 @@
       wb.created = new Date();
       wb.modified = new Date();
 
-      const ws = wb.addWorksheet("Реестр", { views: [{ state: "frozen", ySplit: 1 }] });
+      const ws = wb.addWorksheet("Люди", { views: [{ state: "frozen", ySplit: 1 }] });
       ws.columns = [
         { header: "№", key: "n", width: 6 },
         { header: "Фамилия", key: "last", width: 18 },
         { header: "Имя", key: "first", width: 18 },
         { header: "Дата рождения", key: "birth", width: 15 },
         { header: "Возраст", key: "age", width: 9 },
-        { header: "Команда", key: "team", width: 30 },
+        { header: "Команды", key: "teams", width: 38 },
+        { header: "Группы", key: "groups", width: 18 },
+        { header: "Соревнования", key: "competitions", width: 34 },
         { header: "Пол", key: "gender", width: 11 },
-        { header: "Группа", key: "group", width: 10 },
-        { header: "Соревнование", key: "competition", width: 28 },
-        { header: "Сезон", key: "season", width: 9 },
-        { header: "Примечание", key: "role", width: 12 },
-        { header: "Ссылка на команду", key: "source", width: 72 },
+        { header: "Роли", key: "roles", width: 24 },
+        { header: "Карточек", key: "cards", width: 10 },
+        { header: "Ссылки", key: "sources", width: 72 },
       ];
-      rows.forEach((player, index) => {
+      rows.forEach((person, index) => {
         ws.addRow({
           n: index + 1,
-          last: player.last,
-          first: player.first,
-          birth: dateForExcel(player.birth),
-          age: player.age ?? "",
-          team: player.team,
-          gender: player.genderLabel,
-          group: player.groupShort,
-          competition: player.competition,
-          season: player.season,
-          role: player.role || "",
-          source: player.source,
+          last: person.last,
+          first: person.first,
+          birth: dateForExcel(person.birth),
+          age: person.age ?? "",
+          teams: person.teamNames.join("; "),
+          groups: person.groupShorts.join("; "),
+          competitions: person.competitions.join("; "),
+          gender: person.genderLabel,
+          roles: person.roleSummary,
+          cards: person.cards,
+          sources: person.sources.join("; "),
         });
       });
       styleHeader(ws.getRow(1));
@@ -400,11 +403,11 @@
       ws.getColumn(4).numFmt = "DD.MM.YYYY";
       ws.getColumn(5).alignment = { horizontal: "center" };
       ws.getColumn(1).alignment = { horizontal: "center" };
-      ws.getColumn(8).alignment = { horizontal: "center" };
+      ws.getColumn(11).alignment = { horizontal: "center" };
       ws.autoFilter = { from: "A1", to: `L${rows.length + 1}` };
       ws.views = [{ state: "frozen", ySplit: 1 }];
       ws.pageSetup = { orientation: "landscape", fitToPage: true, fitToWidth: 1, fitToHeight: 0, paperSize: 9 };
-      ws.headerFooter.oddFooter = "&LПГФВ · 2026/27&CРеестр сезона&RСтр. &P из &N";
+      ws.headerFooter.oddFooter = "&LПГФВ · 2026/27&CЛюди сезона&RСтр. &P из &N";
 
       const teams = teamAggregate(rows);
       const ts = wb.addWorksheet("Команды", { views: [{ state: "frozen", ySplit: 1 }] });
@@ -413,7 +416,8 @@
         { header: "Пол", key: "gender", width: 12 },
         { header: "Группа", key: "group", width: 9 },
         { header: "Соревнование", key: "competition", width: 30 },
-        { header: "Карточек", key: "count", width: 10 },
+        { header: "Людей", key: "count", width: 10 },
+        { header: "Карточек", key: "cards", width: 10 },
         { header: "Средний возраст", key: "average", width: 16 },
         { header: "Ссылка", key: "source", width: 72 },
       ];
@@ -422,7 +426,7 @@
       styleBody(ts, teams.length);
       ts.getColumn(5).alignment = { horizontal: "center" };
       ts.getColumn(6).alignment = { horizontal: "center" };
-      ts.autoFilter = { from: "A1", to: `G${teams.length + 1}` };
+      ts.autoFilter = { from: "A1", to: `H${teams.length + 1}` };
       ts.views = [{ state: "frozen", ySplit: 1 }];
 
       const summary = wb.addWorksheet("Сводка");
@@ -430,9 +434,9 @@
       summary.getColumn(2).width = 42;
       summary.getColumn(3).width = 16;
       summary.getColumn(4).width = 16;
-      summary.getCell("A1").value = "Реестр сезона 2026/27";
+      summary.getCell("A1").value = "Люди сезона 2026/27";
       summary.getCell("A1").font = { name: "Calibri", size: 18, bold: true, color: { argb: "FF1B1916" } };
-      summary.getCell("A2").value = "Все карточки по данным сайта федерации";
+      summary.getCell("A2").value = "Уникальные люди: команды и роли склеены";
       summary.getCell("A2").font = { name: "Calibri", size: 11, color: { argb: "FF6B645B" } };
       summary.getCell("A4").value = "Источник";
       summary.getCell("B4").value = DATA.source;
@@ -440,7 +444,7 @@
       summary.getCell("B5").value = DATA.updated;
       summary.getCell("A6").value = "Фильтр";
       summary.getCell("B6").value = filterLabel();
-      summary.getCell("A7").value = "Строк в выгрузке";
+      summary.getCell("A7").value = "Людей в выгрузке";
       summary.getCell("B7").value = rows.length;
       for (const cell of ["A4", "A5", "A6", "A7"]) {
         summary.getCell(cell).font = { name: "Calibri", size: 10, bold: true, color: { argb: "FF6B645B" } };
@@ -453,11 +457,13 @@
       const ages = rows.map((row) => row.age).filter((age) => age != null);
       const avg = ages.length ? Math.round((ages.reduce((a, b) => a + b, 0) / ages.length) * 10) / 10 : "";
       const statsRows = [
-        ["Команд", new Set(rows.map((row) => row.teamId)).size],
-        ["Карточек", rows.length],
+        ["Команд", new Set(rows.flatMap((row) => row.teamIds)).size],
+        ["Людей", rows.length],
+        ["Карточек", rows.reduce((sum, row) => sum + row.cards, 0)],
         ["Мужчин", rows.filter((row) => row.gender === "men").length],
         ["Женщин", rows.filter((row) => row.gender === "women").length],
-        ["Капитанов", rows.filter((row) => row.role === "Капитан").length],
+        ["Капитанов", rows.filter((row) => row.roles.includes("Капитан")).length],
+        ["Тренеров", rows.filter((row) => row.roles.some((role) => role.includes("тренер"))).length],
         ["Средний возраст", avg],
       ];
       statsRows.forEach(([label, value], index) => {
@@ -469,31 +475,33 @@
         });
       });
 
-      const groupStart = 17;
+      const groupStart = 20;
       summary.getCell(`A${groupStart}`).value = "По соревнованиям";
       summary.getCell(`A${groupStart}`).font = { name: "Calibri", size: 12, bold: true, color: { argb: "FF1B1916" } };
       const groupHeader = summary.getRow(groupStart + 1);
       groupHeader.getCell(1).value = "Пол";
       groupHeader.getCell(2).value = "Категория";
       groupHeader.getCell(3).value = "Команд";
-      groupHeader.getCell(4).value = "Карточек";
+      groupHeader.getCell(4).value = "Людей";
       styleHeader(groupHeader);
       const groups = new Map();
-      for (const row of rows) {
-        const key = `${row.gender}-${row.group}`;
-        if (!groups.has(key)) groups.set(key, { gender: row.genderLabel, group: row.groupShort, teams: new Set(), players: 0 });
-        const entry = groups.get(key);
-        entry.teams.add(row.teamId);
-        entry.players += 1;
+      for (const person of rows) {
+        for (const team of person.teams) {
+          const key = `${team.genderLabel}|${team.groupShort}`;
+          if (!groups.has(key)) groups.set(key, { gender: team.genderLabel, group: team.groupShort, teams: new Set(), people: new Set() });
+          const entry = groups.get(key);
+          entry.teams.add(team.id);
+          entry.people.add(person.id);
+        }
       }
       [...groups.values()]
-        .sort((a, b) => a.gender.localeCompare(b.gender, "ru") || a.group - b.group)
+        .sort((a, b) => a.gender.localeCompare(b.gender, "ru") || a.group.localeCompare(b.group, "ru"))
         .forEach((entry, index) => {
           const row = summary.getRow(groupStart + 2 + index);
           row.getCell(1).value = entry.gender;
           row.getCell(2).value = entry.group;
           row.getCell(3).value = entry.teams.size;
-          row.getCell(4).value = entry.players;
+          row.getCell(4).value = entry.people.size;
           row.eachCell((cell) => {
             cell.font = { name: "Calibri", size: 10, color: { argb: "FF1B1916" } };
             cell.border = { bottom: { style: "hair", color: { argb: "FFD8D1C5" } } };
@@ -522,22 +530,22 @@
   function exportCsv() {
     const rows = current();
     if (!rows.length) return;
-    const header = ["№", "Фамилия", "Имя", "Дата рождения", "Возраст", "Команда", "Пол", "Группа", "Соревнование", "Сезон", "Примечание", "Ссылка на команду"];
+    const header = ["№", "Фамилия", "Имя", "Дата рождения", "Возраст", "Команды", "Группы", "Соревнования", "Пол", "Роли", "Карточек", "Ссылки"];
     const lines = [header.map(csvCell).join(";")];
-    rows.forEach((player, index) => {
+    rows.forEach((person, index) => {
       lines.push([
         index + 1,
-        player.last,
-        player.first,
-        player.birth,
-        player.age ?? "",
-        player.team,
-        player.genderLabel,
-        player.groupShort,
-        player.competition,
-        player.season,
-        player.role || "",
-        player.source,
+        person.last,
+        person.first,
+        person.birth,
+        person.age ?? "",
+        person.teamNames.join("; "),
+        person.groupShorts.join("; "),
+        person.competitions.join("; "),
+        person.genderLabel,
+        person.roleSummary,
+        person.cards,
+        person.sources.join("; "),
       ].map(csvCell).join(";"));
     });
     download(new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" }), `${fileBase()}.csv`);

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Реестр сезона 2026/27 — ПГФВ</title>
-  <link rel="stylesheet" href="styles.css?v=2026-12-01c">
+  <title>Люди сезона 2026/27 — ПГФВ</title>
+  <link rel="stylesheet" href="styles.css?v=2026-12-01d">
 </head>
 <body>
   <header class="top">
@@ -14,7 +14,7 @@
         <img src="assets/fed-mark.png" alt="" width="38" height="38">
         <div>
           <div class="brand-name">Пермская городская федерация волейбола</div>
-          <div class="brand-sub">Реестр сезона</div>
+          <div class="brand-sub">Люди сезона</div>
         </div>
       </div>
       <div class="top-meta">
@@ -27,8 +27,8 @@
     <div class="wrap hero">
       <div>
         <p class="eyebrow">Все команды · один реестр</p>
-        <h1>Реестр сезона</h1>
-        <p class="lead">Все карточки текущего сезона: игроки, капитаны, тренеры и представители. Выгрузите всё в Excel или CSV либо отфильтруйте нужный срез.</p>
+        <h1>Люди сезона</h1>
+        <p class="lead">Уникальные люди сезона: команды и роли склеены в одну строку. Выгрузите всё в Excel или CSV либо отфильтруйте нужный срез.</p>
       </div>
       <div class="hero-actions">
         <button class="btn btn-primary" id="exportExcel" type="button">Скачать Excel</button>
@@ -38,7 +38,7 @@
 
     <div class="wrap stats" id="stats" aria-label="Сводка">
       <div class="stat"><span class="stat-value" id="statTeams">—</span><span class="stat-label">Команд</span></div>
-      <div class="stat"><span class="stat-value" id="statPlayers">—</span><span class="stat-label">Карточек</span></div>
+      <div class="stat"><span class="stat-value" id="statPlayers">—</span><span class="stat-label">Людей</span></div>
       <div class="stat"><span class="stat-value" id="statGender">—</span><span class="stat-label">Мужчины / женщины</span></div>
       <div class="stat"><span class="stat-value" id="statGroups">—</span><span class="stat-label">Соревнований</span></div>
     </div>
@@ -75,7 +75,7 @@
       </div>
       <div class="toolbar-bottom">
         <p class="count" id="count" aria-live="polite">—</p>
-        <p class="hint">Excel содержит листы «Реестр», «Команды» и «Сводка»</p>
+        <p class="hint">Excel содержит листы «Люди», «Команды» и «Сводка»</p>
       </div>
     </section>
 
@@ -98,8 +98,8 @@
               <th scope="col" data-sort="name" aria-sort="none">Человек <span class="sort"></span></th>
               <th scope="col" data-sort="birth" aria-sort="none">Дата рождения <span class="sort"></span></th>
               <th scope="col" data-sort="age" aria-sort="none">Возраст <span class="sort"></span></th>
-              <th scope="col" data-sort="team" aria-sort="ascending">Команда <span class="sort"></span></th>
-              <th scope="col" data-sort="group" aria-sort="none">Группа <span class="sort"></span></th>
+              <th scope="col" data-sort="team" aria-sort="ascending">Команды <span class="sort"></span></th>
+              <th scope="col" data-sort="group" aria-sort="none">Группы <span class="sort"></span></th>
               <th scope="col" data-sort="gender" aria-sort="none">Пол <span class="sort"></span></th>
             </tr>
           </thead>
@@ -133,7 +133,7 @@
   </footer>
 
   <script src="vendor/exceljs.min.js"></script>
-  <script src="players.js?v=2026-12-01c"></script>
-  <script src="app.js?v=2026-12-01c"></script>
+  <script src="players.js?v=2026-12-01d"></script>
+  <script src="app.js?v=2026-12-01d"></script>
 </body>
 </html>
