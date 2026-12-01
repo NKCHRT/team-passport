@@ -481,8 +481,8 @@
       "groupLabel": "Группа 4",
       "groupShort": "Группа 4",
       "competition": "Первенство города Перми",
-      "players": 14,
-      "ageAvg": 58.0,
+      "players": 15,
+      "ageAvg": 58.3,
       "source": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-4-gruppa/dinamo-63/"
     },
     {
@@ -5921,7 +5921,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g4-dinamo-63-06",
+      "id": "men-g4-dinamo-63-07",
       "teamId": "men-g4-dinamo-63",
       "team": "Динамо Пермь 2027",
       "gender": "men",
@@ -5940,7 +5940,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g4-dinamo-63-01",
+      "id": "men-g4-dinamo-63-02",
       "teamId": "men-g4-dinamo-63",
       "team": "Динамо Пермь 2027",
       "gender": "men",
@@ -5959,7 +5959,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g4-dinamo-63-08",
+      "id": "men-g4-dinamo-63-09",
       "teamId": "men-g4-dinamo-63",
       "team": "Динамо Пермь 2027",
       "gender": "men",
@@ -5978,7 +5978,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g4-dinamo-63-09",
+      "id": "men-g4-dinamo-63-10",
       "teamId": "men-g4-dinamo-63",
       "team": "Динамо Пермь 2027",
       "gender": "men",
@@ -5997,7 +5997,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g4-dinamo-63-11",
+      "id": "men-g4-dinamo-63-12",
       "teamId": "men-g4-dinamo-63",
       "team": "Динамо Пермь 2027",
       "gender": "men",
@@ -6016,7 +6016,26 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g4-dinamo-63-02",
+      "id": "men-g4-dinamo-63-01",
+      "teamId": "men-g4-dinamo-63",
+      "team": "Динамо Пермь 2027",
+      "gender": "men",
+      "genderLabel": "Мужчины",
+      "group": 4,
+      "groupLabel": "Группа 4",
+      "groupShort": "Группа 4",
+      "competition": "Первенство города Перми",
+      "name": "Кочкин Виктор",
+      "last": "Кочкин",
+      "first": "Виктор",
+      "birth": "17.04.1963",
+      "age": 63,
+      "role": "Капитан",
+      "source": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-4-gruppa/dinamo-63/",
+      "season": "2026/27"
+    },
+    {
+      "id": "men-g4-dinamo-63-03",
       "teamId": "men-g4-dinamo-63",
       "team": "Динамо Пермь 2027",
       "gender": "men",
@@ -6035,7 +6054,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g4-dinamo-63-03",
+      "id": "men-g4-dinamo-63-04",
       "teamId": "men-g4-dinamo-63",
       "team": "Динамо Пермь 2027",
       "gender": "men",
@@ -6054,7 +6073,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g4-dinamo-63-10",
+      "id": "men-g4-dinamo-63-11",
       "teamId": "men-g4-dinamo-63",
       "team": "Динамо Пермь 2027",
       "gender": "men",
@@ -6073,7 +6092,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g4-dinamo-63-07",
+      "id": "men-g4-dinamo-63-08",
       "teamId": "men-g4-dinamo-63",
       "team": "Динамо Пермь 2027",
       "gender": "men",
@@ -6092,7 +6111,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g4-dinamo-63-13",
+      "id": "men-g4-dinamo-63-14",
       "teamId": "men-g4-dinamo-63",
       "team": "Динамо Пермь 2027",
       "gender": "men",
@@ -6111,7 +6130,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g4-dinamo-63-12",
+      "id": "men-g4-dinamo-63-13",
       "teamId": "men-g4-dinamo-63",
       "team": "Динамо Пермь 2027",
       "gender": "men",
@@ -6130,7 +6149,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g4-dinamo-63-04",
+      "id": "men-g4-dinamo-63-05",
       "teamId": "men-g4-dinamo-63",
       "team": "Динамо Пермь 2027",
       "gender": "men",
@@ -6149,7 +6168,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g4-dinamo-63-05",
+      "id": "men-g4-dinamo-63-06",
       "teamId": "men-g4-dinamo-63",
       "team": "Динамо Пермь 2027",
       "gender": "men",
@@ -6168,7 +6187,7 @@
       "season": "2026/27"
     },
     {
-      "id": "men-g4-dinamo-63-14",
+      "id": "men-g4-dinamo-63-15",
       "teamId": "men-g4-dinamo-63",
       "team": "Динамо Пермь 2027",
       "gender": "men",
@@ -32029,10 +32048,10 @@
   ],
   "stats": {
     "teams": 110,
-    "players": 1610,
+    "players": 1611,
     "groups": 8,
     "competitions": 8,
-    "men": 906,
+    "men": 907,
     "women": 704
   }
 }
