@@ -1,5 +1,5 @@
-import { LEAGUES, GROUP_INDEX } from "./sources.js";
-import { parseStandings } from "./parser.js";
+import { LEAGUES, GROUP_INDEX } from "./sources.js?v=2026-12-07b";
+import { parseStandings } from "./parser.js?v=2026-12-07b";
 
 const state = {
   groupId: "",
@@ -14,6 +14,7 @@ const el = {
   nav: document.getElementById("nav"),
   groupSelect: document.getElementById("groupSelect"),
   eyebrow: document.getElementById("eyebrow"),
+  groupCode: document.getElementById("groupCode"),
   title: document.getElementById("title"),
   lead: document.getElementById("lead"),
   updated: document.getElementById("updated"),
@@ -177,11 +178,11 @@ function renderTable(block, group, showHead) {
   thead.innerHTML = `<tr>
     <th class="num" scope="col">#</th>
     <th class="team" scope="col">Команда</th>
-    <th class="num" scope="col">И</th>
-    <th class="num" scope="col">В</th>
-    <th class="num" scope="col">П</th>
-    <th class="num" scope="col">С/П</th>
-    <th class="num" scope="col">Очки</th>
+    <th class="num col-games" scope="col">И</th>
+    <th class="num col-wins" scope="col">В</th>
+    <th class="num col-losses" scope="col">П</th>
+    <th class="num col-sets" scope="col">С/П</th>
+    <th class="num col-points" scope="col">Очки</th>
     <th class="num col-coef" scope="col">Коэф.</th>
   </tr>`;
   table.appendChild(thead);
@@ -190,20 +191,25 @@ function renderTable(block, group, showHead) {
   for (const team of block.teams) {
     const tr = document.createElement("tr");
     if (team.place <= 3) tr.className = "is-top";
+    if (team.place === 1) tr.classList.add("is-leader");
+    const rank = document.createElement("span");
+    rank.className = "rank";
+    rank.textContent = String(team.place);
     const cells = [
-      ["place", String(team.place)],
+      ["place", rank],
       ["team", team.team],
-      ["num", number(team.games)],
-      ["num", number(team.wins)],
-      ["num", number(team.losses)],
-      ["num", team.setsWon === null || team.setsLost === null ? "—" : `${number(team.setsWon)}:${number(team.setsLost)}`],
-      ["num points", number(team.points)],
+      ["num col-games", number(team.games)],
+      ["num col-wins", number(team.wins)],
+      ["num col-losses", number(team.losses)],
+      ["num col-sets", team.setsWon === null || team.setsLost === null ? "—" : `${number(team.setsWon)}:${number(team.setsLost)}`],
+      ["num points col-points", number(team.points)],
       ["num coef col-coef", team.coef || "—"],
     ];
     for (const [className, value] of cells) {
       const td = document.createElement("td");
       td.className = className;
-      td.textContent = value;
+      if (value instanceof Node) td.appendChild(value);
+      else td.textContent = value;
       tr.appendChild(td);
     }
     tbody.appendChild(tr);
@@ -219,6 +225,9 @@ function render(group) {
   const blocks = cached?.blocks || [];
 
   el.eyebrow.textContent = `${group.leagueLabel} · ${group.label}`;
+  const groupNumber = group.label.match(/\d+/);
+  el.groupCode.hidden = !groupNumber;
+  el.groupCode.textContent = groupNumber ? groupNumber[0].padStart(2, "0") : "";
   el.title.textContent = group.title;
   el.lead.textContent = blocks.length > 1
     ? `Текущее положение команд. Подгрупп: ${blocks.length}.`
