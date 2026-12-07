@@ -325,6 +325,72 @@ tr.is-leader td.points { color: var(--red); }
 .coef { color: var(--steel); font-size: 12px; }
 .legend { margin: 17px 0 0; color: var(--steel); font-size: 11px; line-height: 1.45; }
 
+.has-tooltip {
+  cursor: help;
+  text-decoration: underline dotted rgba(109, 122, 132, .65);
+  text-underline-offset: 3px;
+}
+.has-tooltip:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }
+
+.tooltip {
+  position: fixed;
+  z-index: 100;
+  width: min(318px, calc(100vw - 24px));
+  padding: 11px 13px 12px;
+  border-top: 3px solid var(--red);
+  background: var(--ink);
+  color: #F5F8F8;
+  box-shadow: 0 14px 32px rgba(14, 26, 36, .22);
+  font-size: 12px;
+  line-height: 1.35;
+}
+.tooltip[data-kind="losses"] { border-top-color: var(--blue); }
+.tooltip::after {
+  position: absolute;
+  left: var(--arrow-left, 50%);
+  bottom: -7px;
+  width: 0;
+  height: 0;
+  border-right: 6px solid transparent;
+  border-left: 6px solid transparent;
+  border-top: 7px solid var(--ink);
+  content: "";
+  transform: translateX(-50%);
+}
+.tooltip[data-placement="bottom"]::after {
+  top: -7px;
+  bottom: auto;
+  border-top: 0;
+  border-bottom: 7px solid var(--ink);
+}
+.tooltip__title {
+  margin: 0 0 7px;
+  color: #FFFFFF;
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.tooltip__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 5px 0;
+  border-top: 1px solid #2A3B45;
+}
+.tooltip__opponent { color: #D5E0E4; }
+.tooltip__score {
+  flex: none;
+  color: #FFFFFF;
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: .03em;
+}
+.tooltip__empty { margin: 0; color: #9FB0BA; }
+
 .skeleton { margin-top: 14px; border-top: 1px solid var(--line); }
 .skeleton__row { height: 43px; border-bottom: 1px solid var(--line-soft); }
 .page__foot {

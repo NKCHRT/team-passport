@@ -1,5 +1,5 @@
-import { LEAGUES, GROUP_INDEX } from "./sources.js?v=2026-12-07b";
-import { parseStandings } from "./parser.js?v=2026-12-07b";
+﻿import { LEAGUES, GROUP_INDEX } from "./sources.js?v=2026-12-07c";
+import { parseStandings } from "./parser.js?v=2026-12-07c";
 
 const state = {
   groupId: "",
@@ -23,7 +23,11 @@ const el = {
   status: document.getElementById("status"),
   tables: document.getElementById("tables"),
   refresh: document.getElementById("refresh"),
+  tooltip: document.getElementById("tooltip"),
 };
+
+const cellMatches = new WeakMap();
+let tooltipCell = null;
 
 function groupFromHash() {
   const id = decodeURIComponent(location.hash.replace(/^#/, ""));
@@ -210,6 +214,19 @@ function renderTable(block, group, showHead) {
       td.className = className;
       if (value instanceof Node) td.appendChild(value);
       else td.textContent = value;
+      if (className.includes("col-wins") || className.includes("col-losses")) {
+        const type = className.includes("col-wins") ? "wins" : "losses";
+        const count = type === "wins" ? team.wins : team.losses;
+        if (team.matches?.length) {
+          td.classList.add("has-tooltip");
+          td.tabIndex = 0;
+          cellMatches.set(td, { team, type });
+          td.setAttribute(
+            "aria-label",
+            `${type === "wins" ? "Победы" : "Поражения"}: ${count ?? "нет данных"}. Нажмите, чтобы увидеть счёт по соперникам.`
+          );
+        }
+      }
       tr.appendChild(td);
     }
     tbody.appendChild(tr);
@@ -313,6 +330,110 @@ async function loadGroup(force = false) {
     }
   }
 }
+
+function hideTooltip() {
+  tooltipCell = null;
+  el.tooltip.hidden = true;
+  el.tooltip.removeAttribute("data-kind");
+  el.tooltip.removeAttribute("data-placement");
+}
+
+function placeTooltip(cell) {
+  const rect = cell.getBoundingClientRect();
+  const width = el.tooltip.offsetWidth;
+  const height = el.tooltip.offsetHeight;
+  let top = rect.top - height - 9;
+  let placement = "top";
+  if (top < 8) {
+    top = rect.bottom + 9;
+    placement = "bottom";
+  }
+  let left = rect.left + rect.width / 2 - width / 2;
+  left = Math.max(8, Math.min(left, window.innerWidth - width - 8));
+  el.tooltip.style.left = `${left}px`;
+  el.tooltip.style.top = `${top}px`;
+  el.tooltip.dataset.placement = placement;
+  const arrow = Math.max(14, Math.min(width - 14, rect.left + rect.width / 2 - left));
+  el.tooltip.style.setProperty("--arrow-left", `${arrow}px`);
+  el.tooltip.style.visibility = "visible";
+}
+
+function showTooltip(cell) {
+  const data = cellMatches.get(cell);
+  if (!data) return;
+  const matches = data.team.matches.filter((match) => (data.type === "wins" ? match.won : !match.won));
+  const title = document.createElement("p");
+  title.className = "tooltip__title";
+  title.textContent = `${data.type === "wins" ? "Победы" : "Поражения"} · ${matches.length}`;
+  el.tooltip.replaceChildren(title);
+
+  if (matches.length) {
+    for (const match of matches) {
+      const row = document.createElement("div");
+      row.className = "tooltip__row";
+      const opponent = document.createElement("span");
+      opponent.className = "tooltip__opponent";
+      opponent.textContent = match.opponent;
+      const score = document.createElement("span");
+      score.className = "tooltip__score";
+      score.textContent = match.score;
+      row.appendChild(opponent);
+      row.appendChild(score);
+      el.tooltip.appendChild(row);
+    }
+  } else {
+    const empty = document.createElement("p");
+    empty.className = "tooltip__empty";
+    empty.textContent = "Нет данных по отдельным играм";
+    el.tooltip.appendChild(empty);
+  }
+
+  tooltipCell = cell;
+  el.tooltip.dataset.kind = data.type;
+  el.tooltip.hidden = false;
+  el.tooltip.style.visibility = "hidden";
+  placeTooltip(cell);
+}
+
+el.tables.addEventListener("mouseover", (event) => {
+  const cell = event.target.closest("td.has-tooltip");
+  if (cell && cell !== tooltipCell) showTooltip(cell);
+});
+el.tables.addEventListener("mouseout", (event) => {
+  const cell = event.target.closest("td.has-tooltip");
+  if (!cell) return;
+  if (event.relatedTarget && cell.contains(event.relatedTarget)) return;
+  hideTooltip();
+});
+el.tables.addEventListener("focusin", (event) => {
+  const cell = event.target.closest("td.has-tooltip");
+  if (cell) showTooltip(cell);
+});
+el.tables.addEventListener("focusout", (event) => {
+  const cell = event.target.closest("td.has-tooltip");
+  if (cell && !cell.contains(event.relatedTarget)) hideTooltip();
+});
+el.tables.addEventListener("click", (event) => {
+  const cell = event.target.closest("td.has-tooltip");
+  if (!cell) return;
+  event.stopPropagation();
+  if (tooltipCell === cell) hideTooltip();
+  else showTooltip(cell);
+});
+el.tables.addEventListener("keydown", (event) => {
+  const cell = event.target.closest("td.has-tooltip");
+  if (!cell) return;
+  if (event.key === "Escape") hideTooltip();
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    showTooltip(cell);
+  }
+});
+document.addEventListener("click", (event) => {
+  if (tooltipCell && !event.target.closest("td.has-tooltip") && !el.tooltip.contains(event.target)) hideTooltip();
+});
+window.addEventListener("scroll", hideTooltip, true);
+window.addEventListener("resize", hideTooltip);
 
 el.refresh.addEventListener("click", () => loadGroup(true));
 
