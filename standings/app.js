@@ -1,5 +1,5 @@
-﻿import { LEAGUES, GROUP_INDEX } from "./sources.js?v=2026-12-07c";
-import { parseStandings } from "./parser.js?v=2026-12-07c";
+﻿import { LEAGUES, GROUP_INDEX } from "./sources.js?v=2026-12-07d";
+import { parseStandings } from "./parser.js?v=2026-12-07d";
 
 const state = {
   groupId: "",
@@ -238,6 +238,7 @@ function renderTable(block, group, showHead) {
 }
 
 function render(group) {
+  hideTooltip();
   const cached = state.cache.get(group.id);
   const blocks = cached?.blocks || [];
 
