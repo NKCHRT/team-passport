@@ -95,6 +95,12 @@ export function parseStandings(text, fallbackLabel = "Общая таблица"
     const setsCol = cells.indexOf("С/П");
     const pointsCol = cells.indexOf("Очки");
     const coefCol = cells.indexOf("Коэф.", pointsCol);
+    const numberCol = cells.indexOf("№");
+    const opponentColumns = [];
+    const headerLimit = gamesCol >= 0 ? gamesCol : cells.length;
+    for (let i = teamCol + 1; i < headerLimit; i += 1) {
+      if (/^\d+$/.test(cells[i])) opponentColumns.push({ number: Number(cells[i]), col: i });
+    }
 
     // Ближайшая подпись «ГРУППА А» перед этим заголовком.
     let label = "";
@@ -117,7 +123,23 @@ export function parseStandings(text, fallbackLabel = "Общая таблица"
       const setsLost = setsCol >= 0 ? asNumber(row[setsCol + 2]) : null;
       const points = pointsCol >= 0 ? asNumber(row[pointsCol]) : null;
       const coef = coefCol >= 0 ? normalize(row[coefCol]) : "";
+      const matches = [];
+      for (const opponent of opponentColumns) {
+        const score = normalize(row[opponent.col]);
+        const parsed = score.match(/^(\d+)\s*:\s*(\d+)$/);
+        if (!parsed) continue;
+        const setsFor = Number(parsed[1]);
+        const setsAgainst = Number(parsed[2]);
+        matches.push({
+          opponentNumber: opponent.number,
+          score,
+          setsFor,
+          setsAgainst,
+          won: setsFor > setsAgainst,
+        });
+      }
       teams.push({
+        number: numberCol >= 0 ? asNumber(row[numberCol]) : null,
         place: Math.trunc(place),
         team,
         games,
@@ -127,9 +149,17 @@ export function parseStandings(text, fallbackLabel = "Общая таблица"
         setsLost,
         points,
         coef: coef && coef !== "999,00" ? coef : coef === "999,00" ? "—" : coef,
+        matches,
       });
     }
     if (!teams.length) continue;
+    const byNumber = new Map(teams.filter((team) => team.number !== null).map((team) => [team.number, team.team]));
+    for (const team of teams) {
+      team.matches = team.matches.map((match) => ({
+        ...match,
+        opponent: byNumber.get(match.opponentNumber) || `Команда ${match.opponentNumber}`,
+      }));
+    }
     teams.sort((a, b) => a.place - b.place || (b.points ?? 0) - (a.points ?? 0) || a.team.localeCompare(b.team, "ru"));
     blocks.push({
       label: label || (h === 0 ? fallbackLabel : `Таблица ${h + 1}`),
