@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Турнирные таблицы — ПГФВ</title>
+  <link rel="stylesheet" href="styles.css?v=2026-12-07">
+</head>
+<body>
+  <div class="top-rule" aria-hidden="true"><i></i><i></i></div>
+
+  <header class="masthead">
+    <div class="wrap masthead__inner">
+      <a class="brand" href="https://perm-volley.ru/" target="_blank" rel="noopener">
+        <img src="assets/fed-mark.png" alt="" width="38" height="38">
+        <span>
+          <span class="brand__name">Пермская городская федерация волейбола</span>
+          <span class="brand__sub">Турнирные таблицы</span>
+        </span>
+      </a>
+      <div class="masthead__meta">
+        <span>Сезон <b>2026/27</b></span>
+        <a href="https://perm-volley.ru/turnirnaya-tablitsa/" target="_blank" rel="noopener">Все таблицы на сайте ПГФВ</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap app">
+    <aside class="rail" aria-label="Группы">
+      <div class="rail__head">
+        <span class="rail__title">Группы</span>
+        <button class="refresh" id="refresh" type="button">Обновить</button>
+      </div>
+      <nav id="nav" class="nav"></nav>
+      <p class="rail__note">Данные читаются из опубликованных таблиц ПГФВ. Если таблица обновилась на сайте, она обновится здесь после перезагрузки.</p>
+    </aside>
+
+    <main class="page">
+      <div class="page__head">
+        <div>
+          <p class="eyebrow" id="eyebrow">Мужчины · Группа 1</p>
+          <h1 id="title">Турнирная таблица</h1>
+          <p class="lead" id="lead">Текущее положение команд в группе.</p>
+        </div>
+        <div class="page__meta">
+          <span id="updated">Загрузка…</span>
+          <a id="source" href="#" target="_blank" rel="noopener">Источник</a>
+        </div>
+      </div>
+
+      <div class="mobile-select">
+        <label for="groupSelect">Группа</label>
+        <select id="groupSelect"></select>
+      </div>
+
+      <div class="subtabs" id="subtabs" hidden></div>
+      <div class="status" id="status" aria-live="polite"></div>
+      <div id="tables" class="tables"></div>
+      <p class="legend">И — игры · В — победы · П — поражения · С/П — партии · Коэф. — коэффициент</p>
+
+      <footer class="page__foot">
+        <span>ПГФВ · 2026/27</span>
+        <span>Источник: таблицы соревнований на perm-volley.ru</span>
+      </footer>
+    </main>
+  </div>
+
+  <noscript><p class="wrap">Для отображения таблиц нужен JavaScript.</p></noscript>
+  <script type="module" src="app.js?v=2026-12-07"></script>
+</body>
+</html>
