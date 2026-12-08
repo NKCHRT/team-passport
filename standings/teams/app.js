@@ -393,7 +393,7 @@ function render() {
 
 async function loadTeams() {
   try {
-    const response = await fetch("../data/teams.json?v=2026-12-08j", { cache: "no-store" });
+    const response = await fetch("../data/teams.json?v=2026-12-08k", { cache: "no-store" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     state.teams = await response.json();
     state.ready = true;
