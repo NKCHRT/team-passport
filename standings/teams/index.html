@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Составы команд — ПГФВ</title>
+  <link rel="stylesheet" href="../styles.css?v=2026-12-08e">
+  <link rel="stylesheet" href="teams.css?v=2026-12-08e">
+</head>
+<body>
+  <div class="top-rule" aria-hidden="true"><i></i><i></i></div>
+
+  <header class="masthead">
+    <div class="wrap masthead__inner">
+      <a class="brand" href="https://perm-volley.ru/" target="_blank" rel="noopener">
+        <img src="../assets/fed-mark.png" alt="" width="38" height="38">
+        <span>
+          <span class="brand__name">Пермская городская федерация волейбола</span>
+          <span class="brand__sub">Составы команд</span>
+        </span>
+      </a>
+      <div class="masthead__meta">
+        <span>Сезон <b>2026/27</b></span>
+        <a href="../">Таблицы</a>
+        <a href="../schedule/">Расписание</a>
+        <a href="https://perm-volley.ru/teams" target="_blank" rel="noopener">Составы на сайте ПГФВ</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap app">
+    <aside class="rail" aria-label="Группы">
+      <div class="rail__head">
+        <span class="rail__title">Группы</span>
+        <span class="rail__count" id="allCount">—</span>
+      </div>
+      <nav id="nav" class="nav"></nav>
+      <p class="rail__note">Заявки команд сезона 2026/27. Внутри каждой карточки — игроки, даты рождения и тренерский штаб.</p>
+    </aside>
+
+    <main class="page teams-page">
+      <div class="page__head">
+        <div class="page__headline">
+          <span class="group-code" id="groupCode" hidden></span>
+          <div>
+            <p class="eyebrow" id="eyebrow">Мужчины · Группа 1</p>
+            <h1 id="title">Составы команд</h1>
+            <p class="lead" id="lead">Загрузка заявок…</p>
+          </div>
+        </div>
+        <div class="page__meta">
+          <span id="summary">—</span>
+          <a href="https://perm-volley.ru/teams" target="_blank" rel="noopener">Источник</a>
+        </div>
+      </div>
+
+      <div class="mobile-select">
+        <label for="groupSelect">Группа</label>
+        <select id="groupSelect"></select>
+      </div>
+
+      <div class="roster-controls">
+        <label class="roster-search">
+          <span>Поиск</span>
+          <input id="search" type="search" placeholder="Команда или фамилия игрока" autocomplete="off">
+        </label>
+        <span class="roster-result" id="resultCount"></span>
+      </div>
+
+      <div class="status" id="status" aria-live="polite"></div>
+      <div class="team-grid" id="teamGrid"></div>
+
+      <footer class="page__foot">
+        <span>ПГФВ · 2026/27</span>
+        <span>Источник: заявки команд на perm-volley.ru</span>
+      </footer>
+    </main>
+  </div>
+
+  <dialog class="team-dialog" id="teamDialog">
+    <div class="dialog__head">
+      <img class="dialog__logo" id="dialogLogo" alt="" width="92" height="92">
+      <div class="dialog__title">
+        <p class="eyebrow" id="dialogGroup">Группа</p>
+        <h2 id="dialogName">Команда</h2>
+        <p class="dialog__meta" id="dialogMeta"></p>
+      </div>
+      <button class="dialog__close" id="dialogClose" type="button" aria-label="Закрыть">×</button>
+    </div>
+    <div class="dialog__body" id="dialogBody"></div>
+    <div class="dialog__foot">
+      <a id="dialogSource" href="#" target="_blank" rel="noopener">Профиль команды на сайте ПГФВ</a>
+      <span id="dialogCount"></span>
+    </div>
+  </dialog>
+
+  <noscript><p class="wrap">Для отображения составов нужен JavaScript.</p></noscript>
+  <script type="module" src="app.js?v=2026-12-08e"></script>
+</body>
+</html>
