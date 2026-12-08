@@ -1,4 +1,4 @@
-﻿const GROUPS = [
+const GROUPS = [
   { id: "men-1", gender: "men", group: 1, league: "Мужчины", label: "Группа 1", title: "Чемпионат города Перми", code: "01" },
   { id: "men-2", gender: "men", group: 2, league: "Мужчины", label: "Группа 2", title: "Первенство города Перми", code: "02" },
   { id: "men-3", gender: "men", group: 3, league: "Мужчины", label: "Группа 3", title: "Первенство города Перми", code: "03" },
@@ -20,6 +20,8 @@ const state = {
 };
 
 const el = {
+  groupView: document.getElementById("groupView"),
+  teamScreen: document.getElementById("teamScreen"),
   nav: document.getElementById("nav"),
   groupSelect: document.getElementById("groupSelect"),
   allCount: document.getElementById("allCount"),
@@ -32,18 +34,19 @@ const el = {
   resultCount: document.getElementById("resultCount"),
   status: document.getElementById("status"),
   teamGrid: document.getElementById("teamGrid"),
-  dialog: document.getElementById("teamDialog"),
-  dialogLogo: document.getElementById("dialogLogo"),
-  dialogGroup: document.getElementById("dialogGroup"),
-  dialogName: document.getElementById("dialogName"),
-  dialogMeta: document.getElementById("dialogMeta"),
-  dialogBody: document.getElementById("dialogBody"),
-  dialogSource: document.getElementById("dialogSource"),
-  dialogCount: document.getElementById("dialogCount"),
-  dialogClose: document.getElementById("dialogClose"),
+  backButton: document.getElementById("backButton"),
+  teamScreenGroup: document.getElementById("teamScreenGroup"),
+  teamScreenSource: document.getElementById("teamScreenSource"),
+  teamScreenLogo: document.getElementById("teamScreenLogo"),
+  teamScreenName: document.getElementById("teamScreenName"),
+  teamScreenMeta: document.getElementById("teamScreenMeta"),
+  teamScreenCount: document.getElementById("teamScreenCount"),
+  teamScreenBreakdown: document.getElementById("teamScreenBreakdown"),
+  teamScreenRosterCount: document.getElementById("teamScreenRosterCount"),
+  teamScreenRoster: document.getElementById("teamScreenRoster"),
 };
 
-let lastTrigger = null;
+let lastGroupId = "men-1";
 
 function plural(number, one, few, many) {
   const mod10 = number % 10;
@@ -145,6 +148,9 @@ function selectGroup(groupId, push = true) {
   state.query = "";
   el.search.value = "";
   markActive(groupId);
+  el.teamScreen.hidden = true;
+  el.groupView.hidden = false;
+  document.body.classList.remove("team-open");
   if (push) history.replaceState(null, "", `#${groupId}`);
   render();
 }
@@ -199,58 +205,8 @@ function cardFor(team, group) {
 
   button.appendChild(logoBox);
   button.appendChild(body);
-  button.addEventListener("click", () => openTeam(team, group, button));
+  button.addEventListener("click", () => openTeam(team));
   return button;
-}
-
-function rosterRow(person, index) {
-  const row = document.createElement("div");
-  row.className = "roster-row";
-
-  const photoLink = document.createElement(person.profile ? "a" : "span");
-  photoLink.className = "roster-row__photo";
-  if (person.profile) {
-    photoLink.href = person.profile;
-    photoLink.target = "_blank";
-    photoLink.rel = "noopener";
-    photoLink.setAttribute("aria-label", `Профиль: ${person.name}`);
-  }
-  if (person.photo) {
-    const image = document.createElement("img");
-    image.src = `../${person.photo}`;
-    image.alt = "";
-    image.loading = "lazy";
-    image.width = 44;
-    image.height = 54;
-    image.addEventListener("error", () => {
-      image.remove();
-      photoLink.textContent = initials(person.name);
-    });
-    photoLink.appendChild(image);
-  } else {
-    photoLink.textContent = initials(person.name);
-  }
-
-  const number = document.createElement("span");
-  number.className = "roster-row__num";
-  number.textContent = String(index + 1).padStart(2, "0");
-  const name = document.createElement("span");
-  name.className = "roster-row__name";
-  name.textContent = person.name;
-  if (person.role) {
-    const role = document.createElement("span");
-    role.className = "roster-row__role";
-    role.textContent = person.role;
-    name.appendChild(role);
-  }
-  const birth = document.createElement("span");
-  birth.className = "roster-row__date";
-  birth.textContent = person.birth || "—";
-  row.appendChild(photoLink);
-  row.appendChild(number);
-  row.appendChild(name);
-  row.appendChild(birth);
-  return row;
 }
 
 function initials(name) {
@@ -258,46 +214,138 @@ function initials(name) {
   return (parts[0]?.[0] || "") + (parts[1]?.[0] || "");
 }
 
-function rosterSection(title, people) {
+function groupForTeam(team) {
+  return GROUPS.find((group) => group.gender === team.gender && group.group === team.group) || GROUPS[0];
+}
+
+function passportCard(person) {
+  const card = document.createElement("article");
+  card.className = "passport-player" + (person.staff ? " is-staff" : "");
+
+  const photo = document.createElement(person.profile ? "a" : "div");
+  photo.className = "passport-player__photo";
+  if (person.profile) {
+    photo.href = person.profile;
+    photo.target = "_blank";
+    photo.rel = "noopener";
+    photo.setAttribute("aria-label", `Профиль: ${person.name}`);
+  }
+  if (person.photo) {
+    const image = document.createElement("img");
+    image.src = `../${person.photo}`;
+    image.alt = "";
+    image.loading = "eager";
+    image.width = 220;
+    image.height = 280;
+    image.addEventListener("error", () => {
+      image.remove();
+      photo.textContent = initials(person.name);
+    });
+    photo.appendChild(image);
+  } else {
+    photo.textContent = initials(person.name);
+  }
+
+  const body = document.createElement("div");
+  body.className = "passport-player__body";
+  const role = document.createElement("span");
+  role.className = "passport-player__role";
+  role.textContent = person.role || (person.staff ? "Тренерский штаб" : "Игрок");
+  const name = document.createElement("h3");
+  name.textContent = person.name;
+  const birth = document.createElement("span");
+  birth.className = "passport-player__birth";
+  birth.textContent = person.birth || "Дата рождения не указана";
+  body.appendChild(role);
+  body.appendChild(name);
+  body.appendChild(birth);
+
+  card.appendChild(photo);
+  card.appendChild(body);
+  return card;
+}
+
+function passportSection(title, people) {
   const section = document.createElement("section");
-  section.className = "roster-section";
-  const heading = document.createElement("h3");
+  section.className = "passport-section";
+  const head = document.createElement("div");
+  head.className = "passport-section__head";
+  const heading = document.createElement("h2");
   heading.textContent = title;
   const count = document.createElement("span");
-  count.textContent = `${people.length}`;
-  heading.appendChild(count);
-  section.appendChild(heading);
+  count.textContent = `${people.length} ${plural(people.length, "человек", "человека", "человек")}`;
+  head.appendChild(heading);
+  head.appendChild(count);
+  section.appendChild(head);
   if (!people.length) {
     const empty = document.createElement("p");
-    empty.className = "roster-empty";
+    empty.className = "passport-empty";
     empty.textContent = "Нет данных";
     section.appendChild(empty);
     return section;
   }
-  people.forEach((person, index) => section.appendChild(rosterRow(person, index)));
+  const grid = document.createElement("div");
+  grid.className = "passport-grid";
+  for (const person of people) grid.appendChild(passportCard(person));
+  section.appendChild(grid);
   return section;
 }
 
-function openTeam(team, group, trigger) {
+function openTeam(team, updateHash = true) {
+  const group = groupForTeam(team);
   const people = peopleOf(team);
   const athletes = people.filter((person) => !person.staff);
   const staff = people.filter((person) => person.staff);
-  lastTrigger = trigger || null;
+  state.groupId = group.id;
+  lastGroupId = group.id;
 
-  el.dialogLogo.src = logoPath(team);
-  el.dialogLogo.alt = `Логотип ${team.name}`;
-  el.dialogGroup.textContent = `${group.league} · ${group.label}`;
-  el.dialogName.textContent = team.name;
-  el.dialogMeta.textContent = `${people.length} ${plural(people.length, "человек", "человека", "человек")} · ${athletes.length} ${plural(athletes.length, "игрок", "игрока", "игроков")}${staff.length ? ` · штаб ${staff.length}` : ""}`;
-  el.dialogSource.href = team.source;
-  el.dialogCount.textContent = `${people.length} ${plural(people.length, "человек", "человека", "человек")} в заявке`;
-  el.dialogBody.replaceChildren();
-  el.dialogBody.appendChild(rosterSection("Игроки", athletes));
-  if (staff.length) el.dialogBody.appendChild(rosterSection("Тренерский штаб", staff));
+  el.teamScreenGroup.textContent = `${group.league} · ${group.label}`;
+  el.teamScreenSource.href = team.source;
+  el.teamScreenLogo.src = logoPath(team);
+  el.teamScreenLogo.alt = `Логотип ${team.name}`;
+  el.teamScreenName.textContent = team.name;
+  el.teamScreenMeta.textContent = `${group.title} · ${group.label}`;
+  el.teamScreenCount.textContent = `${people.length}`;
+  el.teamScreenBreakdown.textContent = `${athletes.length} ${plural(athletes.length, "игрок", "игрока", "игроков")}${staff.length ? ` · штаб ${staff.length}` : ""}`;
+  el.teamScreenRosterCount.textContent = `${people.length} ${plural(people.length, "человек", "человека", "человек")}`;
 
-  if (typeof el.dialog.showModal === "function") el.dialog.showModal();
-  else el.dialog.setAttribute("open", "");
-  el.dialogClose.focus();
+  el.teamScreenRoster.replaceChildren();
+  el.teamScreenRoster.appendChild(passportSection("Игроки", athletes));
+  if (staff.length) el.teamScreenRoster.appendChild(passportSection("Тренерский штаб", staff));
+
+  el.groupView.hidden = true;
+  el.teamScreen.hidden = false;
+  document.body.classList.add("team-open");
+  document.title = `${team.name} — Паспорт команды`;
+  if (updateHash) {
+    history.pushState({ team: team.id }, "", `#team/${encodeURIComponent(team.id)}`);
+  }
+  window.scrollTo(0, 0);
+}
+
+function showGroup(groupId, updateHash = true) {
+  const group = GROUP_INDEX.get(groupId) || GROUP_INDEX.get("men-1");
+  state.groupId = group.id;
+  lastGroupId = group.id;
+  el.teamScreen.hidden = true;
+  el.groupView.hidden = false;
+  document.body.classList.remove("team-open");
+  document.title = "Составы команд — ПГФВ";
+  markActive(group.id);
+  if (updateHash) history.replaceState(null, "", `#${group.id}`);
+  render();
+}
+
+function routeFromHash() {
+  const match = location.hash.match(/^#team\/(.+)$/);
+  if (match && state.ready) {
+    const team = state.teams.find((item) => item.id === decodeURIComponent(match[1]));
+    if (team) {
+      openTeam(team, false);
+      return;
+    }
+  }
+  showGroup(groupFromHash(), false);
 }
 
 function render() {
@@ -337,15 +385,13 @@ function render() {
 
 async function loadTeams() {
   try {
-    const response = await fetch("../data/teams.json?v=2026-12-08f", { cache: "no-store" });
+    const response = await fetch("../data/teams.json?v=2026-12-08h", { cache: "no-store" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     state.teams = await response.json();
     state.ready = true;
     el.status.textContent = "";
     buildNav();
-    state.groupId = groupFromHash();
-    markActive(state.groupId);
-    render();
+    routeFromHash();
   } catch (error) {
     console.error(error);
     el.status.className = "status is-error";
@@ -358,13 +404,8 @@ el.search.addEventListener("input", () => {
   state.query = el.search.value;
   render();
 });
-el.dialogClose.addEventListener("click", () => el.dialog.close());
-el.dialog.addEventListener("click", (event) => {
-  if (event.target === el.dialog) el.dialog.close();
-});
-el.dialog.addEventListener("close", () => {
-  lastTrigger?.focus();
-});
+el.backButton.addEventListener("click", () => showGroup(lastGroupId));
+window.addEventListener("popstate", routeFromHash);
+window.addEventListener("hashchange", routeFromHash);
 
-state.groupId = groupFromHash();
 loadTeams();

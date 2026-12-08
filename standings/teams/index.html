@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Составы команд — ПГФВ</title>
   <link rel="stylesheet" href="../styles.css?v=2026-12-08e">
-  <link rel="stylesheet" href="teams.css?v=2026-12-08f">
+  <link rel="stylesheet" href="teams.css?v=2026-12-08h">
 </head>
 <body>
   <div class="top-rule" aria-hidden="true"><i></i><i></i></div>
@@ -28,7 +28,7 @@
     </div>
   </header>
 
-  <div class="wrap app">
+  <div class="wrap app" id="groupView">
     <aside class="rail" aria-label="Группы">
       <div class="rail__head">
         <span class="rail__title">Группы</span>
@@ -77,24 +77,45 @@
     </main>
   </div>
 
-  <dialog class="team-dialog" id="teamDialog">
-    <div class="dialog__head">
-      <img class="dialog__logo" id="dialogLogo" alt="" width="92" height="92">
-      <div class="dialog__title">
-        <p class="eyebrow" id="dialogGroup">Группа</p>
-        <h2 id="dialogName">Команда</h2>
-        <p class="dialog__meta" id="dialogMeta"></p>
+  <main class="team-screen" id="teamScreen" hidden>
+    <div class="wrap team-screen__bar">
+      <button class="back" id="backButton" type="button">← Все команды</button>
+      <span class="team-screen__group" id="teamScreenGroup"></span>
+      <a id="teamScreenSource" href="#" target="_blank" rel="noopener">Профиль на сайте ПГФВ</a>
+    </div>
+
+    <div class="wrap passport">
+      <div class="passport__main">
+        <div class="passport__logo"><img id="teamScreenLogo" alt="" width="108" height="108"></div>
+        <div class="passport__title">
+          <p class="passport__kicker">Паспорт команды · сезон 2026/27</p>
+          <h1 id="teamScreenName">Команда</h1>
+          <p class="passport__meta" id="teamScreenMeta"></p>
+        </div>
       </div>
-      <button class="dialog__close" id="dialogClose" type="button" aria-label="Закрыть">×</button>
+      <aside class="passport__side">
+        <span class="passport__side-label">Заявка</span>
+        <strong id="teamScreenCount">—</strong>
+        <span id="teamScreenBreakdown"></span>
+        <span class="passport__side-season">ПГФВ · 2026/27</span>
+      </aside>
     </div>
-    <div class="dialog__body" id="dialogBody"></div>
-    <div class="dialog__foot">
-      <a id="dialogSource" href="#" target="_blank" rel="noopener">Профиль команды на сайте ПГФВ</a>
-      <span id="dialogCount"></span>
+
+    <div class="wrap passport__body">
+      <div class="passport__roster-head">
+        <h2>Заявка команды</h2>
+        <span id="teamScreenRosterCount"></span>
+      </div>
+      <div id="teamScreenRoster"></div>
+
+      <footer class="page__foot">
+        <span>ПГФВ · 2026/27</span>
+        <span>Источник: заявки команд на perm-volley.ru</span>
+      </footer>
     </div>
-  </dialog>
+  </main>
 
   <noscript><p class="wrap">Для отображения составов нужен JavaScript.</p></noscript>
-  <script type="module" src="app.js?v=2026-12-08f"></script>
+  <script type="module" src="app.js?v=2026-12-08h"></script>
 </body>
 </html>
