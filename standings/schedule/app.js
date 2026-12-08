@@ -62,6 +62,19 @@ function parseScore(value) {
   return { home: Number(match[1]), away: Number(match[2]) };
 }
 
+function normalizeGroup(value) {
+  const source = String(value || "").replace(/\s+/g, " ").trim();
+  if (/^Дев\.?\s*16$/i.test(source)) return "Дев. 16";
+  return source || "—";
+}
+
+const GROUP_ORDER = ["1М", "2М", "3М", "4М", "1Ж", "2Ж", "3Ж", "Дев. 16"];
+
+function groupRank(value) {
+  const index = GROUP_ORDER.indexOf(value);
+  return index === -1 ? 99 : index;
+}
+
 function toEntries(table) {
   const rows = table.rows || [];
   const entries = [];
@@ -87,7 +100,7 @@ function toEntries(table) {
     entries.push({
       date: new Date(currentDate),
       day: currentDay || weekday(currentDate),
-      group: cell(row, 2) || "—",
+      group: normalizeGroup(cell(row, 2)),
       time: cell(row, 3),
       place: cell(row, 4),
       game: cell(row, 5),
@@ -167,7 +180,8 @@ function loadSchedule() {
 }
 
 function groupOptions() {
-  const groups = [...new Set(state.entries.map((entry) => entry.group))];
+  const groups = [...new Set(state.entries.map((entry) => entry.group))]
+    .sort((a, b) => groupRank(a) - groupRank(b) || a.localeCompare(b, "ru"));
   el.group.replaceChildren();
   const all = document.createElement("option");
   all.value = "";
@@ -318,7 +332,11 @@ function render() {
   const first = all[0].date;
   const last = all[all.length - 1].date;
   el.weekCode.textContent = `${first.getDate()}–${last.getDate()}`;
-  el.weekLabel.textContent = `${longDate(first)} — ${longDate(last)} ${last.getFullYear()}`;
+  const sameMonth = first.getMonth() === last.getMonth();
+  const monthName = longDate(last).replace(/^\d+\s+/, "");
+  el.weekLabel.textContent = sameMonth
+    ? `${first.getDate()}–${last.getDate()} ${monthName} ${last.getFullYear()}`
+    : `${longDate(first)} — ${longDate(last)} ${last.getFullYear()}`;
   el.updated.textContent = state.loadedAt
     ? `Загружено в ${state.loadedAt.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" })}`
     : "Загрузка…";
