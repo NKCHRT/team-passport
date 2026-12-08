@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Составы команд — ПГФВ</title>
   <link rel="stylesheet" href="../styles.css?v=2026-12-08e">
-  <link rel="stylesheet" href="teams.css?v=2026-12-08i">
+  <link rel="stylesheet" href="teams.css?v=2026-12-08j">
 </head>
 <body>
   <div class="top-rule" aria-hidden="true"><i></i><i></i></div>
@@ -77,45 +77,65 @@
     </main>
   </div>
 
-  <main class="team-screen" id="teamScreen" hidden>
-    <div class="wrap team-screen__bar">
+  <main class="team-workspace" id="teamScreen" hidden>
+    <div class="wrap workspace-bar">
       <button class="back" id="backButton" type="button">← Все команды</button>
-      <span class="team-screen__group" id="teamScreenGroup"></span>
-      <a id="teamScreenSource" href="#" target="_blank" rel="noopener">Профиль на сайте ПГФВ</a>
+      <span class="workspace-bar__group" id="teamScreenGroup"></span>
+      <button class="workspace-action" id="printButton" type="button">Печать</button>
     </div>
 
-    <div class="wrap passport">
-      <div class="passport__main">
-        <div class="passport__logo"><img id="teamScreenLogo" alt="" width="108" height="108"></div>
-        <div class="passport__title">
-          <p class="passport__kicker">Паспорт команды · сезон 2026/27</p>
-          <h1 id="teamScreenName">Команда</h1>
-          <p class="passport__meta" id="teamScreenMeta"></p>
+    <div class="wrap workspace">
+      <aside class="workspace-rail">
+        <div class="rail-card">
+          <img class="rail-card__logo" id="teamRailLogo" alt="" width="92" height="92">
+          <p class="rail-card__kicker">Паспорт команды</p>
+          <h2 id="teamRailName">Команда</h2>
+          <p class="rail-card__meta" id="teamRailMeta"></p>
+          <div class="rail-card__stat">
+            <span>Заявка</span>
+            <strong id="teamScreenCount">—</strong>
+            <small id="teamScreenBreakdown"></small>
+          </div>
+          <a id="teamScreenSource" href="#" target="_blank" rel="noopener">Профиль команды на сайте ПГФВ</a>
         </div>
-      </div>
-      <aside class="passport__side">
-        <span class="passport__side-label">Заявка</span>
-        <strong id="teamScreenCount">—</strong>
-        <span id="teamScreenBreakdown"></span>
-        <span class="passport__side-season">ПГФВ · 2026/27</span>
+        <p class="workspace-rail__note">Предпросмотр официальной заявки. Печать — на A4, альбомная ориентация.</p>
       </aside>
-    </div>
 
-    <div class="wrap passport__body">
-      <div class="passport__roster-head">
-        <h2>Заявка команды</h2>
-        <span id="teamScreenRosterCount"></span>
+      <div class="workspace-canvas">
+        <article class="passport-sheet" id="passportSheet">
+          <header class="sheet-head">
+            <div class="sheet-head__main">
+              <div class="sheet-head__logo"><img id="teamScreenLogo" alt="" width="74" height="74"></div>
+              <div class="sheet-head__title">
+                <p>Паспорт команды · сезон 2026/27</p>
+                <h1 id="teamScreenName">Команда</h1>
+                <span id="teamScreenMeta"></span>
+              </div>
+            </div>
+            <div class="sheet-head__season">
+              <span>Сезон</span>
+              <strong>2026/27</strong>
+              <small id="teamScreenRosterCount"></small>
+            </div>
+          </header>
+
+          <div class="sheet-rule"><i></i><i></i></div>
+          <p class="sheet-federation">Пермская городская федерация волейбола · официальная заявка команды</p>
+
+          <div id="teamScreenRoster"></div>
+
+          <footer class="sheet-foot">
+            <div class="sheet-sign"><span>Тренер</span><i></i></div>
+            <div class="sheet-sign"><span>Представитель команды</span><i></i></div>
+            <div class="sheet-stamp"><span>ПГФВ</span><small>2026/27</small></div>
+          </footer>
+          <p class="sheet-note">Документ сформирован по заявке команды на perm-volley.ru · ПГФВ, 2026/27</p>
+        </article>
       </div>
-      <div id="teamScreenRoster"></div>
-
-      <footer class="page__foot">
-        <span>ПГФВ · 2026/27</span>
-        <span>Источник: заявки команд на perm-volley.ru</span>
-      </footer>
     </div>
   </main>
 
   <noscript><p class="wrap">Для отображения составов нужен JavaScript.</p></noscript>
-  <script type="module" src="app.js?v=2026-12-08i"></script>
+  <script type="module" src="app.js?v=2026-12-08j"></script>
 </body>
 </html>

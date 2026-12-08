@@ -511,3 +511,349 @@ a.passport-player__photo:hover { outline: 3px solid var(--red); outline-offset: 
 @media (max-width: 380px) {
   .passport-grid { grid-template-columns: 1fr; }
 }
+
+/* Passport workspace: read-only version of the print document */
+.team-workspace {
+  padding: 0 0 30px;
+  background: #1B1E21;
+  color: #FFFFFF;
+}
+.team-workspace[hidden] { display: none !important; }
+.workspace-bar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 52px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #33383C;
+}
+.team-workspace .back { color: #DDE4E7; }
+.team-workspace .back:hover { color: #FF6670; }
+.workspace-bar__group {
+  color: #8E9BA3;
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.workspace-action {
+  margin-left: auto;
+  padding: 8px 14px;
+  border: 1px solid #66727A;
+  background: transparent;
+  color: #FFFFFF;
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.workspace-action:hover { background: var(--red); border-color: var(--red); }
+.workspace {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  align-items: start;
+  gap: 22px;
+  padding-top: 18px;
+}
+.workspace-rail {
+  position: sticky;
+  top: 16px;
+  padding: 15px;
+  background: #111416;
+  border: 1px solid #33383C;
+}
+.rail-card__logo {
+  display: block;
+  width: 86px;
+  height: 86px;
+  object-fit: contain;
+  padding: 8px;
+  background: #FFFFFF;
+}
+.rail-card__kicker {
+  margin: 14px 0 4px;
+  color: #FF6670;
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.rail-card h2 {
+  margin: 0;
+  color: #FFFFFF;
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+.rail-card__meta { margin: 6px 0 0; color: #8E9BA3; font-size: 11px; line-height: 1.35; }
+.rail-card__stat {
+  display: flex;
+  flex-direction: column;
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px solid #33383C;
+}
+.rail-card__stat span {
+  color: #8E9BA3;
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: 10px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.rail-card__stat strong {
+  color: #FFFFFF;
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1;
+}
+.rail-card__stat small { color: #AEBAC0; font-size: 10px; }
+.rail-card a {
+  display: block;
+  margin-top: 15px;
+  padding-top: 9px;
+  border-top: 1px solid #33383C;
+  color: #DDE4E7;
+  font-size: 10px;
+  text-decoration: none;
+}
+.rail-card a:hover { color: #FF6670; }
+.workspace-rail__note { margin: 13px 0 0; color: #6F7B83; font-size: 9px; line-height: 1.4; }
+
+.workspace-canvas {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px;
+  background: #24282B;
+  border: 1px solid #33383C;
+  overflow-x: auto;
+}
+.passport-sheet {
+  width: min(100%, 980px);
+  min-height: 650px;
+  padding: 26px 28px 20px;
+  background: #FBF8F0;
+  color: var(--ink);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .28);
+}
+.sheet-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 142px;
+  min-height: 108px;
+  background: var(--red);
+  color: #FFFFFF;
+}
+.sheet-head__main { display: flex; align-items: center; gap: 15px; padding: 14px 17px; min-width: 0; }
+.sheet-head__logo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 76px;
+  height: 76px;
+  background: #FFFFFF;
+}
+.sheet-head__logo img { width: 64px; height: 64px; object-fit: contain; }
+.sheet-head__title { min-width: 0; }
+.sheet-head__title p {
+  margin: 0 0 3px;
+  color: #FFD0D3;
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: 9px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.sheet-head__title h1 {
+  margin: 0;
+  color: #FFFFFF;
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: 31px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.005em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sheet-head__title span { display: block; margin-top: 5px; color: #FFE0E2; font-size: 10px; }
+.sheet-head__season {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 13px;
+  background: var(--blue);
+  color: #FFFFFF;
+}
+.sheet-head__season span {
+  color: #C7DCEB;
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: 9px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.sheet-head__season strong {
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+.sheet-head__season small { margin-top: 5px; color: #D9E7F1; font-size: 10px; }
+.sheet-rule { display: flex; height: 5px; }
+.sheet-rule i:first-child { width: 70%; background: var(--red); }
+.sheet-rule i:last-child { width: 30%; background: var(--blue); }
+.sheet-federation {
+  margin: 0;
+  padding: 6px 1px 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: 9px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.passport-section { margin-top: 14px; }
+.passport-section__head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.passport-section__head h2 {
+  margin: 0;
+  color: var(--ink);
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.passport-section__head span { color: var(--muted); font-size: 9px; }
+.passport-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.passport-player {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 76px;
+  padding: 7px;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+}
+.passport-player__photo {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 68px;
+  overflow: hidden;
+  background: #E8E4DA;
+  color: var(--muted);
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: 16px;
+  text-decoration: none;
+  aspect-ratio: auto;
+}
+.passport-player__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+.passport-player__body { padding: 0; min-width: 0; }
+.passport-player__role {
+  display: block;
+  margin: 0 0 2px;
+  color: var(--red);
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: 7.5px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.passport-player.is-staff .passport-player__role { color: var(--blue); }
+.passport-player__body h3 {
+  margin: 0;
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.08;
+  text-transform: uppercase;
+}
+.passport-player__birth { display: block; margin-top: 3px; color: var(--muted); font-size: 8.5px; }
+.sheet-foot {
+  display: flex;
+  align-items: flex-end;
+  gap: 28px;
+  margin-top: 22px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.sheet-sign { flex: 1; max-width: 190px; }
+.sheet-sign span { display: block; margin-bottom: 2px; color: var(--muted); font-size: 8px; }
+.sheet-sign i { display: block; height: 15px; border-bottom: 1px solid var(--ink); }
+.sheet-stamp {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-left: auto;
+  border: 1.5px solid var(--red);
+  border-radius: 50%;
+  color: var(--red);
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  text-align: center;
+  transform: rotate(-8deg);
+}
+.sheet-stamp span { font-size: 13px; line-height: 1; }
+.sheet-stamp small { font-size: 7px; }
+.sheet-note { margin: 10px 0 0; color: var(--muted); font-size: 7.5px; }
+
+@media print {
+  body { background: #FFFFFF !important; }
+  body * { visibility: hidden; }
+  .passport-sheet, .passport-sheet * { visibility: visible; }
+  .passport-sheet {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 0;
+    padding: 0;
+    background: #FFFFFF;
+    box-shadow: none;
+  }
+  .sheet-head, .sheet-head * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  @page { size: A4 landscape; margin: 8mm; }
+}
+
+@media (max-width: 1000px) {
+  .workspace { grid-template-columns: 1fr; }
+  .workspace-rail { position: static; display: flex; align-items: center; gap: 16px; }
+  .rail-card__logo { flex: none; }
+  .rail-card__kicker, .rail-card h2, .rail-card__meta { display: none; }
+  .rail-card__stat { margin: 0 0 0 auto; padding: 0; border: 0; }
+  .rail-card__stat strong { font-size: 30px; }
+  .workspace-rail__note { display: none; }
+  .rail-card a { margin: 0; padding: 0; border: 0; }
+  .workspace-canvas { padding: 12px; }
+  .passport-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .team-workspace { padding-bottom: 18px; }
+  .workspace-bar { gap: 10px; }
+  .workspace-bar__group { font-size: 10px; }
+  .workspace { padding-top: 10px; gap: 10px; }
+  .workspace-rail { padding: 10px; }
+  .rail-card__logo { width: 58px; height: 58px; }
+  .workspace-canvas { margin-right: -16px; margin-left: -16px; padding: 10px; border-right: 0; border-left: 0; }
+  .passport-sheet { padding: 14px 12px 12px; min-height: 0; }
+  .sheet-head { grid-template-columns: 1fr 90px; }
+  .sheet-head__main { gap: 9px; padding: 9px; }
+  .sheet-head__logo { width: 52px; height: 52px; }
+  .sheet-head__logo img { width: 44px; height: 44px; }
+  .sheet-head__title h1 { font-size: 22px; white-space: normal; }
+  .sheet-head__title span { font-size: 8px; }
+  .sheet-head__season { padding: 9px; }
+  .sheet-head__season strong { font-size: 19px; }
+  .passport-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sheet-foot { gap: 14px; }
+}
