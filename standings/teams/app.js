@@ -35,8 +35,12 @@ const el = {
   status: document.getElementById("status"),
   teamGrid: document.getElementById("teamGrid"),
   backButton: document.getElementById("backButton"),
+  printButton: document.getElementById("printButton"),
   teamScreenGroup: document.getElementById("teamScreenGroup"),
   teamScreenSource: document.getElementById("teamScreenSource"),
+  teamRailLogo: document.getElementById("teamRailLogo"),
+  teamRailName: document.getElementById("teamRailName"),
+  teamRailMeta: document.getElementById("teamRailMeta"),
   teamScreenLogo: document.getElementById("teamScreenLogo"),
   teamScreenName: document.getElementById("teamScreenName"),
   teamScreenMeta: document.getElementById("teamScreenMeta"),
@@ -301,6 +305,10 @@ function openTeam(team, updateHash = true) {
 
   el.teamScreenGroup.textContent = `${group.league} · ${group.label}`;
   el.teamScreenSource.href = team.source;
+  el.teamRailLogo.src = logoPath(team);
+  el.teamRailLogo.alt = `Логотип ${team.name}`;
+  el.teamRailName.textContent = team.name;
+  el.teamRailMeta.textContent = `${group.title} · ${group.label}`;
   el.teamScreenLogo.src = logoPath(team);
   el.teamScreenLogo.alt = `Логотип ${team.name}`;
   el.teamScreenName.textContent = team.name;
@@ -385,7 +393,7 @@ function render() {
 
 async function loadTeams() {
   try {
-    const response = await fetch("../data/teams.json?v=2026-12-08i", { cache: "no-store" });
+    const response = await fetch("../data/teams.json?v=2026-12-08j", { cache: "no-store" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     state.teams = await response.json();
     state.ready = true;
@@ -405,6 +413,7 @@ el.search.addEventListener("input", () => {
   render();
 });
 el.backButton.addEventListener("click", () => showGroup(lastGroupId));
+el.printButton.addEventListener("click", () => window.print());
 window.addEventListener("popstate", routeFromHash);
 window.addEventListener("hashchange", routeFromHash);
 
