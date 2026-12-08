@@ -1,7 +1,19 @@
-const SOURCE_URL = "https://docs.google.com/spreadsheets/d/1orN8FV5yeM9RJjFHagte6QUqMecLXUZaWQJYR0Nutzk/gviz/tq?tqx=out:json&gid=2096677492";
+const SOURCE_BASE = "https://docs.google.com/spreadsheets/d/1orN8FV5yeM9RJjFHagte6QUqMecLXUZaWQJYR0Nutzk/gviz/tq?tqx=out:json";
+
+const WEEKS = [
+  { name: "23-29.11", code: "23–29", label: "23–29 ноября 2026", start: "2026-11-23", end: "2026-11-29" },
+  { name: "30.11-06.12", code: "30–06", label: "30 ноября — 6 декабря 2026", start: "2026-11-30", end: "2026-12-06" },
+  { name: "07-13.12", code: "07–13", label: "7–13 декабря 2026", start: "2026-12-07", end: "2026-12-13" },
+  { name: "14-20.12", code: "14–20", label: "14–20 декабря 2026", start: "2026-12-14", end: "2026-12-20" },
+  { name: "21-27.12", code: "21–27", label: "21–27 декабря 2026", start: "2026-12-21", end: "2026-12-27" },
+  { name: "28.12-03.01", code: "28–03", label: "28 декабря 2026 — 3 января 2027", start: "2026-12-28", end: "2027-01-03" },
+  { name: "04-10.01", code: "04–10", label: "4–10 января 2027", start: "2027-01-04", end: "2027-01-10" },
+];
 
 const state = {
+  weekName: "",
   entries: [],
+  cache: new Map(),
   group: "",
   day: "",
   query: "",
@@ -12,6 +24,7 @@ const state = {
 const el = {
   weekCode: document.getElementById("weekCode"),
   weekLabel: document.getElementById("weekLabel"),
+  weekSwitch: document.getElementById("weekSwitch"),
   updated: document.getElementById("updated"),
   source: document.getElementById("source"),
   search: document.getElementById("search"),
@@ -20,6 +33,28 @@ const el = {
   status: document.getElementById("status"),
   days: document.getElementById("days"),
 };
+
+function weekConfig(name) {
+  return WEEKS.find((week) => week.name === name) || WEEKS[0];
+}
+
+function weekFromHash() {
+  const match = decodeURIComponent(location.hash).match(/^#week=(.+)$/);
+  return WEEKS.some((week) => week.name === match?.[1]) ? match[1] : "";
+}
+
+function currentWeekName() {
+  const now = new Date();
+  now.setHours(0, 0, 0, 0);
+  const current = WEEKS.find((week) => {
+    const start = new Date(`${week.start}T00:00:00`);
+    const end = new Date(`${week.end}T00:00:00`);
+    return now >= start && now <= end;
+  });
+  if (current) return current.name;
+  const past = [...WEEKS].reverse().find((week) => new Date(`${week.end}T00:00:00`) < now);
+  return past?.name || WEEKS[0].name;
+}
 
 function cell(row, index) {
   const value = row?.c?.[index];
@@ -120,20 +155,18 @@ function toEntries(table) {
   return entries;
 }
 
-function loadSchedule() {
-  if (state.loading) return;
-  state.loading = true;
-  el.status.className = "status";
-  el.status.textContent = state.entries.length ? "Обновляем расписание…" : "Загружаем расписание…";
-  render();
+function sourceUrl(name) {
+  return `${SOURCE_BASE}&sheet=${encodeURIComponent(name)}&_=${Date.now()}`;
+}
 
+function requestTable(name) {
   return new Promise((resolve, reject) => {
     const script = document.createElement("script");
+    let settled = false;
     const timer = setTimeout(() => {
       cleanup();
       reject(new Error("timeout"));
     }, 20000);
-    let settled = false;
 
     function cleanup() {
       clearTimeout(timer);
@@ -154,7 +187,7 @@ function loadSchedule() {
       resolve(payload.table);
     };
 
-    script.src = `${SOURCE_URL}&_=${Date.now()}`;
+    script.src = sourceUrl(name);
     script.onerror = () => {
       if (settled) return;
       settled = true;
@@ -162,21 +195,78 @@ function loadSchedule() {
       reject(new Error("network"));
     };
     document.head.appendChild(script);
-  })
+  });
+}
+
+function loadWeek(name, force = false) {
+  if (state.loading) return;
+  const week = weekConfig(name);
+  const cached = state.cache.get(name);
+  if (cached && !force) {
+    state.weekName = name;
+    state.entries = cached.entries;
+    state.loadedAt = cached.loadedAt;
+    state.day = "";
+    el.status.textContent = "";
+    el.status.className = "status";
+    render();
+    return;
+  }
+
+  state.weekName = name;
+  state.entries = cached?.entries || [];
+  state.loadedAt = cached?.loadedAt || null;
+  state.loading = true;
+  state.day = "";
+  if (!cached) el.status.textContent = "Загружаем расписание…";
+  else el.status.textContent = "Обновляем расписание…";
+  el.status.className = "status";
+  render();
+
+  requestTable(name)
     .then((table) => {
-      state.entries = toEntries(table);
-      state.loadedAt = new Date();
+      const entries = toEntries(table);
+      state.cache.set(name, { entries, loadedAt: new Date() });
+      if (state.weekName === name) {
+        state.entries = entries;
+        state.loadedAt = new Date();
+      }
       el.status.textContent = "";
     })
     .catch((error) => {
       console.error(error);
       el.status.className = "status is-error";
-      el.status.textContent = "Не удалось загрузить расписание. Откройте источник или попробуйте ещё раз.";
+      el.status.textContent = `Не удалось загрузить неделю ${week.label}. Откройте источник или попробуйте ещё раз.`;
     })
     .finally(() => {
       state.loading = false;
       render();
     });
+}
+
+function renderWeekSwitch() {
+  el.weekSwitch.replaceChildren();
+  const now = new Date();
+  now.setHours(0, 0, 0, 0);
+  for (const week of WEEKS) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "week-button" + (week.name === state.weekName ? " is-active" : "");
+    if (now >= new Date(`${week.start}T00:00:00`) && now <= new Date(`${week.end}T00:00:00`)) {
+      button.classList.add("is-current");
+    }
+    button.textContent = week.code;
+    button.title = week.label;
+    button.setAttribute("aria-pressed", week.name === state.weekName ? "true" : "false");
+    button.addEventListener("click", () => selectWeek(week.name));
+    el.weekSwitch.appendChild(button);
+  }
+}
+
+function selectWeek(name) {
+  if (state.weekName === name && state.entries.length) return;
+  history.replaceState(null, "", `#week=${encodeURIComponent(name)}`);
+  loadWeek(name);
 }
 
 function groupOptions() {
@@ -314,34 +404,36 @@ function renderMatch(entry) {
 }
 
 function render() {
+  const week = weekConfig(state.weekName);
+  renderWeekSwitch();
+  el.weekCode.textContent = week.code;
+  el.weekLabel.textContent = week.label;
   groupOptions();
+  dayOptions();
+
   if (!state.entries.length) {
     el.days.replaceChildren();
-    el.weekCode.textContent = "—";
-    el.weekLabel.textContent = state.loading ? "Загрузка расписания…" : "Расписание не загрузилось";
     if (state.loading) {
       const skeleton = document.createElement("div");
       skeleton.className = "skeleton";
       skeleton.innerHTML = Array.from({ length: 7 }, () => '<div class="skeleton__row"></div>').join("");
       el.days.appendChild(skeleton);
+    } else if (!el.status.classList.contains("is-error")) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = "На эту неделю матчей пока нет.";
+      el.days.appendChild(empty);
     }
+    el.updated.textContent = state.loadedAt
+      ? `Загружено в ${state.loadedAt.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" })}`
+      : "Нет данных";
     return;
   }
 
-  const all = state.entries;
-  const first = all[0].date;
-  const last = all[all.length - 1].date;
-  el.weekCode.textContent = `${first.getDate()}–${last.getDate()}`;
-  const sameMonth = first.getMonth() === last.getMonth();
-  const monthName = longDate(last).replace(/^\d+\s+/, "");
-  el.weekLabel.textContent = sameMonth
-    ? `${first.getDate()}–${last.getDate()} ${monthName} ${last.getFullYear()}`
-    : `${longDate(first)} — ${longDate(last)} ${last.getFullYear()}`;
   el.updated.textContent = state.loadedAt
     ? `Загружено в ${state.loadedAt.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" })}`
     : "Загрузка…";
 
-  dayOptions();
   const rows = filtered();
   el.days.replaceChildren();
   if (!rows.length) {
@@ -398,7 +490,9 @@ el.group.addEventListener("change", () => {
   render();
 });
 
-loadSchedule();
+state.weekName = weekFromHash() || currentWeekName();
+history.replaceState(null, "", `#week=${encodeURIComponent(state.weekName)}`);
+loadWeek(state.weekName);
 setInterval(() => {
-  if (!document.hidden) loadSchedule();
+  if (!document.hidden) loadWeek(state.weekName, true);
 }, 5 * 60 * 1000);
