@@ -192,18 +192,33 @@
 .roster-section h3 span { color: var(--steel); font-family: "Segoe UI", sans-serif; font-size: 11px; font-weight: 400; letter-spacing: 0; text-transform: none; }
 .roster-row {
   display: grid;
-  grid-template-columns: 34px minmax(0, 1fr) 100px;
-  align-items: baseline;
+  grid-template-columns: 46px 30px minmax(0, 1fr) 96px;
+  align-items: center;
   gap: 8px;
-  padding: 7px 0;
+  padding: 6px 0;
   border-bottom: 1px solid var(--line-soft);
   font-size: 13px;
 }
 .roster-row:last-child { border-bottom: 0; }
+.roster-row__photo {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 52px;
+  overflow: hidden;
+  background: #E8EEF0;
+  color: var(--steel);
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.roster-row__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+a.roster-row__photo:hover { outline: 2px solid var(--red); outline-offset: -2px; }
 .roster-row__num { color: var(--steel); font-family: "Oswald", "Arial Narrow", sans-serif; font-size: 11px; }
-.roster-row__name { font-weight: 500; }
+.roster-row__name { font-weight: 500; align-self: center; }
 .roster-row__role { display: block; margin-top: 1px; color: var(--red); font-size: 10.5px; font-weight: 400; }
-.roster-row__date { color: var(--steel); font-size: 11.5px; text-align: right; font-variant-numeric: tabular-nums; }
+.roster-row__date { color: var(--steel); font-size: 11.5px; text-align: right; font-variant-numeric: tabular-nums; align-self: center; }
 .roster-empty { color: var(--steel); font-size: 12px; padding: 8px 0; }
 .dialog__foot {
   display: flex;
@@ -239,6 +254,6 @@
   .team-card__logo { width: 64px; height: 64px; }
   .team-card__logo img { width: 54px; height: 54px; }
   .team-card__name { font-size: 16px; }
-  .roster-row { grid-template-columns: 26px minmax(0, 1fr) 86px; }
+  .roster-row { grid-template-columns: 42px 24px minmax(0, 1fr) 82px; }
   .dialog__foot { align-items: flex-start; flex-direction: column; gap: 4px; }
 }

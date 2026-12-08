@@ -1,4 +1,4 @@
-const GROUPS = [
+﻿const GROUPS = [
   { id: "men-1", gender: "men", group: 1, league: "Мужчины", label: "Группа 1", title: "Чемпионат города Перми", code: "01" },
   { id: "men-2", gender: "men", group: 2, league: "Мужчины", label: "Группа 2", title: "Первенство города Перми", code: "02" },
   { id: "men-3", gender: "men", group: 3, league: "Мужчины", label: "Группа 3", title: "Первенство города Перми", code: "03" },
@@ -68,7 +68,14 @@ function peopleOf(team) {
     const parsed = source.match(/^(.*?)\s*[—-]\s*(.+)$/);
     const name = parsed ? parsed[1].trim() : source;
     const role = parsed ? parsed[2].trim() : "";
-    return { name, role, birth: person.birth || "", staff: STAFF_ROLE.test(role) || (!role && STAFF_ROLE.test(name)) };
+    return {
+      name,
+      role,
+      birth: person.birth || "",
+      photo: person.photo || "",
+      profile: person.profile || "",
+      staff: STAFF_ROLE.test(role) || (!role && STAFF_ROLE.test(name)),
+    };
   });
 }
 
@@ -199,6 +206,31 @@ function cardFor(team, group) {
 function rosterRow(person, index) {
   const row = document.createElement("div");
   row.className = "roster-row";
+
+  const photoLink = document.createElement(person.profile ? "a" : "span");
+  photoLink.className = "roster-row__photo";
+  if (person.profile) {
+    photoLink.href = person.profile;
+    photoLink.target = "_blank";
+    photoLink.rel = "noopener";
+    photoLink.setAttribute("aria-label", `Профиль: ${person.name}`);
+  }
+  if (person.photo) {
+    const image = document.createElement("img");
+    image.src = `../${person.photo}`;
+    image.alt = "";
+    image.loading = "lazy";
+    image.width = 44;
+    image.height = 54;
+    image.addEventListener("error", () => {
+      image.remove();
+      photoLink.textContent = initials(person.name);
+    });
+    photoLink.appendChild(image);
+  } else {
+    photoLink.textContent = initials(person.name);
+  }
+
   const number = document.createElement("span");
   number.className = "roster-row__num";
   number.textContent = String(index + 1).padStart(2, "0");
@@ -214,10 +246,16 @@ function rosterRow(person, index) {
   const birth = document.createElement("span");
   birth.className = "roster-row__date";
   birth.textContent = person.birth || "—";
+  row.appendChild(photoLink);
   row.appendChild(number);
   row.appendChild(name);
   row.appendChild(birth);
   return row;
+}
+
+function initials(name) {
+  const parts = String(name || "").split(/\s+/).filter(Boolean);
+  return (parts[0]?.[0] || "") + (parts[1]?.[0] || "");
 }
 
 function rosterSection(title, people) {
@@ -299,7 +337,7 @@ function render() {
 
 async function loadTeams() {
   try {
-    const response = await fetch("../data/teams.json?v=2026-12-08e", { cache: "no-store" });
+    const response = await fetch("../data/teams.json?v=2026-12-08f", { cache: "no-store" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     state.teams = await response.json();
     state.ready = true;
