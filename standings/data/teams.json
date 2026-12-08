@@ -81,6 +81,12 @@
         "photo": "assets/img/players/men-g1-pozharkom-1-zavyalov-andrej.jpg"
       },
       {
+        "name": "Федосеев Андрей",
+        "birth": "13.01.2002",
+        "profile": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/pozharkom-1/fedoseev-andrnej/",
+        "photo": "assets/img/players/men-g1-pozharkom-1-fedoseev-andrnej.jpg"
+      },
+      {
         "name": "Пищальников Дмитрий",
         "birth": "29.06.2003",
         "profile": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/pozharkom-1/pishhalnikov-dmitrij-2/",
@@ -183,12 +189,6 @@
         "photo": "assets/img/players/men-g1-s-l-a-v-a-shishkovskij-ilya.jpg"
       },
       {
-        "name": "Юров Дмитрий",
-        "birth": "20.11.1987",
-        "profile": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/s-l-a-v-a/bogdanovich-timofej/",
-        "photo": "assets/img/players/men-g1-s-l-a-v-a-bogdanovich-timofej.jpg"
-      },
-      {
         "name": "Богданович Тимофей",
         "birth": "03.05.1993",
         "profile": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/s-l-a-v-a/bogdanovich-timofej/",
@@ -212,12 +212,6 @@
     "name": "ПАТ 2027",
     "source": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/pat/",
     "players": [
-      {
-        "name": "Зинов Михаил",
-        "birth": "07.08.2005",
-        "profile": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/pat/kadnikov-aleksandr/",
-        "photo": "assets/img/players/men-g1-pat-kadnikov-aleksandr.jpg"
-      },
       {
         "name": "Кадников Александр",
         "birth": "16.10.2004",
@@ -338,12 +332,6 @@
     "name": "ВК Универ 2027",
     "source": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/sk-univer/",
     "players": [
-      {
-        "name": "Субханов Андрей",
-        "birth": "28.05.2008",
-        "profile": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/sk-univer/subhanov-andrej/",
-        "photo": "assets/img/players/men-g1-sk-univer-subhanov-andrej.jpg"
-      },
       {
         "name": "Антипин Дмитрий",
         "birth": "16.11.2009",
@@ -469,6 +457,12 @@
         "birth": "19.03.2005",
         "profile": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/sk-univer/shabalin-ilya/",
         "photo": "assets/img/players/men-g1-sk-univer-shabalin-ilya.jpg"
+      },
+      {
+        "name": "Субханов Андрей",
+        "birth": "28.05.2008",
+        "profile": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/sk-univer/subhanov-andrej/",
+        "photo": "assets/img/players/men-g1-sk-univer-subhanov-andrej.jpg"
       },
       {
         "name": "Дудин Павел Иванович — Представитель команды",
@@ -615,16 +609,22 @@
         "photo": "assets/img/players/men-g1-uralhim-klimov-tihon.jpg"
       },
       {
-        "name": "Блинов Константин",
-        "birth": "27.10.2001",
-        "profile": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/uralhim/kabirov-ruslan/",
-        "photo": "assets/img/players/men-g1-uralhim-kabirov-ruslan.jpg"
-      },
-      {
         "name": "Кабиров Руслан",
         "birth": "01.06.2007",
         "profile": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/uralhim/kabirov-ruslan/",
         "photo": "assets/img/players/men-g1-uralhim-kabirov-ruslan.jpg"
+      },
+      {
+        "name": "Избитский Илья",
+        "birth": "24.03.2007",
+        "profile": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/uralhim/izbitskij-ilya/",
+        "photo": "assets/img/players/men-g1-uralhim-izbitskij-ilya.jpg"
+      },
+      {
+        "name": "Перин Никита",
+        "birth": "31.10.1987",
+        "profile": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/uralhim/perin-nikita/",
+        "photo": "assets/img/players/men-g1-uralhim-perin-nikita.jpg"
       }
     ],
     "logo": "assets/img/teams/men-g1-uralhim.png"
@@ -771,12 +771,6 @@
         "photo": "assets/img/players/men-g1-sylva-oborin-mihail-nikolaevich.jpg"
       },
       {
-        "name": "Перин Никита",
-        "birth": "31.10.1987",
-        "profile": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/sylva/kataev-mihail/",
-        "photo": "assets/img/players/men-g1-sylva-kataev-mihail.jpg"
-      },
-      {
         "name": "Катаев Михаил",
         "birth": "15.09.1997",
         "profile": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/sylva/kataev-mihail/",
@@ -879,12 +873,6 @@
         "photo": "assets/img/players/men-g1-sylva-prokopenko-ilya.jpg"
       },
       {
-        "name": "Избитский Илья",
-        "birth": "24.03.2007",
-        "profile": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/sylva/yakimov-dmitrij/",
-        "photo": "assets/img/players/men-g1-sylva-yakimov-dmitrij.jpg"
-      },
-      {
         "name": "Попов Никита",
         "birth": "29.07.2006",
         "profile": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/sylva/popov-nikita/",
@@ -963,12 +951,6 @@
         "photo": "assets/img/players/men-g1-gazpromgazoraspredelenie-perm-kovshov-nikita.jpg"
       },
       {
-        "name": "Предеин Сергей",
-        "birth": "13.01.1986",
-        "profile": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/gazpromgazoraspredelenie-perm/ejfert-artur/",
-        "photo": "assets/img/players/men-g1-gazpromgazoraspredelenie-perm-ejfert-artur.jpg"
-      },
-      {
         "name": "Эйферт Артур",
         "birth": "31.03.1994",
         "profile": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/gazpromgazoraspredelenie-perm/ejfert-artur/",
@@ -1044,6 +1026,12 @@
         "birth": "13.07.1999",
         "profile": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/gazpromgazoraspredelenie-perm/belyaev-andrej/",
         "photo": "assets/img/players/men-g1-gazpromgazoraspredelenie-perm-belyaev-andrej.jpg"
+      },
+      {
+        "name": "Галюков Илья",
+        "birth": "29.01.2001",
+        "profile": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/gazpromgazoraspredelenie-perm/galyukov-ilya/",
+        "photo": "assets/img/players/men-g1-gazpromgazoraspredelenie-perm-galyukov-ilya.jpg"
       }
     ],
     "logo": "assets/img/teams/men-g1-gazpromgazoraspredelenie-perm.png"
@@ -1244,10 +1232,22 @@
         "photo": "assets/img/players/men-g1-sibur-yolshin-german.jpg"
       },
       {
+        "name": "Зинов Михаил",
+        "birth": "07.08.2005",
+        "profile": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/sibur/zinov-mihail/",
+        "photo": "assets/img/players/men-g1-sibur-zinov-mihail.jpg"
+      },
+      {
         "name": "Петров Александр",
         "birth": "05.03.1996",
         "profile": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/sibur/petrov-aleksandr/",
         "photo": "assets/img/players/men-g1-sibur-petrov-aleksandr.jpg"
+      },
+      {
+        "name": "Городилов Алексей",
+        "birth": "14.08.2002",
+        "profile": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/sibur/gorodilov-aleksej/",
+        "photo": "assets/img/players/men-g1-sibur-gorodilov-aleksej.jpg"
       },
       {
         "name": "Пакулин Павел",
@@ -1574,12 +1574,6 @@
         "photo": "assets/img/players/men-g2-uralteam-belousov-aleksandr.jpg"
       },
       {
-        "name": "Логачев Антон",
-        "birth": "23.07.1994",
-        "profile": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-2-gruppa/uralteam/ustinin-aleksandr/",
-        "photo": "assets/img/players/men-g2-uralteam-ustinin-aleksandr.jpg"
-      },
-      {
         "name": "Устинин Александр",
         "birth": "24.12.1986",
         "profile": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-2-gruppa/uralteam/ustinin-aleksandr/",
@@ -1608,6 +1602,12 @@
         "birth": "10.05.2007",
         "profile": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-2-gruppa/uralteam/kalugin-kirill/",
         "photo": "assets/img/players/men-g2-uralteam-kalugin-kirill.jpg"
+      },
+      {
+        "name": "Безгодов Павел",
+        "birth": "16.11.1991",
+        "profile": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-2-gruppa/uralteam/bezgodov-pavel/",
+        "photo": "assets/img/players/men-g2-uralteam-bezgodov-pavel.jpg"
       }
     ],
     "logo": "assets/img/teams/men-g2-uralteam.png"
@@ -1680,12 +1680,6 @@
         "birth": "04.10.1982",
         "profile": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-2-gruppa/universal-servis/tupitsyn-mihail/",
         "photo": "assets/img/players/men-g2-universal-servis-tupitsyn-mihail.jpg"
-      },
-      {
-        "name": "Федосеев Андрей",
-        "birth": "13.01.2002",
-        "profile": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-2-gruppa/universal-servis/filimonov-valerij/",
-        "photo": "assets/img/players/men-g2-universal-servis-filimonov-valerij.jpg"
       },
       {
         "name": "Филимонов Валерий",
@@ -2191,6 +2185,12 @@
     "source": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-2-gruppa/lukojl-perm/",
     "players": [
       {
+        "name": "Кузьмин Александр",
+        "birth": "16.11.2003",
+        "profile": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-2-gruppa/lukojl-perm/kuzmin-aleksandr/",
+        "photo": "assets/img/players/men-g2-lukojl-perm-kuzmin-aleksandr.jpg"
+      },
+      {
         "name": "Санников Данил",
         "birth": "13.03.1987",
         "profile": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-2-gruppa/lukojl-perm/sannikov-danil/",
@@ -2273,6 +2273,12 @@
         "birth": "13.12.1989",
         "profile": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-2-gruppa/lukojl-perm/novikov-vitalij/",
         "photo": "assets/img/players/men-g2-lukojl-perm-novikov-vitalij.jpg"
+      },
+      {
+        "name": "Блинов Константин",
+        "birth": "27.10.2001",
+        "profile": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-2-gruppa/lukojl-perm/blinov-konstantin/",
+        "photo": "assets/img/players/men-g2-lukojl-perm-blinov-konstantin.jpg"
       },
       {
         "name": "Клейман Арсений",
@@ -2375,6 +2381,12 @@
         "birth": "24.09.1991",
         "profile": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-2-gruppa/uralhim-veteran/trishkin-maksim/",
         "photo": "assets/img/players/men-g2-uralhim-veteran-trishkin-maksim.jpg"
+      },
+      {
+        "name": "Логачев Антон",
+        "birth": "23.07.1994",
+        "profile": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-2-gruppa/uralhim-veteran/logachev-anton/",
+        "photo": "assets/img/players/men-g2-uralhim-veteran-logachev-anton.jpg"
       }
     ],
     "logo": "assets/img/teams/men-g2-uralhim-veteran.png"
@@ -2467,8 +2479,8 @@
         "photo": "assets/img/players/men-g2-finansovyj-universitet-mihno-vladislav.jpg"
       },
       {
-        "name": "Городилов Алексей",
-        "birth": "14.08.2002",
+        "name": "Селиванов Василий",
+        "birth": "13.05.2008",
         "profile": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-2-gruppa/finansovyj-universitet/selivanov-vasilij/",
         "photo": "assets/img/players/men-g2-finansovyj-universitet-selivanov-vasilij.jpg"
       },
@@ -2779,6 +2791,12 @@
         "photo": "assets/img/players/men-g3-vegastroj-2-lazukov-sergej.jpg"
       },
       {
+        "name": "Юров Дмитрий",
+        "birth": "20.11.1987",
+        "profile": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-3-gruppa/vegastroj-2/yurov-dmitrij-2/",
+        "photo": "assets/img/players/men-g3-vegastroj-2-yurov-dmitrij-2.jpg"
+      },
+      {
         "name": "Миколенко Максим",
         "birth": "18.05.1995",
         "profile": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-3-gruppa/vegastroj-2/mikolenko-maksim/",
@@ -2845,12 +2863,6 @@
         "photo": "assets/img/players/men-g3-trinix-group-goryachev-konstantin.jpg"
       },
       {
-        "name": "Булыгин Тимофей",
-        "birth": "03.05.2003",
-        "profile": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-3-gruppa/trinix-group/bezvodinskih-artem/",
-        "photo": "assets/img/players/men-g3-trinix-group-bezvodinskih-artem.jpg"
-      },
-      {
         "name": "Безводинских Артем",
         "birth": "20.03.1998",
         "profile": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-3-gruppa/trinix-group/bezvodinskih-artem/",
@@ -2879,12 +2891,6 @@
         "birth": "19.06.2008",
         "profile": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-3-gruppa/trinix-group/maslak-matvej/",
         "photo": "assets/img/players/men-g3-trinix-group-maslak-matvej.jpg"
-      },
-      {
-        "name": "Жук Никита",
-        "birth": "03.01.2008",
-        "profile": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-3-gruppa/trinix-group/grachev-safin-miroslav/",
-        "photo": "assets/img/players/men-g3-trinix-group-grachev-safin-miroslav.jpg"
       },
       {
         "name": "Малахов Матвей",
@@ -3077,6 +3083,18 @@
         "birth": "25.05.1986",
         "profile": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-3-gruppa/aviadvigatel/nekrasov-aleksandr/",
         "photo": "assets/img/players/men-g3-aviadvigatel-nekrasov-aleksandr.jpg"
+      },
+      {
+        "name": "Сурнин Кирилл",
+        "birth": "04.09.2006",
+        "profile": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-3-gruppa/aviadvigatel/surnin-kirill/",
+        "photo": "assets/img/players/men-g3-aviadvigatel-surnin-kirill.jpg"
+      },
+      {
+        "name": "Бахтин Семен",
+        "birth": "12.06.2008",
+        "profile": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-3-gruppa/aviadvigatel/bahtin-semen/",
+        "photo": "assets/img/players/men-g3-aviadvigatel-bahtin-semen.jpg"
       }
     ],
     "logo": "assets/img/teams/men-g3-aviadvigatel.png"
@@ -3592,6 +3610,12 @@
         "birth": "03.11.1989",
         "profile": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-3-gruppa/parma-veteran/bazanov-gleb/",
         "photo": "assets/img/players/men-g3-parma-veteran-bazanov-gleb.jpg"
+      },
+      {
+        "name": "Ужегов Андрей",
+        "birth": "23.08.2005",
+        "profile": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-3-gruppa/parma-veteran/uzhegov-andrej/",
+        "photo": "assets/img/players/men-g3-parma-veteran-uzhegov-andrej.jpg"
       }
     ],
     "logo": "assets/img/teams/men-g3-parma-veteran.png"
@@ -3688,6 +3712,24 @@
         "birth": "30.06.1996",
         "profile": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-3-gruppa/mega-resurs/selivanov-sergej/",
         "photo": "assets/img/players/men-g3-mega-resurs-selivanov-sergej.jpg"
+      },
+      {
+        "name": "Савостин Максим",
+        "birth": "04.11.2003",
+        "profile": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-3-gruppa/mega-resurs/savostin-maksim/",
+        "photo": "assets/img/players/men-g3-mega-resurs-savostin-maksim.jpg"
+      },
+      {
+        "name": "Савинов Анатолий",
+        "birth": "25.05.1995",
+        "profile": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-3-gruppa/mega-resurs/savinov-anatolij/",
+        "photo": "assets/img/players/men-g3-mega-resurs-savinov-anatolij.jpg"
+      },
+      {
+        "name": "Басюк Данил",
+        "birth": "12.01.2005",
+        "profile": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-3-gruppa/mega-resurs/basyuk-danil/",
+        "photo": "assets/img/players/men-g3-mega-resurs-basyuk-danil.jpg"
       }
     ],
     "logo": "assets/img/teams/men-g3-mega-resurs.png"
@@ -3772,6 +3814,18 @@
         "birth": "23.01.1984",
         "profile": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-3-gruppa/proton-pm/batuev-evgenij/",
         "photo": "assets/img/players/men-g3-proton-pm-batuev-evgenij.jpg"
+      },
+      {
+        "name": "Вавилин Евгений",
+        "birth": "04.04.1984",
+        "profile": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-3-gruppa/proton-pm/vavilin-evgenij/",
+        "photo": "assets/img/players/men-g3-proton-pm-vavilin-evgenij.jpg"
+      },
+      {
+        "name": "Тарантин Виктор",
+        "birth": "14.11.1989",
+        "profile": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-3-gruppa/proton-pm/tarantin-viktor/",
+        "photo": "assets/img/players/men-g3-proton-pm-tarantin-viktor.jpg"
       },
       {
         "name": "Ерогов Роман",
@@ -4816,6 +4870,12 @@
     "name": "Машиностроитель 2027",
     "source": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-4-gruppa/mashinostroitel/",
     "players": [
+      {
+        "name": "Лисин Никита",
+        "birth": "22.12.2004",
+        "profile": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-4-gruppa/mashinostroitel/lisin-nikita/",
+        "photo": "assets/img/players/men-g4-mashinostroitel-lisin-nikita.jpg"
+      },
       {
         "name": "Васильев Алексей",
         "birth": "26.11.1991",
@@ -6154,6 +6214,12 @@
         "photo": "assets/img/players/men-g4-pgatu-savin-dmitrij.jpg"
       },
       {
+        "name": "Михалев Егор",
+        "birth": "19.08.2010",
+        "profile": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-4-gruppa/pgatu/mihalev-egor/",
+        "photo": "assets/img/players/men-g4-pgatu-mihalev-egor.jpg"
+      },
+      {
         "name": "Рангулов Вадим",
         "birth": "30.04.1998",
         "profile": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-4-gruppa/pgatu/rangulov-vadim/",
@@ -6472,12 +6538,6 @@
         "photo": "assets/img/players/women-g1-zvezda-dracheva-elena.jpg"
       },
       {
-        "name": "Ефимова Елизавета",
-        "birth": "08.12.1993",
-        "profile": "https://perm-volley.ru/teams/zhenskie-komandy/chempionat/zvezda/ilina-anastasiya/",
-        "photo": "assets/img/players/women-g1-zvezda-ilina-anastasiya.jpg"
-      },
-      {
         "name": "Ильина Анастасия",
         "birth": "02.09.2001",
         "profile": "https://perm-volley.ru/teams/zhenskie-komandy/chempionat/zvezda/ilina-anastasiya/",
@@ -6500,6 +6560,18 @@
         "birth": "01.09.2004",
         "profile": "https://perm-volley.ru/teams/zhenskie-komandy/chempionat/zvezda/krasilnikova-alina/",
         "photo": "assets/img/players/women-g1-zvezda-krasilnikova-alina.jpg"
+      },
+      {
+        "name": "Мадаминова Гюли",
+        "birth": "27.01.2002",
+        "profile": "https://perm-volley.ru/teams/zhenskie-komandy/chempionat/zvezda/madaminova-gyuli/",
+        "photo": "assets/img/players/women-g1-zvezda-madaminova-gyuli.jpg"
+      },
+      {
+        "name": "Королева Ирина",
+        "birth": "24.12.1981",
+        "profile": "https://perm-volley.ru/teams/zhenskie-komandy/chempionat/zvezda/koroleva-irina/",
+        "photo": "assets/img/players/women-g1-zvezda-koroleva-irina.jpg"
       }
     ],
     "logo": "assets/img/teams/women-g1-zvezda.png"
@@ -6808,6 +6880,12 @@
         "photo": "assets/img/players/women-g1-pozharkom-2-shadrina-tatyana.jpg"
       },
       {
+        "name": "Барышева Дарья",
+        "birth": "13.08.2004",
+        "profile": "https://perm-volley.ru/teams/zhenskie-komandy/chempionat/pozharkom-2/barysheva-darya/",
+        "photo": "assets/img/players/women-g1-pozharkom-2-barysheva-darya.jpg"
+      },
+      {
         "name": "Иванов Сергей — старший тренер",
         "birth": "",
         "profile": "https://perm-volley.ru/teams/zhenskie-komandy/chempionat/pozharkom-2/ivanov-sergej-starshij-trener/",
@@ -7008,8 +7086,8 @@
       {
         "name": "Полиэктова Алена — тренер команды",
         "birth": "",
-        "profile": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-2-gruppa/puls-2026/poliektova-alena/",
-        "photo": "assets/img/players/women-g2-puls-2026-poliektova-alena.jpg"
+        "profile": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-2-gruppa/puls-2026/poliektova-alena-trener-komandy/",
+        "photo": "assets/img/players/women-g2-puls-2026-poliektova-alena-trener-komandy.jpg"
       }
     ],
     "logo": "assets/img/teams/women-g2-puls-2026.png"
@@ -7256,6 +7334,12 @@
         "birth": "08.04.1990",
         "profile": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-2-gruppa/reu-2-2020-2021/minatbutdinova-kseniya/",
         "photo": "assets/img/players/women-g2-reu-2-2020-2021-minatbutdinova-kseniya.jpg"
+      },
+      {
+        "name": "Тотьмянина Софья",
+        "birth": "30.05.2003",
+        "profile": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-2-gruppa/reu-2-2020-2021/totmyanina-sofya/",
+        "photo": "assets/img/players/women-g2-reu-2-2020-2021-totmyanina-sofya.jpg"
       }
     ],
     "logo": "assets/img/teams/women-g2-reu-2-2020-2021.png"
@@ -7334,6 +7418,24 @@
         "birth": "01.08.2008",
         "profile": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-2-gruppa/pozharkom-2/polushvajko-vasilina/",
         "photo": "assets/img/players/women-g2-pozharkom-2-polushvajko-vasilina.jpg"
+      },
+      {
+        "name": "Артюхова Юлия",
+        "birth": "22.07.2005",
+        "profile": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-2-gruppa/pozharkom-2/artyuhova-yuliya-sergeevna/",
+        "photo": "assets/img/players/women-g2-pozharkom-2-artyuhova-yuliya-sergeevna.jpg"
+      },
+      {
+        "name": "Турышева Мария",
+        "birth": "12.06.2010",
+        "profile": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-2-gruppa/pozharkom-2/turysheva-mariya/",
+        "photo": "assets/img/players/women-g2-pozharkom-2-turysheva-mariya.jpg"
+      },
+      {
+        "name": "Боталова Алиса",
+        "birth": "01.12.2010",
+        "profile": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-2-gruppa/pozharkom-2/botalova-alisa/",
+        "photo": "assets/img/players/women-g2-pozharkom-2-botalova-alisa.jpg"
       }
     ],
     "logo": "assets/img/teams/women-g2-pozharkom-2.png"
@@ -8071,6 +8173,12 @@
         "birth": "18.12.2010",
         "profile": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-3-gruppa/ssh-pobeda-2/sviridenko-elizaveta/",
         "photo": "assets/img/players/women-g3-ssh-pobeda-2-sviridenko-elizaveta.jpg"
+      },
+      {
+        "name": "Смыслова Дарья",
+        "birth": "25.10.2011",
+        "profile": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-3-gruppa/ssh-pobeda-2/smyslova-darya/",
+        "photo": "assets/img/players/women-g3-ssh-pobeda-2-smyslova-darya.jpg"
       }
     ],
     "logo": "assets/img/teams/women-g3-ssh-pobeda-2.png"
@@ -8463,6 +8571,12 @@
         "photo": "assets/img/players/women-g3-kamteks-kurbanova-regina-2.jpg"
       },
       {
+        "name": "Сбоева Елена",
+        "birth": "11.09.1996",
+        "profile": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-3-gruppa/kamteks/sboeva-elena/",
+        "photo": "assets/img/players/women-g3-kamteks-sboeva-elena.jpg"
+      },
+      {
         "name": "Дурновцев Дмитрий — тренер команды",
         "birth": "",
         "profile": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-3-gruppa/kamteks/durnovtsev-dmitrij/",
@@ -8555,8 +8669,8 @@
       {
         "name": "Григорцова Яна — тренер",
         "birth": "13.03.1967",
-        "profile": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-3-gruppa/froly/grigortsova-yana/",
-        "photo": "assets/img/players/women-g3-froly-grigortsova-yana.jpg"
+        "profile": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-3-gruppa/froly/grigortsova-yana-trener/",
+        "photo": "assets/img/players/women-g3-froly-grigortsova-yana-trener.jpg"
       }
     ],
     "logo": "assets/img/teams/women-g3-froly.png"
@@ -8575,12 +8689,6 @@
         "birth": "26.03.2004",
         "profile": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-3-gruppa/pozharkom-perspektiva-2/votchinova-angelina/",
         "photo": "assets/img/players/women-g3-pozharkom-perspektiva-2-votchinova-angelina.jpg"
-      },
-      {
-        "name": "Артюхова Юлия",
-        "birth": "22.07.2005",
-        "profile": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-3-gruppa/pozharkom-perspektiva-2/abraamyan-angelina/",
-        "photo": "assets/img/players/women-g3-pozharkom-perspektiva-2-abraamyan-angelina.jpg"
       },
       {
         "name": "Абраамян Ангелина",
@@ -9049,6 +9157,12 @@
         "birth": "22.06.1991",
         "profile": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-3-gruppa/fotonika-2-24/ilyuhina-natalya/",
         "photo": "assets/img/players/women-g3-fotonika-2-24-ilyuhina-natalya.jpg"
+      },
+      {
+        "name": "Шошина Виктория",
+        "birth": "28.08.2004",
+        "profile": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-3-gruppa/fotonika-2-24/shoshina-viktoriya/",
+        "photo": "assets/img/players/women-g3-fotonika-2-24-shoshina-viktoriya.jpg"
       }
     ],
     "logo": "assets/img/teams/women-g3-fotonika-2-24.png"
@@ -9597,16 +9711,16 @@
         "photo": "assets/img/players/women-g3-fotonika-panfilova-elizaveta-2.jpg"
       },
       {
-        "name": "Тотьмянина Софья",
-        "birth": "30.05.2003",
-        "profile": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-3-gruppa/fotonika/cheremuhina-yuliya/",
-        "photo": "assets/img/players/women-g3-fotonika-cheremuhina-yuliya.jpg"
-      },
-      {
         "name": "Черемухина Юлия",
         "birth": "16.08.1988",
         "profile": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-3-gruppa/fotonika/cheremuhina-yuliya/",
         "photo": "assets/img/players/women-g3-fotonika-cheremuhina-yuliya.jpg"
+      },
+      {
+        "name": "Бабикова Мария",
+        "birth": "15.01.2005",
+        "profile": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-3-gruppa/fotonika/babikova-mariya/",
+        "photo": "assets/img/players/women-g3-fotonika-babikova-mariya.jpg"
       }
     ],
     "logo": "assets/img/teams/women-g3-fotonika.png"
@@ -9991,6 +10105,18 @@
         "birth": "21.02.2006",
         "profile": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-3-gruppa/soyuzkonditer/smirnova-kira/",
         "photo": "assets/img/players/women-g3-soyuzkonditer-smirnova-kira.jpg"
+      },
+      {
+        "name": "Чиркова Татьяна",
+        "birth": "07.10.2007",
+        "profile": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-3-gruppa/soyuzkonditer/chirkova-tatyana/",
+        "photo": "assets/img/players/women-g3-soyuzkonditer-chirkova-tatyana.jpg"
+      },
+      {
+        "name": "Шеина Мария",
+        "birth": "04.08.2009",
+        "profile": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-3-gruppa/soyuzkonditer/sheina-mariya/",
+        "photo": "assets/img/players/women-g3-soyuzkonditer-sheina-mariya.jpg"
       }
     ],
     "logo": "assets/img/teams/women-g3-soyuzkonditer.png"
@@ -10761,6 +10887,12 @@
         "photo": "assets/img/players/women-g4-pozharkom-plejmejker-kozhevnikova-darya.jpg"
       },
       {
+        "name": "Соларева Анна",
+        "birth": "12.01.2010",
+        "profile": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-sredi-komand-devushek/pozharkom-plejmejker/solareva-anna/",
+        "photo": "assets/img/players/women-g4-pozharkom-plejmejker-solareva-anna.jpg"
+      },
+      {
         "name": "Деменев Даниил Андреевич — тренер",
         "birth": "",
         "profile": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-sredi-komand-devushek/pozharkom-plejmejker/demenev-daniil-andreevich-trener/",
@@ -10951,6 +11083,12 @@
         "birth": "15.08.2011",
         "profile": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-sredi-komand-devushek/ssh-sverdlovskogo-r-na-kurakin/trapeznikova-milana/",
         "photo": "assets/img/players/women-g4-ssh-sverdlovskogo-r-na-kurakin-trapeznikova-milana.jpg"
+      },
+      {
+        "name": "Смыслова Дарья",
+        "birth": "25.10.2011",
+        "profile": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-sredi-komand-devushek/ssh-sverdlovskogo-r-na-kurakin/smyslova-darya/",
+        "photo": "assets/img/players/women-g4-ssh-sverdlovskogo-r-na-kurakin-smyslova-darya.jpg"
       }
     ],
     "logo": "assets/img/teams/women-g4-ssh-sverdlovskogo-r-na-kurakin.png"
