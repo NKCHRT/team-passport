@@ -38,6 +38,39 @@
   border-bottom: 1px solid var(--line);
   flex-wrap: wrap;
 }
+.week-switch {
+  display: flex;
+  gap: 0;
+  margin-top: 16px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+}
+.week-button {
+  position: relative;
+  padding: 8px 12px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--steel);
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.week-button:hover { color: var(--ink); background: #F1F4F5; }
+.week-button.is-active { color: #FFFFFF; background: var(--ink); border-bottom-color: var(--red); }
+.week-button.is-current:not(.is-active)::after {
+  position: absolute;
+  top: 8px;
+  right: 6px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--red);
+  content: "";
+}
 .control { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
 .control > span { color: var(--steel); font-size: 11px; font-weight: 600; }
 .control--search { flex: 1 1 280px; max-width: 380px; }
