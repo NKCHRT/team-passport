@@ -421,8 +421,8 @@ a.roster-row__photo:hover { outline: 2px solid var(--red); outline-offset: -2px;
 .passport-section__head span { color: var(--steel); font-size: 11px; }
 .passport-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
 }
 .passport-player {
   display: flex;
@@ -479,7 +479,10 @@ a.passport-player__photo:hover { outline: 3px solid var(--red); outline-offset: 
 
 .team-open .masthead { margin-bottom: 0; }
 
-@media (max-width: 1100px) {
+@media (max-width: 1200px) {
+  .passport-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 1000px) {
   .passport-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {

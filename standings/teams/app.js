@@ -1,4 +1,4 @@
-const GROUPS = [
+﻿const GROUPS = [
   { id: "men-1", gender: "men", group: 1, league: "Мужчины", label: "Группа 1", title: "Чемпионат города Перми", code: "01" },
   { id: "men-2", gender: "men", group: 2, league: "Мужчины", label: "Группа 2", title: "Первенство города Перми", code: "02" },
   { id: "men-3", gender: "men", group: 3, league: "Мужчины", label: "Группа 3", title: "Первенство города Перми", code: "03" },
@@ -385,7 +385,7 @@ function render() {
 
 async function loadTeams() {
   try {
-    const response = await fetch("../data/teams.json?v=2026-12-08h", { cache: "no-store" });
+    const response = await fetch("../data/teams.json?v=2026-12-08i", { cache: "no-store" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     state.teams = await response.json();
     state.ready = true;
