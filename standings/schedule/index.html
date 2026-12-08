@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Расписание игр — ПГФВ</title>
+  <link rel="stylesheet" href="../styles.css?v=2026-12-08">
+  <link rel="stylesheet" href="schedule.css?v=2026-12-08">
+</head>
+<body>
+  <div class="top-rule" aria-hidden="true"><i></i><i></i></div>
+
+  <header class="masthead">
+    <div class="wrap masthead__inner">
+      <a class="brand" href="https://perm-volley.ru/" target="_blank" rel="noopener">
+        <img src="../assets/fed-mark.png" alt="" width="38" height="38">
+        <span>
+          <span class="brand__name">Пермская городская федерация волейбола</span>
+          <span class="brand__sub">Расписание игр</span>
+        </span>
+      </a>
+      <div class="masthead__meta">
+        <span>Сезон <b>2026/27</b></span>
+        <a href="../">Таблицы</a>
+        <a href="https://perm-volley.ru/raspisanie-igr/" target="_blank" rel="noopener">Расписание на сайте ПГФВ</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap schedule">
+    <div class="schedule__head">
+      <div class="schedule__title">
+        <span class="week-code" id="weekCode">—</span>
+        <div>
+          <p class="eyebrow">Расписание игр</p>
+          <h1>Неделя</h1>
+          <p class="lead" id="weekLabel">Загрузка расписания…</p>
+        </div>
+      </div>
+      <div class="page__meta">
+        <span id="updated">Загрузка…</span>
+        <a id="source" href="https://docs.google.com/spreadsheets/d/1orN8FV5yeM9RJjFHagte6QUqMecLXUZaWQJYR0Nutzk/edit?gid=2096677492#gid=2096677492" target="_blank" rel="noopener">Источник</a>
+      </div>
+    </div>
+
+    <div class="schedule__controls">
+      <label class="control control--search">
+        <span>Команда или площадка</span>
+        <input id="search" type="search" placeholder="Например, «Парма» или «ПГАТУ»" autocomplete="off">
+      </label>
+      <label class="control">
+        <span>Группа</span>
+        <select id="group"><option value="">Все группы</option></select>
+      </label>
+      <div class="day-filter" id="dayFilter" aria-label="День недели"></div>
+    </div>
+
+    <div class="status" id="status" aria-live="polite"></div>
+    <div class="days" id="days"></div>
+
+    <p class="schedule__legend">Нажмите на матч, чтобы увидеть судей, секретаря и счёт по партиям.</p>
+    <footer class="page__foot">
+      <span>ПГФВ · 2026/27</span>
+      <span>Источник: «Расписание игр на неделю» на perm-volley.ru</span>
+    </footer>
+  </main>
+
+  <noscript><p class="wrap">Для отображения расписания нужен JavaScript.</p></noscript>
+  <script type="module" src="app.js?v=2026-12-08"></script>
+</body>
+</html>
