@@ -20,6 +20,9 @@
     sheetStage: $('sheetStage'),
     canvas: $('canvas'),
     uiWarning: $('uiWarning'),
+    uiImportProgress: $('uiImportProgress'),
+    uiImportProgressText: $('uiImportProgressText'),
+    uiImportProgressBar: $('uiImportProgressBar'),
     teamName: $('teamName'),
     teamSeason: $('teamSeason'),
     teamCoach: $('teamCoach'),
@@ -38,6 +41,7 @@
     toolbarCount: $('toolbarCount'),
     toolbarTeamName: $('toolbarTeamName'),
     btnSort: $('btnSort'),
+    btnUndo: $('btnUndo'),
     btnProject: $('btnProject'),
     projectMenu: $('projectMenu'),
     btnExportMenu: $('btnExportMenu'),
@@ -45,6 +49,8 @@
     btnXlsx: $('btnXlsx'),
     btnPdf: $('btnPdf'),
     btnSidebarToggle: $('btnSidebarToggle'),
+    btnMobileSidebar: $('btnMobileSidebar'),
+    mobileSidebarScrim: $('mobileSidebarScrim'),
     zoomOut: $('zoomOut'),
     zoomIn: $('zoomIn'),
     zoomFit: $('zoomFit'),
@@ -69,6 +75,7 @@
     modalSubtitle: $('modalSubtitle'),
     fName: $('fName'),
     fNumber: $('fNumber'),
+    numberError: $('numberError'),
     fBirth: $('fBirth'),
     fPosition: $('fPosition'),
     fPositionCustom: $('fPositionCustom'),
@@ -95,6 +102,9 @@
   };
 
   var state = null;
+  var undoStack = [];
+  var lastUndoGroup = '';
+  var lastUndoTime = 0;
   var ui = {
     zoom: 0.8,
     autoFit: true,
@@ -118,6 +128,39 @@
      ------------------------------------------------------------ */
 
   function clone(value) { return JSON.parse(JSON.stringify(value)); }
+
+  function snapshot() {
+    return {
+      team: Object.assign({}, state.team),
+      players: state.players.map(function (player) { return Object.assign({}, player); })
+    };
+  }
+
+  function updateUndoButton() {
+    el.btnUndo.disabled = !undoStack.length || ui.importBusy;
+  }
+
+  function rememberUndo(group) {
+    var now = Date.now();
+    if (!group || group !== lastUndoGroup || now - lastUndoTime > 800) {
+      undoStack.push(snapshot());
+      if (undoStack.length > 30) undoStack.shift();
+    }
+    lastUndoGroup = group || '';
+    lastUndoTime = now;
+    updateUndoButton();
+  }
+
+  function undo() {
+    if (!undoStack.length || ui.importBusy || ui.editing) return;
+    state = undoStack.pop();
+    lastUndoGroup = '';
+    clearSelection();
+    renderAll();
+    saveNow();
+    updateUndoButton();
+    toast('Последнее действие отменено');
+  }
 
   function uid() {
     return 'p_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -174,6 +217,35 @@
   function displayNumber(value) {
     var s = cleanNumber(value);
     return s || '—';
+  }
+
+  function numberConflict(value, id) {
+    var number = cleanNumber(value);
+    if (!number) return null;
+    return state.players.find(function (player) {
+      return player.id !== id && cleanNumber(player.number) === number;
+    }) || null;
+  }
+
+  function duplicateNumbers() {
+    var counts = new Map();
+    state.players.forEach(function (player) {
+      var number = cleanNumber(player.number);
+      if (number) counts.set(number, (counts.get(number) || 0) + 1);
+    });
+    return Array.from(counts.keys()).filter(function (number) { return counts.get(number) > 1; })
+      .sort(function (a, b) { return Number(a) - Number(b); });
+  }
+
+  function validateEditorNumber() {
+    if (!ui.editing) return true;
+    var conflict = numberConflict(el.fNumber.value, ui.editing.id);
+    el.numberError.hidden = !conflict;
+    el.numberError.textContent = conflict ? 'Номер уже у игрока ' + conflict.name : '';
+    el.fNumber.setAttribute('aria-invalid', String(!!conflict));
+    el.fNumber.setAttribute('aria-describedby', 'numberError');
+    el.btnSave.disabled = !!conflict;
+    return !conflict;
   }
 
   function initials(name) {
@@ -522,9 +594,11 @@
   }
 
   function deletePlayerById(id) {
+    if (ui.importBusy) return;
     var player = state.players.filter(function (p) { return p.id === id; })[0];
     if (!player) return;
     if (!window.confirm('Удалить игрока «' + (player.name || 'Без имени') + '» с листа?')) return;
+    rememberUndo();
     state.players = state.players.filter(function (p) { return p.id !== id; });
     clearSelection();
     renderAll();
@@ -619,6 +693,7 @@
     }
 
     var html = '';
+    var duplicates = duplicateNumbers();
     visible.forEach(function (p) {
       var avatar = p.photo
         ? '<img class="player-row__photo" src="' + p.photo + '" alt="">'
@@ -627,7 +702,7 @@
       html += '' +
         '<button class="player-row' + (p.id === ui.selectedId ? ' is-selected' : '') + '" type="button" data-id="' + esc(p.id) + '" draggable="true" title="Изменить игрока">' +
           '<span class="player-row__grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>' +
-          '<span class="player-row__num' + (p.number ? '' : ' is-empty') + (p.captain ? ' is-captain' : '') + (isLibero(p) ? ' is-libero' : '') + '">' + (p.number ? esc(displayNumber(p.number)) : '—') + '</span>' +
+          '<span class="player-row__num' + (p.number ? '' : ' is-empty') + (p.captain ? ' is-captain' : '') + (isLibero(p) ? ' is-libero' : '') + (duplicates.indexOf(cleanNumber(p.number)) !== -1 ? ' is-duplicate' : '') + '">' + (p.number ? esc(displayNumber(p.number)) : '—') + '</span>' +
           avatar +
           '<span class="player-row__main">' +
             '<span class="player-row__name">' + esc(p.name || 'Без имени') + rowBadges(p) + '</span>' +
@@ -659,8 +734,14 @@
     var missing = state.players.some(function (player) {
       return !player.number || !player.position;
     });
-    var changed = el.uiWarning.hidden !== !missing;
-    el.uiWarning.hidden = !missing;
+    var duplicates = duplicateNumbers();
+    var messages = [];
+    if (missing) messages.push('Не у всех игроков заполнены номер и амплуа');
+    if (duplicates.length) messages.push('Повторяются номера: ' + duplicates.map(function (number) { return '№ ' + number; }).join(', '));
+    var hidden = !messages.length;
+    var changed = el.uiWarning.hidden !== hidden || el.uiWarning.querySelector('span').textContent !== messages.join(' · ');
+    el.uiWarning.querySelector('span').textContent = messages.join(' · ');
+    el.uiWarning.hidden = hidden;
     if (changed) fitZoom();
   }
 
@@ -740,21 +821,23 @@
   }
 
   function setZoom(value, manual) {
-    ui.zoom = Math.max(0.25, Math.min(1.4, value));
+    var min = window.matchMedia('(max-width: 980px)').matches ? 0.18 : 0.25;
+    ui.zoom = Math.max(min, Math.min(1.4, value));
     if (manual) ui.autoFit = false;
     applyZoom();
   }
 
   function fitZoom() {
     var rect = el.canvas.getBoundingClientRect();
-    var availW = Math.max(320, rect.width - 76);
+    var narrow = window.matchMedia('(max-width: 980px)').matches;
+    var availW = Math.max(200, rect.width - (narrow ? 24 : 76));
     var availH = Math.max(240, rect.height - 72);
     var pages = totalPages();
     var z = availW / SHEET_W;
     if (pages === 1) {
       z = Math.min(z, availH / SHEET_H);
     }
-    z = Math.max(0.3, Math.min(1.2, z));
+    z = Math.max(narrow ? 0.18 : 0.3, Math.min(1.2, z));
     ui.autoFit = true;
     ui.zoom = z;
     applyZoom();
@@ -820,6 +903,7 @@
      ------------------------------------------------------------ */
 
   function openEditor(id) {
+    if (ui.importBusy) return;
     var existing = id ? state.players.filter(function (p) { return p.id === id; })[0] : null;
     if (!existing && state.players.length >= MAX_PLAYERS) {
       toast('Достигнут лимит: ' + MAX_PLAYERS + ' игроков.', true);
@@ -845,6 +929,7 @@
     el.fCaptain.checked = draft.captain === true;
     syncCustomPosition(false);
     updateModalSubtitle();
+    validateEditorNumber();
     updatePhotoPreview(draft.photo);
 
     el.btnDelete.style.visibility = existing ? 'visible' : 'hidden';
@@ -920,6 +1005,7 @@
       el.fBirth.focus();
       return;
     }
+    if (!validateEditorNumber()) { el.fNumber.focus(); return; }
 
     var player = normalizePlayer({
       id: draft.id,
@@ -933,6 +1019,8 @@
       photo: draft.photo
     });
 
+    var original = ui.editing.original;
+    if (!original || JSON.stringify(original) !== JSON.stringify(player)) rememberUndo();
     if (player.captain) {
       state.players.forEach(function (other) {
         if (other.id !== player.id) other.captain = false;
@@ -960,6 +1048,7 @@
     if (ui.editing.isNew) { closeEditor(); return; }
     var player = ui.editing.draft;
     if (!window.confirm('Удалить игрока «' + (player.name || 'Без имени') + '» с листа?')) return;
+    rememberUndo();
     state.players = state.players.filter(function (p) { return p.id !== player.id; });
     closeEditor();
     renderRoster();
@@ -1060,7 +1149,10 @@
   }
 
   function applyTeamLogo(file) {
+    var project = state;
     logoFileToDataURL(file).then(function (data) {
+      if (ui.importBusy || state !== project || state.team.logo === data) return;
+      rememberUndo();
       state.team.logo = data;
       renderLogoUI();
       renderSheet();
@@ -1075,6 +1167,7 @@
 
   function removeTeamLogo() {
     if (!state.team.logo) return;
+    rememberUndo();
     state.team.logo = '';
     renderLogoUI();
     renderSheet();
@@ -1100,6 +1193,8 @@
     var player = state.players.filter(function (p) { return p.id === id; })[0];
     if (!player) return;
     imageFileToDataURL(file).then(function (data) {
+      if (ui.importBusy || state.players.indexOf(player) === -1 || player.photo === data) return;
+      rememberUndo();
       player.photo = data;
       renderRoster();
       renderSheet();
@@ -1118,13 +1213,35 @@
     el.importStatus.textContent = message || '';
     el.importStatus.classList.toggle('is-error', type === 'error');
     el.importStatus.classList.toggle('is-ok', type === 'ok');
+    el.uiImportProgressText.textContent = message || 'Загрузка состава…';
+    el.uiImportProgressBar.removeAttribute('value');
+  }
+
+  function setPhotoProgress(done, total, failed) {
+    var message = 'Загрузка фотографий: ' + (done - failed) + ' из ' + total;
+    if (failed) message += ' · не загрузилось: ' + failed;
+    setImportStatus(message);
+    el.uiImportProgressBar.max = total;
+    el.uiImportProgressBar.value = done;
   }
 
   function setImportBusy(busy) {
+    var changed = ui.importBusy !== busy;
     ui.importBusy = busy;
     el.btnImportUrl.disabled = busy;
     el.btnImportHtml.disabled = busy;
     el.btnImportPaste.disabled = busy;
+    el.btnProject.disabled = busy;
+    el.btnPdf.disabled = busy;
+    el.btnExportMenu.disabled = busy;
+    el.sheets.inert = busy;
+    document.querySelector('.sidebar__scroll').inert = busy;
+    el.uiImportProgress.hidden = !busy;
+    updateUndoButton();
+    if (changed) {
+      clearSelection();
+      fitZoom();
+    }
   }
 
   function openImportModal(prefill) {
@@ -1155,6 +1272,7 @@
 
   function importedPlayers(list) {
     return (list || []).slice(0, MAX_PLAYERS).map(function (raw) {
+      raw = raw && typeof raw === 'object' ? raw : {};
       var photo = typeof raw.photo === 'string' && /^data:image\//.test(raw.photo) ? raw.photo : '';
       var photoUrl = '';
       if (!photo) {
@@ -1189,15 +1307,19 @@
         var index = next++;
         if (index >= tasks.length) return;
         var player = tasks[index];
+        var controller = new AbortController();
+        var timeout = setTimeout(function () { controller.abort(); }, 20000);
         try {
-          var blob = await window.SiteImport.fetchPhotoBlob(player.photoUrl, player.photoFallback, useProxy);
+          var blob = await window.SiteImport.fetchPhotoBlob(player.photoUrl, player.photoFallback, useProxy, controller.signal);
           var file = new File([blob], 'photo.jpg', { type: blob.type || 'image/jpeg' });
           player.photo = await imageFileToDataURL(file);
         } catch (err) {
           failed += 1;
+        } finally {
+          clearTimeout(timeout);
         }
         done += 1;
-        if (onProgress) onProgress(done, total);
+        if (onProgress) onProgress(done, total, failed);
       }
     }
 
@@ -1241,6 +1363,7 @@
     var players = importedPlayers(parsed.players);
     if (!players.length) throw new Error('players');
     ensureSingleCaptain(players);
+    if (!options.skipUndo) rememberUndo();
     if (parsed.teamName) {
       var importedName = splitTeamNameSeason(parsed.teamName);
       state.team.name = String(importedName.name || parsed.teamName).toLocaleUpperCase('ru-RU').slice(0, 30);
@@ -1292,10 +1415,8 @@
 
     if (withPhotos) {
       var pending = players.filter(function (p) { return p.photoUrl && !p.photo; }).length;
-      if (pending) setImportStatus('Загружаю фотографии 0/' + pending + '…');
-      var result = await attachImportedPhotos(players, true, function (done, total) {
-        setImportStatus('Загружаю фотографии ' + done + '/' + total + '…');
-      });
+      if (pending) setPhotoProgress(0, pending, 0);
+      var result = await attachImportedPhotos(players, true, setPhotoProgress);
       failed = result.failed;
       state.players = cleanImportedPlayers(players);
       renderAll();
@@ -1340,10 +1461,13 @@
   }
 
   async function loadSiteHtml(html, baseUrl) {
+    if (ui.importBusy) return;
     if (!html || !html.trim()) {
       setImportStatus('HTML пуст.', 'error');
       return;
     }
+    setImportBusy(true);
+    setImportStatus('Загружаю состав…');
     try {
       if (!window.SiteImport) throw new Error('SiteImport');
       var parsed = window.SiteImport.parseTeamHtml(html, baseUrl);
@@ -1370,41 +1494,52 @@
 
   async function importTeamData(payload, options) {
     options = options || {};
-    if (!payload || !Array.isArray(payload.players)) {
+    if (ui.importBusy) throw new Error('busy');
+    if (!payload || !Array.isArray(payload.players) || !payload.players.slice(0, MAX_PLAYERS).some(function (player) {
+      return player && String(player.name || '').trim();
+    })) {
       throw new Error('payload');
     }
 
-    var team = payload.team && typeof payload.team === 'object' ? payload.team : {};
-    var name = payload.teamName || team.name;
-    var logoUrl = typeof team.logoUrl === 'string' ? team.logoUrl.trim() : '';
-    if (options.resetTeam) {
-      state.team.coach = '';
-      state.team.representative = '';
-      state.team.accent = '#D9251C';
-      state.team.logo = '';
-    }
-    if (name) state.team.name = String(name).toLocaleUpperCase('ru-RU').slice(0, 30);
-    if (team.season) state.team.season = normalizeSeason(team.season);
-    if (Object.prototype.hasOwnProperty.call(team, 'coach')) {
-      state.team.coach = String(team.coach || '').trim().slice(0, 60);
-    }
-    if (Object.prototype.hasOwnProperty.call(team, 'representative')) {
-      state.team.representative = String(team.representative || '').trim().slice(0, 60);
-    }
-    if (team.accent) state.team.accent = normalizeHex(team.accent);
-    if (team.logo && /^data:image\/(jpeg|jpg|png);base64,/i.test(team.logo)) state.team.logo = team.logo;
+    if (ui.editing) closeEditor();
+    rememberUndo();
+    setImportBusy(true);
+    setImportStatus('Загружаю состав…');
+    try {
+      var team = payload.team && typeof payload.team === 'object' ? payload.team : {};
+      var name = payload.teamName || team.name;
+      var logoUrl = typeof team.logoUrl === 'string' ? team.logoUrl.trim() : '';
+      if (options.resetTeam) {
+        state.team.coach = '';
+        state.team.representative = '';
+        state.team.accent = '#D9251C';
+        state.team.logo = '';
+      }
+      if (name) state.team.name = String(name).toLocaleUpperCase('ru-RU').slice(0, 30);
+      if (team.season) state.team.season = normalizeSeason(team.season);
+      if (Object.prototype.hasOwnProperty.call(team, 'coach')) {
+        state.team.coach = String(team.coach || '').trim().slice(0, 60);
+      }
+      if (Object.prototype.hasOwnProperty.call(team, 'representative')) {
+        state.team.representative = String(team.representative || '').trim().slice(0, 60);
+      }
+      if (team.accent) state.team.accent = normalizeHex(team.accent);
+      if (team.logo && /^data:image\/(jpeg|jpg|png);base64,/i.test(team.logo)) state.team.logo = team.logo;
 
-    var result = await applyImportedTeam({
-      teamName: name || state.team.name,
-      players: payload.players,
-      logoUrl: logoUrl
-    }, {
-      force: true,
-      photos: options.photos !== false,
-      deriveSeason: !team.season,
-      logo: team.logo && /^data:image\/(jpeg|jpg|png);base64,/i.test(team.logo) ? team.logo : ''
-    });
-    return result;
+      return await applyImportedTeam({
+        teamName: name || state.team.name,
+        players: payload.players,
+        logoUrl: logoUrl
+      }, {
+        force: true,
+        skipUndo: true,
+        photos: options.photos !== false,
+        deriveSeason: !team.season,
+        logo: team.logo && /^data:image\/(jpeg|jpg|png);base64,/i.test(team.logo) ? team.logo : ''
+      });
+    } finally {
+      setImportBusy(false);
+    }
   }
 
   function bindImport() {
@@ -1495,11 +1630,13 @@
   function importJsonFile(file) {
     var reader = new FileReader();
     reader.onload = function () {
+      if (ui.importBusy) return;
       try {
         var parsed = JSON.parse(String(reader.result || ''));
         var clean = sanitizeProject(parsed);
         if (!clean) throw new Error('format');
         if (state.players.length && !window.confirm('Заменить текущий состав данными из файла?')) return;
+        rememberUndo();
         state = clean;
         renderAll();
         fitZoom();
@@ -1514,7 +1651,9 @@
   }
 
   function loadDemo() {
+    if (ui.importBusy) return;
     if (!window.confirm('Вернуть демо-состав из примера? Текущие изменения будут заменены.')) return;
+    rememberUndo();
     state = demoState();
     renderAll();
     fitZoom();
@@ -1523,8 +1662,10 @@
   }
 
   function clearRoster() {
+    if (ui.importBusy) return;
     if (!state.players.length) { toast('Состав уже пуст'); return; }
     if (!window.confirm('Удалить всех игроков? Оформление команды останется.')) return;
+    rememberUndo();
     state.players = [];
     renderAll();
     saveNow();
@@ -1536,6 +1677,7 @@
      ------------------------------------------------------------ */
 
   function exportXlsx() {
+    if (ui.importBusy) return;
     if (!state.players.length) {
       toast('Сначала добавьте хотя бы одного игрока.', true);
       return;
@@ -1593,6 +1735,7 @@
   }
 
   function printPdf() {
+    if (ui.importBusy) return;
     if (!state.players.length) {
       toast('Сначала добавьте хотя бы одного игрока.', true);
       return;
@@ -1694,12 +1837,13 @@
     var app = document.querySelector('.app');
     if (!app) return;
     ui.sidebarCollapsed = !!collapsed;
-    app.classList.toggle('is-sidebar-collapsed', ui.sidebarCollapsed);
+    var mobile = window.matchMedia('(max-width: 980px)').matches;
+    app.classList.toggle('is-sidebar-collapsed', ui.sidebarCollapsed && !mobile);
     if (el.btnSidebarToggle) {
-      var label = ui.sidebarCollapsed ? 'Развернуть панель' : 'Свернуть панель';
+      var label = mobile ? 'Закрыть панель' : (ui.sidebarCollapsed ? 'Развернуть панель' : 'Свернуть панель');
       el.btnSidebarToggle.setAttribute('aria-label', label);
       el.btnSidebarToggle.setAttribute('title', label);
-      el.btnSidebarToggle.setAttribute('aria-expanded', ui.sidebarCollapsed ? 'false' : 'true');
+      el.btnSidebarToggle.setAttribute('aria-expanded', mobile ? 'true' : (ui.sidebarCollapsed ? 'false' : 'true'));
     }
     if (persist) {
       try { localStorage.setItem('passport.sidebar', ui.sidebarCollapsed ? 'collapsed' : 'open'); } catch (err) { /* noop */ }
@@ -1707,10 +1851,33 @@
     setTimeout(function () { if (ui.autoFit) fitZoom(); else applyZoom(); }, 160);
   }
 
+  function setMobileSidebar(open) {
+    var app = document.querySelector('.app');
+    var wasOpen = app.classList.contains('is-mobile-sidebar-open');
+    app.classList.toggle('is-mobile-sidebar-open', open);
+    el.btnMobileSidebar.setAttribute('aria-expanded', String(open));
+    el.mobileSidebarScrim.hidden = !open;
+    document.querySelector('.workspace').inert = open;
+    if (open) el.btnSidebarToggle.focus();
+    else if (wasOpen && window.matchMedia('(max-width: 980px)').matches) el.btnMobileSidebar.focus();
+  }
+
   function bindSidebar() {
     if (!el.btnSidebarToggle) return;
     el.btnSidebarToggle.addEventListener('click', function () {
-      applySidebar(!ui.sidebarCollapsed, true);
+      if (window.matchMedia('(max-width: 980px)').matches) setMobileSidebar(false);
+      else applySidebar(!ui.sidebarCollapsed, true);
+    });
+    el.btnMobileSidebar.addEventListener('click', function () { setMobileSidebar(true); });
+    el.mobileSidebarScrim.addEventListener('click', function () { setMobileSidebar(false); });
+    window.matchMedia('(max-width: 980px)').addEventListener('change', function () {
+      setMobileSidebar(false);
+      applySidebar(ui.sidebarCollapsed, false);
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !event.defaultPrevented && !ui.editing && !el.importModal.classList.contains('is-open')) {
+        setMobileSidebar(false);
+      }
     });
     var saved = '';
     try { saved = localStorage.getItem('passport.sidebar') || ''; } catch (err) { /* noop */ }
@@ -1726,14 +1893,18 @@
           input.value = upper;
           try { input.setSelectionRange(pos, pos); } catch (e) { /* noop */ }
         }
-        if (input === el.teamName) state.team.name = upper.slice(0, 30);
-        if (input === el.teamSeason) state.team.season = upper.slice(0, 18);
+        var key = input === el.teamName ? 'name' : 'season';
+        var value = upper.slice(0, key === 'name' ? 30 : 18);
+        if (state.team[key] === value) return;
+        rememberUndo(key);
+        state.team[key] = value;
         updateHeader();
         scheduleSave();
       });
       if (input === el.teamSeason) {
         input.addEventListener('change', function () {
           var normalized = normalizeSeason(input.value);
+          if (state.team.season !== normalized) rememberUndo('season');
           input.value = normalized;
           state.team.season = normalized;
           updateHeader();
@@ -1746,8 +1917,11 @@
     [el.teamCoach, el.teamRepresentative].forEach(function (input) {
       if (!input) return;
       input.addEventListener('input', function () {
-        if (input === el.teamCoach) state.team.coach = input.value.slice(0, 60);
-        if (input === el.teamRepresentative) state.team.representative = input.value.slice(0, 60);
+        var key = input === el.teamCoach ? 'coach' : 'representative';
+        var value = input.value.slice(0, 60);
+        if (state.team[key] === value) return;
+        rememberUndo(key);
+        state.team[key] = value;
         updateHeader();
         scheduleSave();
       });
@@ -1756,7 +1930,10 @@
     el.swatches.addEventListener('click', function (event) {
       var button = event.target.closest('.swatch[data-color]');
       if (!button) return;
-      state.team.accent = normalizeHex(button.getAttribute('data-color'));
+      var accent = normalizeHex(button.getAttribute('data-color'));
+      if (state.team.accent === accent) return;
+      rememberUndo();
+      state.team.accent = accent;
       markSwatch(state.team.accent);
       el.accentCustom.value = state.team.accent;
       renderSheet();
@@ -1764,7 +1941,10 @@
     });
 
     el.accentCustom.addEventListener('input', function () {
-      state.team.accent = normalizeHex(el.accentCustom.value);
+      var accent = normalizeHex(el.accentCustom.value);
+      if (state.team.accent === accent) return;
+      rememberUndo('accent');
+      state.team.accent = accent;
       markSwatch(state.team.accent);
       renderSheet();
       scheduleSave();
@@ -1829,18 +2009,7 @@
       });
     }
 
-    el.btnSort.addEventListener('click', function () {
-      state.players.sort(function (a, b) {
-        var na = Number(a.number) || 999;
-        var nb = Number(b.number) || 999;
-        if (na !== nb) return na - nb;
-        return a.name.localeCompare(b.name, 'ru');
-      });
-      renderRoster();
-      renderSheet();
-      saveNow();
-      toast('Состав отсортирован по номерам');
-    });
+    el.btnSort.addEventListener('click', sortRosterByNumber);
 
     /* Перетаскивание игроков в списке */
     el.rosterList.addEventListener('dragstart', function (event) {
@@ -1886,6 +2055,7 @@
       var after = event.clientY > rect.top + rect.height / 2;
       var from = state.players.findIndex(function (p) { return p.id === ui.dragId; });
       if (from === -1) return;
+      rememberUndo();
       var moved = state.players.splice(from, 1)[0];
       var to = state.players.findIndex(function (p) { return p.id === targetId; });
       if (to === -1) to = state.players.length;
@@ -1896,6 +2066,26 @@
       renderSheet();
       saveNow();
     });
+  }
+
+  function sortRosterByNumber() {
+    if (ui.importBusy) return;
+    var sorted = state.players.slice().sort(function (a, b) {
+      var na = a.number === '' ? Infinity : Number(a.number);
+      var nb = b.number === '' ? Infinity : Number(b.number);
+      if (na !== nb) return na - nb;
+      return a.name.localeCompare(b.name, 'ru');
+    });
+    if (sorted.every(function (player, index) { return player === state.players[index]; })) {
+      toast('Состав уже отсортирован по номерам');
+      return;
+    }
+    rememberUndo();
+    state.players = sorted;
+    renderRoster();
+    renderSheet();
+    saveNow();
+    toast('Состав отсортирован по номерам');
   }
 
   function bindSheet() {
@@ -1976,6 +2166,7 @@
         try { el.fNumber.setSelectionRange(pos, pos); } catch (e) { /* noop */ }
       }
       updateModalSubtitle();
+      validateEditorNumber();
     });
 
     el.fBirth.addEventListener('input', function () {
@@ -2073,6 +2264,8 @@
 
   function commandItems() {
     return [
+      { id: 'undo', label: 'Отменить действие', group: 'Редактирование', run: undo },
+      { id: 'sort-number', label: 'Сортировать по номеру', group: 'Состав', run: sortRosterByNumber },
       { id: 'xlsx', label: 'Скачать Excel', group: 'Экспорт', run: exportXlsx },
       { id: 'pdf', label: 'Распечатать', group: 'Экспорт', run: printPdf },
       { id: 'theme-dark', label: 'Тёмная тема', group: 'Тема', run: function () { applyTheme('dark', true); } },
@@ -2081,7 +2274,10 @@
       { id: 'next-page', label: 'Следующая страница', group: 'Страницы', run: function () { setPage(ui.currentPage + 1, true); } },
       { id: 'prev-page', label: 'Предыдущая страница', group: 'Страницы', run: function () { setPage(ui.currentPage - 1, true); } },
       { id: 'fit', label: 'По ширине', group: 'Масштаб', run: fitZoom },
-      { id: 'sidebar', label: ui.sidebarCollapsed ? 'Развернуть панель' : 'Свернуть панель', group: 'Вид', run: function () { applySidebar(!ui.sidebarCollapsed, true); } }
+      { id: 'sidebar', label: window.matchMedia('(max-width: 980px)').matches ? 'Открыть команду и состав' : (ui.sidebarCollapsed ? 'Развернуть панель' : 'Свернуть панель'), group: 'Вид', run: function () {
+        if (window.matchMedia('(max-width: 980px)').matches) setMobileSidebar(true);
+        else applySidebar(!ui.sidebarCollapsed, true);
+      } }
     ];
   }
 
@@ -2184,6 +2380,13 @@
   }
 
   function bindToolbar() {
+    el.btnUndo.addEventListener('click', undo);
+    document.addEventListener('keydown', function (event) {
+      if (!(event.ctrlKey || event.metaKey) || event.shiftKey || event.altKey || event.key.toLowerCase() !== 'z') return;
+      if (event.target.closest('input, textarea, select, [contenteditable]') || ui.editing || ui.importBusy || !undoStack.length) return;
+      event.preventDefault();
+      undo();
+    });
     if (el.btnPdf) el.btnPdf.addEventListener('click', printPdf);
 
     if (el.btnExportMenu && el.exportMenu) {

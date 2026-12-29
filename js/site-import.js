@@ -180,17 +180,18 @@
     return parsed;
   }
 
-  async function fetchPhotoBlob(url, fallbackUrl, useProxy) {
+  async function fetchPhotoBlob(url, fallbackUrl, useProxy, signal) {
     var candidates = [url];
     if (fallbackUrl && fallbackUrl !== url) candidates.push(fallbackUrl);
     var lastError = null;
 
     for (var i = 0; i < candidates.length; i++) {
       try {
-        var response = await fetch(candidates[i], { mode: 'cors', credentials: 'omit', cache: 'force-cache' });
+        var response = await fetch(candidates[i], { mode: 'cors', credentials: 'omit', cache: 'force-cache', signal: signal });
         if (response.ok) return await response.blob();
         lastError = new Error('HTTP ' + response.status);
       } catch (err) {
+        if (signal && signal.aborted) throw err;
         lastError = err;
       }
     }
@@ -200,11 +201,12 @@
       for (var j = 0; j < candidates.length; j++) {
         try {
           var proxyResponse = await fetch(localProxyBase() + encodeURIComponent(candidates[j]), {
-            mode: 'cors', credentials: 'omit', cache: 'force-cache'
+            mode: 'cors', credentials: 'omit', cache: 'force-cache', signal: signal
           });
           if (proxyResponse.ok) return await proxyResponse.blob();
           lastError = new Error('HTTP ' + proxyResponse.status);
         } catch (err) {
+          if (signal && signal.aborted) throw err;
           lastError = err;
         }
       }
@@ -214,7 +216,7 @@
       try {
         var proxied = PHOTO_PROXY + encodeURIComponent(candidates[0]) +
           '&w=600&h=800&fit=cover&output=jpg&q=85&il';
-        var pr = await fetch(proxied, { mode: 'cors', credentials: 'omit', cache: 'force-cache' });
+        var pr = await fetch(proxied, { mode: 'cors', credentials: 'omit', cache: 'force-cache', signal: signal });
         if (pr.ok) return await pr.blob();
         lastError = new Error('HTTP ' + pr.status);
       } catch (err) {

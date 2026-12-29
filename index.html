@@ -18,7 +18,7 @@
 <body>
 
 <div class="app">
-  <aside class="sidebar">
+  <aside class="sidebar" id="sidebar">
     <div class="brand">
       <div class="brand__mark" aria-hidden="true">
         <img src="assets/brand/fed-mark.png" alt="">
@@ -97,8 +97,9 @@
         <div class="panel__head panel__head--roster">
           <h2>Состав <span class="count" id="rosterCount">0</span></h2>
           <div class="head-actions">
-            <button class="icon-btn" id="btnSort" type="button" title="Сортировать по номеру" aria-label="Сортировать по номеру">
+            <button class="btn btn--ghost btn--small roster__sort" id="btnSort" type="button" title="Сортировать по номеру" aria-label="Сортировать по номеру">
               <svg viewBox="0 0 24 24" fill="none"><path d="M7 4v16m0 0-3-3m3 3 3-3M17 20V4m0 0-3 3m3-3 3 3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>По номеру</span>
             </button>
           </div>
         </div>
@@ -112,15 +113,22 @@
     </div>
 
   </aside>
+  <button class="mobile-sidebar-scrim" id="mobileSidebarScrim" type="button" aria-label="Закрыть панель" hidden></button>
 
   <main class="workspace">
     <header class="toolbar">
       <div class="toolbar__title">
+        <button class="icon-btn toolbar__mobile-sidebar" id="btnMobileSidebar" type="button" aria-label="Открыть команду и состав" aria-expanded="false" aria-controls="sidebar">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </button>
         <h1 id="toolbarTeamName">ДЕМО-КОМАНДА</h1>
         <span class="pill">A4 · альбомная</span>
         <span class="pill pill--count" id="toolbarCount">0 игроков</span>
       </div>
       <div class="toolbar__actions">
+        <button class="icon-btn toolbar__undo" id="btnUndo" type="button" title="Отменить действие (Ctrl+Z)" aria-label="Отменить действие" disabled>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5 4 10l5 5M4 10h10a5 5 0 0 1 0 10h-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
         <div class="menu-wrap">
           <button class="btn btn--ghost" id="btnProject" type="button" aria-haspopup="menu" aria-expanded="false">
             Проект
@@ -186,9 +194,15 @@
       </div>
     </header>
 
+    <div class="ui-notices">
     <div class="ui-warning" id="uiWarning" role="status" hidden>
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4 3.5 19h17L12 4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9v5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="16.7" r="1" fill="currentColor"/></svg>
       <span>Не у всех игроков заполнены номер и амплуа</span>
+    </div>
+    <div class="import-progress" id="uiImportProgress" hidden>
+      <span id="uiImportProgressText" role="status" aria-live="polite"></span>
+      <progress id="uiImportProgressBar" aria-label="Загрузка фотографий"></progress>
+    </div>
     </div>
 
     <div class="canvas" id="canvas">
@@ -281,6 +295,7 @@
           <label class="field field--light">
             <span class="field__label">Номер</span>
             <input id="fNumber" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="4">
+            <span class="field__error" id="numberError" role="status" hidden></span>
           </label>
           <label class="field field--light">
             <span class="field__label">Дата рождения</span>
