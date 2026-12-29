@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Люди сезона 2026/27 — ПГФВ</title>
-  <link rel="stylesheet" href="styles.css?v=2026-12-01d">
+  <link rel="stylesheet" href="styles.css?v=2026-12-29a">
 </head>
 <body>
   <header class="top">
@@ -31,11 +31,13 @@
         <p class="lead">Уникальные люди сезона: команды и роли склеены в одну строку. Выгрузите всё в Excel или CSV либо отфильтруйте нужный срез.</p>
       </div>
       <div class="hero-actions">
+        <button class="btn btn-secondary" id="refresh" type="button">Обновить</button>
         <button class="btn btn-primary" id="exportExcel" type="button">Скачать Excel</button>
         <button class="btn btn-secondary" id="exportCsv" type="button">CSV</button>
       </div>
     </div>
 
+    <p class="wrap refresh-status" id="refreshStatus" role="status"></p>
     <div class="wrap stats" id="stats" aria-label="Сводка">
       <div class="stat"><span class="stat-value" id="statTeams">—</span><span class="stat-label">Команд</span></div>
       <div class="stat"><span class="stat-value" id="statPlayers">—</span><span class="stat-label">Людей</span></div>
@@ -133,7 +135,8 @@
   </footer>
 
   <script src="vendor/exceljs.min.js"></script>
-  <script src="players.js?v=2026-12-01d"></script>
-  <script src="app.js?v=2026-12-01d"></script>
+  <script src="players.js?v=2026-12-29a"></script>
+  <script src="app.js?v=2026-12-29a"></script>
 </body>
 </html>
+
