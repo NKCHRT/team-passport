@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const DATA = window.PLAYERS_DATA;
+  let DATA = window.PLAYERS_DATA;
   if (!DATA) {
     document.body.innerHTML = "<p style='padding:24px'>Не удалось загрузить данные. Откройте файл players-export/index.html.</p>";
     return;
@@ -45,6 +45,78 @@
   };
 
   const number = new Intl.NumberFormat("ru-RU");
+  const refreshButton = document.getElementById("refresh");
+  const refreshStatus = document.getElementById("refreshStatus");
+
+  function playerPhoto(player) {
+    const avatar = document.createElement("span");
+    avatar.className = "player-avatar";
+    avatar.textContent = player.name.split(/\s+/).slice(0, 2).map(part => part[0]).join("");
+    const urls = [...(player.photos || [])];
+    if (urls.length) {
+      const img = document.createElement("img");
+      img.alt = "";
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.referrerPolicy = "no-referrer";
+      let i = 0;
+      img.addEventListener("error", () => {
+        if (++i < urls.length) img.src = urls[i];
+        else img.remove();
+      });
+      img.src = urls[0];
+      avatar.appendChild(img);
+    }
+    return avatar;
+  }
+
+  function currentAge(birth) {
+    if (!birth) return null;
+    const [day, month, year] = birth.split(".").map(Number);
+    const now = new Date();
+    return now.getFullYear() - year - (now.getMonth() + 1 < month || (now.getMonth() + 1 === month && now.getDate() < day) ? 1 : 0);
+  }
+
+  function updateRegistry() {
+    DATA.players.forEach(p => { p.age = currentAge(p.birth); });
+    el.updated.textContent = DATA.updated;
+    el.footerUpdated.textContent = DATA.updated;
+    el.statTeams.textContent = number.format(DATA.stats.teams);
+    el.statPlayers.textContent = number.format(DATA.stats.players);
+    el.statGender.textContent = `${number.format(DATA.stats.men)} / ${number.format(DATA.stats.women)}`;
+    el.statGroups.textContent = String(DATA.stats.groups);
+    rebuildGroups();
+    rebuildTeams();
+    render();
+  }
+
+  async function refreshRegistry() {
+    if (location.protocol === "file:") {
+      refreshStatus.textContent = "Для обновления откройте страницу на GitHub Pages.";
+      return;
+    }
+    refreshButton.disabled = true;
+    refreshStatus.textContent = "Проверяем актуальность реестра…";
+    try {
+      const url = location.hostname === "nkchrt.github.io"
+        ? "https://raw.githubusercontent.com/NKCHRT/team-passport/main/players/players.json"
+        : "players.json";
+      const response = await fetch(url + "?t=" + Date.now(), { cache: "no-store" });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const next = await response.json();
+      if (!Array.isArray(next.players) || !next.players.length || !Array.isArray(next.teams) || !next.stats || !next.updated) throw new Error("Invalid registry");
+      DATA = next;
+      updateRegistry();
+      const today = new Intl.DateTimeFormat("ru-RU", { timeZone: "Asia/Yekaterinburg" }).format(new Date());
+      refreshStatus.textContent = DATA.updated === today
+        ? "Реестр актуален на сегодня"
+        : "Последний сбор: " + DATA.updated + ". Автоматический сбор выполняется каждый час.";
+    } catch (error) {
+      refreshStatus.textContent = "Не удалось проверить обновление. Показаны сохранённые данные на " + DATA.updated + ".";
+    } finally {
+      refreshButton.disabled = false;
+    }
+  }
 
   function uniqueGroups(gender) {
     const seen = new Map();
@@ -218,12 +290,15 @@
         const td = document.createElement("td");
         td.className = className;
         if (cellIndex === 1) {
-          highlight(td, value, state.query.trim());
+          const details = document.createElement("span");
+          details.className = "player-details";
+          td.append(playerPhoto(player), details);
+          highlight(details, value, state.query.trim());
           if (player.roleSummary && player.roleSummary !== "Игрок") {
             const role = document.createElement("span");
             role.className = "role" + (player.roles.includes("Капитан") ? " role--captain" : "");
             role.textContent = " " + player.roleSummary;
-            td.appendChild(role);
+            details.appendChild(role);
           }
         } else {
           td.textContent = value;
@@ -629,4 +704,9 @@
   }
 
   init();
+  updateRegistry();
+  refreshButton.addEventListener("click", refreshRegistry);
+  if (location.protocol !== "file:") refreshRegistry();
 })();
+
+

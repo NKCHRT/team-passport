@@ -262,3 +262,8 @@ mark { background: #F6DCA8; color: inherit; padding: 0 1px; }
   .pager { align-items: flex-start; flex-direction: column; gap: 8px; }
   .footer-inner { flex-direction: column; gap: 4px; }
 }
+.refresh-status { margin-top: 0; margin-bottom: 12px; font-size: 13px; color: var(--muted); min-height: 18px; }
+.player-avatar { position: relative; display: inline-flex; width: 40px; height: 48px; vertical-align: middle; align-items: center; justify-content: center; background: #e9e3d8; color: var(--muted); border-radius: 4px; font-size: 12px; overflow: hidden; margin-right: 10px; }
+.player-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.player-details { display: inline-block; vertical-align: middle; max-width: calc(100% - 55px); }
+.player-details .role { display: block; }
