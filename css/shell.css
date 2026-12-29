@@ -1262,7 +1262,8 @@ html[data-theme="dark"] .btn--small.btn--accent:hover {
   .statusbar__right .statusbar__sep { display: none; }
   .statusbar__btn { min-width: 36px; height: 32px; }
 
-  .modal__panel { width: calc(100vw - 20px); max-height: calc(100dvh - 20px); }
+  .modal { padding: 10px; }
+  .modal__panel { width: 100%; min-width: 0; max-height: calc(100dvh - 20px); }
   .modal__head,
   .modal__foot { padding: 12px 14px; gap: 8px; }
   .modal__body { grid-template-columns: minmax(0, 1fr); padding: 8px 14px 14px; gap: 14px; }
@@ -1279,7 +1280,7 @@ html[data-theme="dark"] .btn--small.btn--accent:hover {
   .sidebar .roster__search input { font-size: 16px; }
 }
 
-@media screen and (max-width: 380px) {
+@media screen and (max-width: 480px) {
   .toolbar .split__main span { display: none; }
 }
 
