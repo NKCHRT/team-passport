@@ -1,0 +1,8 @@
+.federation-nav { background:#fff; border-bottom:1px solid #d9e0e8; color:#162a42; font:600 13px/1.2 "Segoe UI",Arial,sans-serif; }
+.federation-nav__inner { width:min(100% - 48px,1440px); margin:0 auto; display:flex; gap:4px; overflow-x:auto; scrollbar-width:thin; }
+.federation-nav__inner a { color:#445972; text-decoration:none; padding:15px 13px 13px; border-bottom:3px solid transparent; white-space:nowrap; display:block; transition:color .12s; }
+.federation-nav__inner a:hover { color:#092d59; background:#f2f6fa; }
+.federation-nav__inner a[aria-current="page"] { color:#102d50; border-color:#ce183b; font-weight:700; }
+.federation-nav__inner a:focus-visible { outline:2px solid #085bb3; outline-offset:-3px; }
+@media(max-width:650px){.federation-nav__inner{width:calc(100% - 24px)}.federation-nav__inner a{padding:13px 9px 11px;font-size:12px}}
+@media print{.federation-nav{display:none!important}}

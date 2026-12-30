@@ -857,3 +857,60 @@ a.passport-player__photo:hover { outline: 3px solid var(--red); outline-offset: 
   .passport-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sheet-foot { gap: 14px; }
 }
+/* Screen catalogue and club profiles */
+@media screen {
+  body { background:#f1f5f8; color:#172d43; }
+  #groupView { grid-template-columns: 235px minmax(0,1fr); gap:24px; }
+  #groupView .rail { background:#fff; border:1px solid #dce4ed; border-radius:12px; padding:16px; align-self:start; margin-top:24px; }
+  #groupView .nav__link { border-radius:7px; }
+  #groupView .nav__link.is-active { background:#102d50;color:#fff; }
+  #groupView .page__head { border-bottom:1px solid #dce4ed; }
+  #groupView .page__head h1 { color:#102d50;font-size:clamp(36px,5vw,62px);text-transform:none;letter-spacing:-1px; }
+  #groupView .group-code { display:none; }
+  .roster-search input { border:1px solid #d0dce8;border-radius:8px;height:46px; }
+  .team-grid { grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:13px; }
+  .team-card { display:grid; grid-template-columns:70px 1fr; min-height:126px; padding:16px; gap:14px; border:1px solid #dce4ed; border-radius:12px; color:#172d43;background:#fff; box-shadow:0 2px 5px #102d5007; transition:transform .15s,border-color .15s; }
+  .team-card:hover { transform:translateY(-2px);border-color:#205889; }
+  .team-card__logo { width:70px;height:70px;background:#f2f6fa;border:none;border-radius:10px; }
+  .team-card__logo img { width:58px;height:58px; }
+  .team-card__name { text-transform:none;font-family:"Segoe UI",Arial,sans-serif;font-weight:750;font-size:17px;letter-spacing:-.25px;line-height:1.2; }
+  .team-card__meta { color:#64748b;font-size:12px;line-height:1.35; }
+  .team-card__arrow { background:#205889;margin-top:12px; }
+  .team-card__arrow::after { border-color:#205889; }
+  .team-workspace { background:#f1f5f8;color:#172d43; padding:0 0 40px; }
+  .team-workspace .workspace-bar { background:transparent;border-bottom:1px solid #dce4ed;color:#172d43; }
+  .team-workspace .back,.workspace-bar__group { color:#102d50; }
+  .workspace-action { background:#102d50;color:white;border-radius:7px;border:none; }
+  .workspace { display:block; padding-top:22px; }
+  .workspace-rail { display:none; }
+  .workspace-canvas { background:transparent;border:none;padding:0;margin:0;overflow:visible; }
+  .passport-sheet { max-width:none;min-height:0;width:100%;background:white;border:1px solid #dce4ed;border-radius:15px;overflow:hidden;box-shadow:none;padding:0; }
+  .sheet-head { background:#102d50;color:white;display:grid;grid-template-columns:1fr auto;min-height:155px; }
+  .sheet-head__main { background:transparent;padding:24px;gap:22px; }
+  .sheet-head__logo { background:white;width:92px;height:92px;border-radius:12px; }
+  .sheet-head__logo img { width:76px;height:76px; }
+  .sheet-head__title p { color:#cbd8e6;font-size:13px;text-transform:none; }
+  .sheet-head__title h1 { color:white;font-size:clamp(30px,4vw,54px);white-space:normal;text-transform:none;line-height:1.1; }
+  .sheet-head__title span { font-size:14px;color:#cbd8e6; }
+  .sheet-head__season { background:#0a223e;padding:20px 28px;color:white;min-width:145px; }
+  .sheet-head__season strong { font-size:30px; }
+  .sheet-federation { display:none; }
+  #teamScreenRoster { padding:24px; }
+  .passport-section { margin:0 0 28px; }
+  .passport-section__head { border-bottom:1px solid #dce4ed;padding-bottom:12px;margin-bottom:14px; }
+  .passport-section__head h2 { font-family:"Segoe UI",Arial,sans-serif;font-size:24px;line-height:1.25;text-transform:none; }
+  .passport-section__head span { color:#64748b;font-size:13px; }
+  .passport-grid { grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:14px; }
+  .passport-player { display:flex;flex-direction:column;gap:0;overflow:hidden;background:#fff;border:1px solid #dce4ed;border-radius:10px;padding:0; }
+  .passport-player__photo { display:grid;place-items:center;width:100%;height:auto;aspect-ratio:4/4.5;background:#e8eef5;overflow:hidden;color:#64748b; }
+  .passport-player__photo img { width:100%;height:100%;object-fit:cover;object-position:center 25%; }
+  .passport-player__body { padding:10px 11px 13px; }
+  .passport-player__role { color:#205889;font-family:"Segoe UI",Arial,sans-serif;font-weight:600;font-size:11px;text-transform:none; }
+  .passport-player__body h3 { color:#172d43;font-family:"Segoe UI",Arial,sans-serif;font-size:15px;font-weight:700;line-height:1.25;margin-top:3px;text-transform:none; }
+  .passport-player__birth { font-size:12px;color:#64748b;margin-top:5px; }
+  .sheet-foot,.sheet-note { display:none; }
+  @media(max-width:800px){ #groupView {grid-template-columns:1fr;gap:8px;}#groupView .rail{display:none}.team-grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}.team-card{padding:10px;grid-template-columns:48px 1fr;gap:9px;min-height:100px}.team-card__logo{width:48px;height:48px}.team-card__logo img{width:42px;height:42px}.team-card__name{font-size:14px}.sheet-head__main{padding:15px;gap:12px}.sheet-head__logo{width:62px;height:62px}.sheet-head__logo img{width:54px;height:54px}.sheet-head__season{padding:12px;min-width:86px}.sheet-head__season strong{font-size:18px}#teamScreenRoster{padding:13px}.passport-grid{grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px}}
+}
+@media print { .federation-nav { display:none!important; } }
+.workspace-source { font-size:13px;font-weight:650;color:#205889; }
+@media print { .workspace-source { display:none; } }
