@@ -1,6 +1,6 @@
 const SOURCE_BASE = "https://docs.google.com/spreadsheets/d/1orN8FV5yeM9RJjFHagte6QUqMecLXUZaWQJYR0Nutzk/gviz/tq?tqx=out:json";
 
-const WEEKS = [
+let WEEKS = [
   { name: "23-29.11", code: "23–29", label: "23–29 ноября 2026", start: "2026-11-23", end: "2026-11-29" },
   { name: "30.11-06.12", code: "30–06", label: "30 ноября — 6 декабря 2026", start: "2026-11-30", end: "2026-12-06" },
   { name: "07-13.12", code: "07–13", label: "7–13 декабря 2026", start: "2026-12-07", end: "2026-12-13" },
@@ -67,6 +67,8 @@ function parseGvizDate(value) {
   const source = String(value.v ?? value);
   const match = source.match(/^Date\((\d+),(\d+),(\d+)/);
   if (match) return new Date(Number(match[1]), Number(match[2]), Number(match[3]));
+  const full = String(value.f || value.v || "").match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+  if (full) return new Date(Number(full[3]),Number(full[2])-1,Number(full[1]));
   const short = String(value.f || "").match(/^(\d{1,2})\.(\d{1,2})$/);
   if (short) return new Date(2026, Number(short[2]) - 1, Number(short[1]));
   return null;
@@ -490,9 +492,30 @@ el.group.addEventListener("change", () => {
   render();
 });
 
-state.weekName = weekFromHash() || currentWeekName();
-history.replaceState(null, "", `#week=${encodeURIComponent(state.weekName)}`);
-loadWeek(state.weekName);
-setInterval(() => {
-  if (!document.hidden) loadWeek(state.weekName, true);
-}, 5 * 60 * 1000);
+async function fetchPublishedWeeks() {
+  const local = "../../federation/data/sheets/1747d661591fb859.json";
+  const raw = "https://raw.githubusercontent.com/NKCHRT/team-passport/main/federation/data/sheets/1747d661591fb859.json";
+  for (const path of location.hostname === "nkchrt.github.io" ? [raw, local] : [local]) {
+    try {
+      const response = await fetch(path + "?t=" + Date.now(), {cache:"no-store"});
+      if (!response.ok) continue;
+      const data = await response.json();
+      const weeks = data.sheets.map(sheet => {
+        const dates = sheet.rows.map(row => parseGvizDate({f:row[1]})).filter(Boolean).sort((a,b)=>a-b);
+        if (!dates.length) return null;
+        const start = dates[0], end = dates[dates.length-1];
+        return {name:sheet.name,code:sheet.name.split(".").join("").replace("-","–"),label:longDate(start)+" — "+longDate(end)+" "+end.getFullYear(),start:dateKey(start),end:dateKey(end)};
+      }).filter(Boolean);
+      WEEKS = [...new Map([...WEEKS,...weeks].map(week=>[week.name,week])).values()].sort((a,b)=>a.start.localeCompare(b.start));
+      return;
+    } catch (error) { console.warn(error); }
+  }
+}
+async function start() {
+  await fetchPublishedWeeks();
+  state.weekName = weekFromHash() || currentWeekName();
+  history.replaceState(null, "", `#week=${encodeURIComponent(state.weekName)}`);
+  loadWeek(state.weekName);
+  setInterval(() => { if (!document.hidden) loadWeek(state.weekName, true); }, 5 * 60 * 1000);
+}
+start();

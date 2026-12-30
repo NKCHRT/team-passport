@@ -1,4 +1,5 @@
-﻿const GROUPS = [
+const GROUPS = [
+  { id: "all", gender: "", group: 0, league: "Все команды", label: "Все", title: "Команды сезона", code: "" },
   { id: "men-1", gender: "men", group: 1, league: "Мужчины", label: "Группа 1", title: "Чемпионат города Перми", code: "01" },
   { id: "men-2", gender: "men", group: 2, league: "Мужчины", label: "Группа 2", title: "Первенство города Перми", code: "02" },
   { id: "men-3", gender: "men", group: 3, league: "Мужчины", label: "Группа 3", title: "Первенство города Перми", code: "03" },
@@ -50,7 +51,7 @@ const el = {
   teamScreenRoster: document.getElementById("teamScreenRoster"),
 };
 
-let lastGroupId = "men-1";
+let lastGroupId = "all";
 
 function plural(number, one, few, many) {
   const mod10 = number % 10;
@@ -62,11 +63,11 @@ function plural(number, one, few, many) {
 
 function groupFromHash() {
   const id = decodeURIComponent(location.hash.replace(/^#/, ""));
-  return GROUP_INDEX.has(id) ? id : "men-1";
+  return GROUP_INDEX.has(id) ? id : "all";
 }
 
 function logoPath(team) {
-  return `../${team.logo}`;
+  return team.logo ? `../${team.logo}` : "../assets/fed-mark.png";
 }
 
 function peopleOf(team) {
@@ -88,7 +89,7 @@ function peopleOf(team) {
 
 function teamsFor(group) {
   return state.teams
-    .filter((team) => team.gender === group.gender && team.group === group.group)
+    .filter((team) => group.id === "all" || team.gender === group.gender && team.group === group.group)
     .sort((a, b) => a.name.localeCompare(b.name, "ru"));
 }
 
@@ -96,6 +97,7 @@ function buildNav() {
   el.nav.replaceChildren();
   el.groupSelect.replaceChildren();
   const sections = [
+    { label: "Каталог", groups: [GROUPS[0]] },
     { label: "Мужчины", groups: GROUPS.filter((group) => group.gender === "men") },
     { label: "Женщины", groups: GROUPS.filter((group) => group.gender === "women" && group.group <= 3) },
     { label: "Девушки 16 лет и младше", groups: GROUPS.filter((group) => group.gender === "women" && group.group === 4) },
@@ -187,7 +189,7 @@ function cardFor(team, group) {
   name.textContent = team.name;
   const meta = document.createElement("span");
   meta.className = "team-card__meta";
-  meta.textContent = `${people.length} ${plural(people.length, "человек", "человека", "человек")} в заявке`;
+  meta.textContent = `${groupForTeam(team).league} · ${groupForTeam(team).label} · ${people.length} чел.`;
   body.appendChild(name);
   body.appendChild(meta);
 
@@ -236,9 +238,9 @@ function passportCard(person) {
   }
   if (person.photo) {
     const image = document.createElement("img");
-    image.src = `../${person.photo}`;
+    image.src = /^https?:/.test(person.photo) ? person.photo : `../${person.photo}`;
     image.alt = "";
-    image.loading = "eager";
+    image.loading = "lazy";
     image.width = 220;
     image.height = 280;
     image.addEventListener("error", () => {
@@ -305,6 +307,9 @@ function openTeam(team, updateHash = true) {
 
   el.teamScreenGroup.textContent = `${group.league} · ${group.label}`;
   el.teamScreenSource.href = team.source;
+  el.teamScreenSource.textContent = "Источник ↗";
+  el.teamScreenSource.className = "workspace-source";
+  document.querySelector(".workspace-bar").insertBefore(el.teamScreenSource, el.printButton);
   el.teamRailLogo.src = logoPath(team);
   el.teamRailLogo.alt = `Логотип ${team.name}`;
   el.teamRailName.textContent = team.name;
@@ -332,7 +337,7 @@ function openTeam(team, updateHash = true) {
 }
 
 function showGroup(groupId, updateHash = true) {
-  const group = GROUP_INDEX.get(groupId) || GROUP_INDEX.get("men-1");
+  const group = GROUP_INDEX.get(groupId) || GROUP_INDEX.get("all");
   state.groupId = group.id;
   lastGroupId = group.id;
   el.teamScreen.hidden = true;
@@ -361,9 +366,9 @@ function render() {
   const teams = teamsFor(group);
   const people = teams.reduce((sum, team) => sum + (team.players?.length || 0), 0);
 
-  el.groupCode.hidden = false;
+  el.groupCode.hidden = group.id === "all";
   el.groupCode.textContent = group.code;
-  el.eyebrow.textContent = `${group.league} · ${group.label}`;
+  el.eyebrow.textContent = group.id === "all" ? "Сезон 2026/27" : `${group.league} · ${group.label}`;
   el.title.textContent = group.title;
   el.lead.textContent = "Заявки команд сезона 2026/27";
   el.summary.textContent = `${teams.length} ${plural(teams.length, "команда", "команды", "команд")} · ${people} ${plural(people, "человек", "человека", "человек")}`;
@@ -396,8 +401,31 @@ async function loadTeams() {
     const response = await fetch("../data/teams.json?v=2026-12-08k", { cache: "no-store" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     state.teams = await response.json();
+    const legacy = new Map(state.teams.map(team => [team.id, team]));
+    try {
+      const url = location.hostname === "nkchrt.github.io"
+        ? "https://raw.githubusercontent.com/NKCHRT/team-passport/main/players/players.json"
+        : "../../players/players.json";
+      const registry = await fetch(url + "?t=" + Date.now(), { cache: "no-store" });
+      if (registry.ok) {
+        const data = await registry.json();
+        const byTeam = new Map();
+        for (const person of data.players) {
+          for (const membership of person.teams) {
+            const list = byTeam.get(membership.id) || [];
+            const old = legacy.get(membership.id)?.players?.find(item =>
+              item.name.split(/\s+[—–-]\s+/)[0].trim().toLowerCase() === person.name.toLowerCase() && item.birth === person.birth);
+            const roles = membership.roles.filter(role => role !== "Игрок");
+            list.push({ name: person.name + (roles.length ? " — " + roles.join(" · ") : ""), birth: person.birth, photo: person.photos?.[0] || old?.photo || "", profile: old?.profile || "" });
+            byTeam.set(membership.id, list);
+          }
+        }
+        state.teams = data.teams.map(team => ({...team, logo: legacy.get(team.id)?.logo, players: byTeam.get(team.id) || []}));
+        el.status.textContent = "Составы на " + data.updated;
+      }
+    } catch (error) { console.warn("Используем сохранённые составы", error); }
     state.ready = true;
-    el.status.textContent = "";
+    if (!el.status.textContent) el.status.textContent = "";
     buildNav();
     routeFromHash();
   } catch (error) {
@@ -418,3 +446,5 @@ window.addEventListener("popstate", routeFromHash);
 window.addEventListener("hashchange", routeFromHash);
 
 loadTeams();
+
+

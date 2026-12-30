@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102d50">
+  <title>Волейбол Перми — ПГФВ</title>
+  <link rel="icon" href="../standings/assets/fed-mark.png">
+  <link rel="stylesheet" href="nav.css?v=20261229">
+  <link rel="stylesheet" href="styles.css?v=20261229">
+</head>
+<body>
+  <header class="portal-head" id="portalHeader">
+    <div class="frame head-inner">
+      <a class="identity" href="#home"><img src="../standings/assets/fed-mark.png" alt="" width="45" height="45"><span><strong>Волейбол Перми</strong><small>Пермская городская федерация волейбола</small></span></a>
+      <a class="official" href="https://perm-volley.ru/" target="_blank" rel="noopener">Официальный источник ↗</a>
+    </div>
+  </header>
+  <script src="nav.js?v=20261229" data-active="home"></script>
+  <main class="frame">
+    <section id="home" class="view">
+      <div class="season-hero">
+        <div class="hero-content">
+          <span class="season-tag">Сезон 2026/27</span>
+          <h1>Волейбол<br>Перми</h1>
+          <p>Соревнования, расписание, составы, результаты и документы федерации в одном месте.</p>
+          <div class="hero-links"><a class="primary" href="../standings/schedule/">Расписание игр <span>↗</span></a><a class="outline-light" href="../standings/">Турнирные таблицы</a></div>
+        </div>
+        <div class="court" aria-hidden="true"><div class="court-net"></div><div class="court-mark"></div><img src="../standings/assets/fed-mark.png" alt=""></div>
+        <div class="season-numbers" aria-label="Сводка сезона">
+          <div><strong id="homeTeams">—</strong><span>команд</span></div>
+          <div><strong id="homePeople">—</strong><span>участников</span></div>
+          <div><strong id="homeBooks">—</strong><span>источников данных</span></div>
+        </div>
+      </div>
+      <section class="home-section">
+        <div class="section-head"><div><h2>Игровой центр</h2><p>Главные разделы сезона</p></div></div>
+        <div class="feature-grid">
+          <a class="feature feature-schedule" href="../standings/schedule/"><span class="feature-icon"><svg viewBox="0 0 48 48" fill="none"><rect x="7" y="12" width="34" height="30" rx="3" stroke="currentColor" stroke-width="2.5"/><path d="M15 7v10M33 7v10M7 23h34M15 30h5m8 0h5m-18 6h5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span><h3>Расписание игр</h3><p>Матчи по дням, площадкам и группам.</p><span class="feature-bottom">Календарь <b>↗</b></span></a>
+          <a class="feature feature-standings" href="../standings/"><span class="feature-icon"><svg viewBox="0 0 48 48" fill="none"><path d="M6 40h36M10 40V25h8v15m3 0V10h8v30m3 0V19h8v21" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg></span><h3>Турнирные таблицы</h3><p>Положение команд и результаты по группам.</p><span class="feature-bottom">Все соревнования <b>↗</b></span></a>
+          <a class="feature feature-teams" href="../standings/teams/"><span class="feature-icon"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="16" r="6" stroke="currentColor" stroke-width="2.5"/><path d="M13 39v-3a11 11 0 0 1 22 0v3M9 27a6 6 0 1 0 0-12M39 27a6 6 0 1 1 0-12M5 38v-4a8 8 0 0 1 5-7M43 38v-4a8 8 0 0 0-5-7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span><h3>Команды и составы</h3><p>Заявки, фотографии и профили игроков.</p><span class="feature-bottom">Каталог команд <b>↗</b></span></a>
+          <a class="feature feature-players" href="../players/"><span class="feature-icon"><svg viewBox="0 0 48 48" fill="none"><rect x="6" y="10" width="36" height="29" rx="3" stroke="currentColor" stroke-width="2.5"/><circle cx="17" cy="20" r="5" stroke="currentColor" stroke-width="2.5"/><path d="M10 33a7 7 0 0 1 14 0m5-12h8m-8 7h8m-8 7h8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span><h3>Реестр игроков</h3><p>Поиск участников, возраст и экспорт.</p><span class="feature-bottom">Все люди сезона <b>↗</b></span></a>
+        </div>
+      </section>
+      <div class="home-columns">
+        <section class="home-section data-summary">
+          <div class="section-head"><div><h2>Данные федерации</h2><p>Все найденные опубликованные таблицы</p></div><a href="#data" class="text-link">Открыть каталог ↗</a></div>
+          <div class="category-list" id="homeCategories"><p class="loading">Загружаем каталог…</p></div>
+        </section>
+        <section class="home-section news-summary"><div class="section-head"><div><h2>Новости и документы</h2><p>Объявления федерации</p></div><a href="#news" class="text-link">Все новости ↗</a></div><div id="homeNews" class="news-list"></div></section>
+      </div>
+    </section>
+    <section id="data" class="view" hidden>
+      <div class="page-heading"><div><span class="section-label">Данные ПГФВ</span><h1>Все таблицы</h1><p>Турниры, календарь, судейство, заявки и архивы из опубликованных источников.</p></div><div class="page-actions"><span id="catalogUpdated">Загрузка…</span><button class="secondary" id="refreshCatalog">Обновить</button></div></div>
+      <div class="data-layout">
+        <aside class="data-sidebar">
+          <label class="control"><span>Найти таблицу</span><input id="sourceSearch" type="search" placeholder="Например, ШВЛ или судьи"></label>
+          <div class="category-filter" id="categories"></div>
+        </aside>
+        <div class="data-content" id="dataContent">
+          <div id="catalogList"><div class="catalog-bar"><span id="catalogCount"></span><label>Лига <select id="genderFilter"><option value="">Все</option><option>Мужчины</option><option>Женщины</option></select></label></div><div id="sources" class="source-list"></div></div>
+          <div id="viewer" hidden>
+            <button class="back-link" id="backToList">← Все таблицы</button>
+            <div class="viewer-head"><div><p class="section-label" id="viewerCategory"></p><h2 id="viewerTitle"></h2><p id="viewerMeta"></p></div><a class="secondary" id="viewerOriginal" target="_blank" rel="noopener">Оригинал ↗</a></div>
+            <div id="viewerStatus" class="status" role="status"></div>
+            <div id="sheetTabs" class="sheet-tabs" role="tablist" aria-label="Листы таблицы"></div>
+            <div id="sheetControls" class="sheet-controls" hidden><label class="control"><span>Поиск по данным</span><input id="rowSearch" type="search" placeholder="Поиск по всем столбцам"></label><label class="control"><span>Строк на странице</span><select id="pageSize"><option>25</option><option selected>50</option><option>100</option></select></label><button class="secondary" id="exportRows">Скачать CSV</button></div>
+            <div id="rowTable" class="table-scroll"></div>
+            <div class="sheet-pager" id="pager" hidden><span id="rowCount"></span><div><button class="secondary" id="previous" type="button" aria-label="Предыдущая страница">‹</button><span id="pageLabel"></span><button class="secondary" id="next" type="button" aria-label="Следующая страница">›</button></div></div>
+            <div id="references" class="references"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="news" class="view" hidden><div class="page-heading"><div><h1>Новости федерации</h1><p>Публикации, объявления и материалы с официального сайта.</p></div></div><div id="newsList" class="directory-grid"></div></section>
+    <section id="about" class="view" hidden><div class="page-heading"><div><h1>Федерация</h1><p>Документы, судейство, спортивные секции, история и фотогалерея.</p></div></div><div id="directory" class="directory-sections"></div></section>
+  </main>
+  <footer class="portal-footer"><div class="frame"><span>ПГФВ · Сезон 2026/27</span><a href="https://perm-volley.ru/" target="_blank" rel="noopener">perm-volley.ru</a><span>Данные из опубликованных источников федерации</span></div></footer>
+  <script type="module" src="app.js?v=20261229"></script>
+</body>
+</html>
