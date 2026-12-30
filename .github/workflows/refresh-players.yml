@@ -17,6 +17,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install beautifulsoup4
+      - name: Test registry refresh
+        run: python -m unittest discover -s players -p 'test_*.py'
       - run: python players/refresh.py
       - name: Save updated registry
         run: |

@@ -1,11 +1,15 @@
 import json
 import re
+import time
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
+from email.utils import parsedate_to_datetime
+from http.client import HTTPException
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError, URLError
 
 from bs4 import BeautifulSoup
 
@@ -14,14 +18,42 @@ TODAY = datetime.now(timezone(timedelta(hours=5))).date()
 ROLE = re.compile(r"\s+[—–-]\s+(.+)$")
 
 
-def page(url):
-    for attempt in range(3):
+REQUEST_TIMEOUT = 45
+MAX_ATTEMPTS = 4
+MAX_WORKERS = 2
+RETRYABLE_STATUS = {408, 429, 500, 502, 503, 504}
+MAX_RETRY_DELAY = 120
+
+
+def retry_after(error):
+    value = error.headers.get("Retry-After") if error.headers else None
+    if not value:
+        return 0
+    try:
+        return max(0, int(value))
+    except ValueError:
         try:
-            with urlopen(Request(url, headers={"User-Agent": "TeamPassport/1.0"}), timeout=30) as response:
-                return BeautifulSoup(response.read(), "html.parser")
-        except Exception:
-            if attempt == 2:
-                raise
+            return max(0, (parsedate_to_datetime(value) - datetime.now(timezone.utc)).total_seconds())
+        except (ValueError, TypeError, OverflowError):
+            return 0
+
+
+def page(url):
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        try:
+            with urlopen(Request(url, headers={"User-Agent": "TeamPassport/1.0"}), timeout=REQUEST_TIMEOUT) as response:
+                html = response.read()
+        except (HTTPError, URLError, TimeoutError, ConnectionError, HTTPException) as error:
+            retryable = not isinstance(error, HTTPError) or error.code in RETRYABLE_STATUS
+            delay = 5 * 2 ** (attempt - 1)
+            if isinstance(error, HTTPError):
+                delay = max(delay, retry_after(error))
+            if not retryable or attempt == MAX_ATTEMPTS or delay > MAX_RETRY_DELAY:
+                raise RuntimeError(f"Unable to fetch {url} after {attempt} attempt(s): {error}") from error
+            print(f"Fetch failed ({attempt}/{MAX_ATTEMPTS}) for {url}: {error}; retrying in {delay:g}s", flush=True)
+            time.sleep(delay)
+        else:
+            return BeautifulSoup(html, "html.parser")
 
 
 def age(birth):
@@ -79,7 +111,6 @@ def main():
     old = json.loads((ROOT / "players.json").read_text(encoding="utf-8"))
     groups = {}
     teams = []
-    pool = ThreadPoolExecutor(max_workers=5)
     keys = ("gender", "genderLabel", "group", "groupLabel", "groupShort", "competition")
     for team in old["teams"]:
         group_url = team["source"].rstrip("/").rsplit("/", 1)[0] + "/"
@@ -97,11 +128,20 @@ def main():
             if team["id"] not in {t["id"] for t in teams}:
                 teams.append(team)
     by_name = defaultdict(list)
-    for team, cards in pool.map(get_cards, teams):
-        team["cards"] = len(cards)
-        for name, birth, role, photo in cards:
-            by_name[(team["gender"], name.casefold())].append((team, name, birth, role, photo))
-    pool.shutdown()
+    # Preserve the input order while limiting simultaneous requests to the source.
+    # Cancel queued work if a team fails so we don't continue scraping unnecessarily.
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+        futures = [pool.submit(get_cards, team) for team in teams]
+        try:
+            for future in futures:
+                team, cards = future.result()
+                team["cards"] = len(cards)
+                for name, birth, role, photo in cards:
+                    by_name[(team["gender"], name.casefold())].append((team, name, birth, role, photo))
+        except BaseException:
+            for future in futures:
+                future.cancel()
+            raise
     people = []
     for (gender, _), cards in by_name.items():
         births = {c[2] for c in cards if c[2]}
