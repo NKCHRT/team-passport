@@ -1,6 +1,6 @@
 {
   "season": "2026/27",
-  "updated": "31.12.2026",
+  "updated": "01.01.2027",
   "source": "perm-volley.ru · страницы команд",
   "seasonLabel": "Сезон 2026/27",
   "teams": [
@@ -86,7 +86,7 @@
       "source": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/pravyj-bereg/",
       "cards": 18,
       "players": 18,
-      "ageAvg": 32.7
+      "ageAvg": 32.8
     },
     {
       "gender": "men",
@@ -450,7 +450,7 @@
       "source": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-3-gruppa/parma-veteran/",
       "cards": 16,
       "players": 16,
-      "ageAvg": 30.6
+      "ageAvg": 30.7
     },
     {
       "gender": "men",
@@ -590,7 +590,7 @@
       "source": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-4-gruppa/pozharkom-perspektiva/",
       "cards": 15,
       "players": 15,
-      "ageAvg": 27.5
+      "ageAvg": 27.6
     },
     {
       "gender": "men",
@@ -800,7 +800,7 @@
       "source": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-4-gruppa/pgatu/",
       "cards": 22,
       "players": 22,
-      "ageAvg": 22.2
+      "ageAvg": 22.3
     },
     {
       "gender": "women",
@@ -46091,7 +46091,7 @@
       "gender": "men",
       "genderLabel": "Мужчины",
       "birth": "01.01.2007",
-      "age": 19,
+      "age": 20,
       "roles": [
         "Игрок"
       ],
@@ -60527,7 +60527,7 @@
       "gender": "men",
       "genderLabel": "Мужчины",
       "birth": "01.01.2009",
-      "age": 17,
+      "age": 18,
       "roles": [
         "Игрок"
       ],
@@ -68624,7 +68624,7 @@
       "gender": "men",
       "genderLabel": "Мужчины",
       "birth": "01.01.1988",
-      "age": 38,
+      "age": 39,
       "roles": [
         "Игрок"
       ],
@@ -94933,7 +94933,7 @@
       "gender": "men",
       "genderLabel": "Мужчины",
       "birth": "01.01.1987",
-      "age": 39,
+      "age": 40,
       "roles": [
         "Игрок"
       ],
