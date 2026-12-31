@@ -28,9 +28,9 @@
       "id": "men-g1-s-l-a-v-a",
       "name": "Вега-строй 2027",
       "source": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/s-l-a-v-a/",
-      "cards": 16,
-      "players": 16,
-      "ageAvg": 28.8
+      "cards": 17,
+      "players": 17,
+      "ageAvg": 28.6
     },
     {
       "gender": "men",
@@ -240,7 +240,7 @@
       "source": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-2-gruppa/iws/",
       "cards": 19,
       "players": 19,
-      "ageAvg": 38.7
+      "ageAvg": 40.2
     },
     {
       "gender": "men",
@@ -448,9 +448,9 @@
       "id": "men-g3-parma-veteran",
       "name": "Парма 2027",
       "source": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-3-gruppa/parma-veteran/",
-      "cards": 17,
-      "players": 17,
-      "ageAvg": 32.0
+      "cards": 16,
+      "players": 16,
+      "ageAvg": 30.6
     },
     {
       "gender": "men",
@@ -5153,13 +5153,13 @@
         {
           "gender": "men",
           "genderLabel": "Мужчины",
-          "group": 2,
-          "groupLabel": "Группа 2",
-          "groupShort": "Группа 2",
-          "competition": "Первенство города Перми",
-          "id": "men-g2-iws",
-          "name": "АЙВИЭС 2027",
-          "source": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-2-gruppa/iws/",
+          "group": 1,
+          "groupLabel": "Группа 1",
+          "groupShort": "Группа 1",
+          "competition": "Чемпионат города Перми",
+          "id": "men-g1-s-l-a-v-a",
+          "name": "Вега-строй 2027",
+          "source": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/s-l-a-v-a/",
           "cards": 1,
           "roles": [
             "Игрок"
@@ -5167,27 +5167,27 @@
         }
       ],
       "teamIds": [
-        "men-g2-iws"
+        "men-g1-s-l-a-v-a"
       ],
       "teamNames": [
-        "АЙВИЭС 2027"
+        "Вега-строй 2027"
       ],
       "groupKeys": [
-        "men|2"
+        "men|1"
       ],
       "groupLabels": [
-        "Группа 2"
+        "Группа 1"
       ],
       "groupShorts": [
-        "Группа 2"
+        "Группа 1"
       ],
       "competitions": [
-        "Первенство города Перми"
+        "Чемпионат города Перми"
       ],
       "sources": [
-        "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-2-gruppa/iws/"
+        "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/s-l-a-v-a/"
       ],
-      "source": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-2-gruppa/iws/",
+      "source": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/s-l-a-v-a/",
       "season": "2026/27",
       "photos": [
         "https://perm-volley.ru/wp-content/uploads/2024/04/Badamshin-234x300.jpg"
@@ -7031,13 +7031,13 @@
         {
           "gender": "men",
           "genderLabel": "Мужчины",
-          "group": 3,
-          "groupLabel": "Группа 3",
-          "groupShort": "Группа 3",
+          "group": 2,
+          "groupLabel": "Группа 2",
+          "groupShort": "Группа 2",
           "competition": "Первенство города Перми",
-          "id": "men-g3-parma-veteran",
-          "name": "Парма 2027",
-          "source": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-3-gruppa/parma-veteran/",
+          "id": "men-g2-iws",
+          "name": "АЙВИЭС 2027",
+          "source": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-2-gruppa/iws/",
           "cards": 1,
           "roles": [
             "Игрок"
@@ -7045,27 +7045,27 @@
         }
       ],
       "teamIds": [
-        "men-g3-parma-veteran"
+        "men-g2-iws"
       ],
       "teamNames": [
-        "Парма 2027"
+        "АЙВИЭС 2027"
       ],
       "groupKeys": [
-        "men|3"
+        "men|2"
       ],
       "groupLabels": [
-        "Группа 3"
+        "Группа 2"
       ],
       "groupShorts": [
-        "Группа 3"
+        "Группа 2"
       ],
       "competitions": [
         "Первенство города Перми"
       ],
       "sources": [
-        "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-3-gruppa/parma-veteran/"
+        "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-2-gruppa/iws/"
       ],
-      "source": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-3-gruppa/parma-veteran/",
+      "source": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-2-gruppa/iws/",
       "season": "2026/27",
       "photos": [
         "https://perm-volley.ru/wp-content/uploads/2019/10/Batmanov-300x300.jpeg"
