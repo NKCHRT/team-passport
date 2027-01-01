@@ -1,6 +1,6 @@
 {
   "season": "2026/27",
-  "updated": "01.01.2027",
+  "updated": "02.01.2027",
   "source": "perm-volley.ru · страницы команд",
   "seasonLabel": "Сезон 2026/27",
   "teams": [
@@ -16,7 +16,7 @@
       "source": "https://perm-volley.ru/teams/muzhskie-komandy/chempionat/pozharkom-1/",
       "cards": 14,
       "players": 14,
-      "ageAvg": 29.3
+      "ageAvg": 29.4
     },
     {
       "gender": "men",
@@ -198,7 +198,7 @@
       "source": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-2-gruppa/universal-servis/",
       "cards": 17,
       "players": 17,
-      "ageAvg": 30.9
+      "ageAvg": 31.0
     },
     {
       "gender": "men",
@@ -394,7 +394,7 @@
       "source": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-3-gruppa/kamaregion/",
       "cards": 14,
       "players": 14,
-      "ageAvg": 31.8
+      "ageAvg": 31.9
     },
     {
       "gender": "men",
@@ -786,7 +786,7 @@
       "source": "https://perm-volley.ru/teams/muzhskie-komandy/pervenstvo-4-gruppa/pnk/",
       "cards": 19,
       "players": 19,
-      "ageAvg": 18.8
+      "ageAvg": 18.9
     },
     {
       "gender": "men",
@@ -926,7 +926,7 @@
       "source": "https://perm-volley.ru/teams/zhenskie-komandy/pervenstvo-2-gruppa/puls-2026/",
       "cards": 15,
       "players": 14,
-      "ageAvg": 28.8
+      "ageAvg": 28.9
     },
     {
       "gender": "women",
@@ -3127,7 +3127,7 @@
       "gender": "men",
       "genderLabel": "Мужчины",
       "birth": "02.01.1981",
-      "age": 45,
+      "age": 46,
       "roles": [
         "Игрок"
       ],
@@ -12921,7 +12921,7 @@
       "gender": "men",
       "genderLabel": "Мужчины",
       "birth": "02.01.2007",
-      "age": 19,
+      "age": 20,
       "roles": [
         "Игрок"
       ],
@@ -14775,7 +14775,7 @@
       "gender": "men",
       "genderLabel": "Мужчины",
       "birth": "02.01.1978",
-      "age": 48,
+      "age": 49,
       "roles": [
         "Игрок"
       ],
@@ -22836,7 +22836,7 @@
       "gender": "men",
       "genderLabel": "Мужчины",
       "birth": "02.01.1986",
-      "age": 40,
+      "age": 41,
       "roles": [
         "Игрок"
       ],
@@ -44643,7 +44643,7 @@
       "gender": "men",
       "genderLabel": "Мужчины",
       "birth": "02.01.2002",
-      "age": 24,
+      "age": 25,
       "roles": [
         "Игрок"
       ],
@@ -90749,7 +90749,7 @@
       "gender": "women",
       "genderLabel": "Женщины",
       "birth": "02.01.1979",
-      "age": 47,
+      "age": 48,
       "roles": [
         "Игрок"
       ],
@@ -93380,7 +93380,7 @@
       "gender": "women",
       "genderLabel": "Женщины",
       "birth": "02.01.2010",
-      "age": 16,
+      "age": 17,
       "roles": [
         "Игрок"
       ],
